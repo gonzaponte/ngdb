@@ -1,0 +1,124 @@
+import { index } from "../catalog-data.js";
+import { el, link, numeric } from "./dom.js";
+import { unitLabel } from "../scientific/units.js";
+
+export function recordRoute(record) {
+  return `#/${record.storage ? "datasets" : "models"}/${record.id}`;
+}
+
+export function badge(text) {
+  return el("span", { class: "badge" }, text);
+}
+
+export function details(items) {
+  return el(
+    "dl",
+    { class: "details" },
+    items.flatMap(([label, value]) => [
+      el("dt", {}, label),
+      el("dd", {}, value),
+    ]),
+  );
+}
+
+export function referenceList(ids) {
+  return el(
+    "ul",
+    { class: "references" },
+    ids.map((id) => {
+      const ref = index.references.get(id);
+      return el(
+        "li",
+        {},
+        link(ref.title, `#/references/${id}`, "reference-title"),
+        el(
+          "p",
+          { class: "muted" },
+          [ref.authors?.join(", "), ref.year, ref.publication]
+            .filter(Boolean)
+            .join(" · "),
+        ),
+        el(
+          "div",
+          { class: "inline-links" },
+          ref.doi && link("DOI", `https://doi.org/${ref.doi}`),
+          ref.url && link("Source page", ref.url),
+          ref.dataUrl && link("Original data", ref.dataUrl),
+        ),
+      );
+    }),
+  );
+}
+
+export function fixedConditions(record) {
+  return record.conditions?.length
+    ? record.conditions
+        .map(
+          ({ quantity, value, unit }) =>
+            `${index.quantities.get(quantity).name}: ${numeric(value)} ${unitLabel(unit)}`,
+        )
+        .join(" · ")
+    : "None recorded";
+}
+
+export function recordDetails(record) {
+  return details([
+    [
+      "Medium",
+      link(index.media.get(record.medium).name, `#/media/${record.medium}`),
+    ],
+    [
+      "Property",
+      link(
+        index.properties.get(record.property).name,
+        `#/properties/${record.property}`,
+      ),
+    ],
+    ["Phase", record.phase ?? "No phase assigned"],
+    ["Fixed conditions", fixedConditions(record)],
+    ...Object.entries(record.qualifiers ?? {}),
+    ...Object.entries(record.conventions ?? {}),
+  ]);
+}
+
+export function recordList(records) {
+  if (!records.length)
+    return el("p", { class: "empty" }, "No records for this selection.");
+  return el(
+    "div",
+    { class: "records" },
+    records.map((record) =>
+      el(
+        "article",
+        { class: "record-row" },
+        el(
+          "div",
+          {},
+          el("h3", {}, link(record.title, recordRoute(record))),
+          el(
+            "p",
+            { class: "muted" },
+            [
+              index.media.get(record.medium).name,
+              record.phase,
+              record.conditions?.length ? fixedConditions(record) : null,
+            ]
+              .filter(Boolean)
+              .join(" · "),
+          ),
+        ),
+        badge(record.origin ?? record.kind),
+      ),
+    ),
+  );
+}
+
+export function titleBlock(kicker, title, description) {
+  return el(
+    "section",
+    { class: "title-block" },
+    el("p", { class: "eyebrow" }, kicker),
+    el("h1", {}, title),
+    description && el("p", { class: "intro" }, description),
+  );
+}

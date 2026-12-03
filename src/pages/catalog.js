@@ -1,0 +1,402 @@
+import { catalog, index } from "../catalog-data.js";
+import { el, field, link, numeric, select } from "../components/dom.js";
+import {
+  badge,
+  details,
+  recordList,
+  titleBlock,
+} from "../components/records.js";
+import { unitLabel } from "../scientific/units.js";
+import { mountWorkbench } from "../comparison/workbench.js";
+
+const records = [...catalog.datasets, ...catalog.models];
+const phases = ["gas", "liquid", "solid"];
+
+function searchable(label, content, choices) {
+  const search = el("input", { type: "search", placeholder: label });
+  const result = el("div");
+  const filter = select([["", choices.label], ...choices.options], "");
+  const update = () =>
+    result.replaceChildren(
+      content(search.value.trim().toLowerCase(), filter.value),
+    );
+  search.addEventListener("input", update);
+  filter.addEventListener("change", update);
+  update();
+  return [
+    el(
+      "div",
+      { class: "toolbar" },
+      field(label, search),
+      field(choices.name, filter),
+    ),
+    result,
+  ];
+}
+
+function mediaCard(medium) {
+  return el(
+    "a",
+    { class: "card media-card", href: `#/media/${medium.id}` },
+    el(
+      "span",
+      { class: "element-symbol" },
+      medium.symbol ?? medium.name.slice(0, 2),
+    ),
+    el("span", { class: "card-title" }, medium.name),
+    el("span", { class: "muted" }, medium.family ? "Mixture" : "Pure element"),
+  );
+}
+
+export function home() {
+  const pure = catalog.media.filter((item) => !item.family);
+  return [
+    el(
+      "section",
+      { class: "hero" },
+      el(
+        "div",
+        {},
+        el("p", { class: "eyebrow" }, "Scientific reference"),
+        el("h1", {}, "Noble Gas Database"),
+        el(
+          "p",
+          { class: "intro" },
+          "Explore physical properties of noble gases and detector media. Compare published datasets and models, and inspect the sources behind each result.",
+        ),
+        el(
+          "div",
+          { class: "actions" },
+          link("Explore media", "#/media", "button primary"),
+          link("Open comparison", "#/compare", "button secondary"),
+        ),
+      ),
+      el(
+        "dl",
+        { class: "hero-counts" },
+        [
+          [catalog.media.length, "Media"],
+          [catalog.datasets.length, "Datasets"],
+          [catalog.models.length, "Models"],
+        ].map(([n, name]) =>
+          el("div", {}, el("dt", {}, name), el("dd", {}, n)),
+        ),
+      ),
+    ),
+    el(
+      "section",
+      { class: "section" },
+      el(
+        "div",
+        { class: "section-heading" },
+        el("h2", {}, "Pure elements"),
+        link("All media", "#/media"),
+      ),
+      el("div", { class: "element-grid" }, pure.map(mediaCard)),
+    ),
+    el(
+      "section",
+      { class: "section" },
+      el(
+        "div",
+        { class: "section-heading" },
+        el("h2", {}, "Browse by property"),
+        link("All properties", "#/properties"),
+      ),
+      el(
+        "div",
+        { class: "card-grid" },
+        catalog.categories.map((category) =>
+          el(
+            "a",
+            {
+              class: "card property-card",
+              href: `#/properties?category=${category.id}`,
+            },
+            el("span", { class: "card-title" }, category.name),
+            el(
+              "span",
+              { class: "muted" },
+              `${catalog.properties.filter((item) => item.category === category.id).length} definitions`,
+            ),
+          ),
+        ),
+      ),
+    ),
+  ];
+}
+
+export function mediaIndex() {
+  return [
+    titleBlock(
+      "Catalog",
+      "Media",
+      "Browse pure noble gases and defined mixture compositions.",
+    ),
+    ...searchable(
+      "Search media",
+      (query, phase) => {
+        const matches = catalog.media.filter(
+          (item) =>
+            (!phase || item.phases.includes(phase)) &&
+            [item.name, item.symbol, item.family].some((value) =>
+              value?.toLowerCase().includes(query),
+            ),
+        );
+        return matches.length
+          ? el("div", { class: "card-grid" }, matches.map(mediaCard))
+          : el("p", { class: "empty" }, "No media match the search.");
+      },
+      {
+        name: "Phase",
+        label: "All phases",
+        options: phases.map((phase) => [phase, phase]),
+      },
+    ),
+  ];
+}
+
+export function propertyIndex(params) {
+  const catalogRoot = el(
+    "div",
+    {},
+    ...searchable(
+      "Search properties",
+      (query, category) => {
+        const inclusions = category
+          ? [
+              category,
+              ...catalog.categories
+                .filter((cat) => ancestor(cat, category))
+                .map((cat) => cat.id),
+            ]
+          : catalog.categories.map(({ id }) => id);
+        const matches = catalog.properties.filter(
+          (item) =>
+            inclusions.includes(item.category) &&
+            [item.name, item.symbol, item.description].some((value) =>
+              value?.toLowerCase().includes(query),
+            ),
+        );
+        return matches.length
+          ? el(
+              "div",
+              { class: "card-grid" },
+              matches.map((item) =>
+                el(
+                  "a",
+                  {
+                    class: "card property-card",
+                    href: `#/properties/${item.id}`,
+                  },
+                  el(
+                    "span",
+                    { class: "eyebrow" },
+                    index.categories.get(item.category).name,
+                  ),
+                  el("span", { class: "card-title" }, item.name),
+                  el("span", { class: "muted" }, item.description),
+                ),
+              ),
+            )
+          : el("p", { class: "empty" }, "No properties match the search.");
+      },
+      {
+        name: "Category",
+        label: "All categories",
+        options: catalog.categories.map((item) => [item.id, item.name]),
+      },
+    ),
+  );
+  const category = params.get("category");
+  if (index.categories.has(category)) {
+    const filter = catalogRoot.querySelector("select");
+    filter.value = category;
+    filter.dispatchEvent(new Event("change"));
+  }
+  return [
+    titleBlock(
+      "Catalog",
+      "Properties",
+      "Search definitions, canonical units, and available scientific records.",
+    ),
+    catalogRoot,
+  ];
+}
+
+function ancestor(category, id) {
+  for (
+    let parent = category.parent;
+    parent;
+    parent = index.categories.get(parent)?.parent
+  ) {
+    if (parent === id) return true;
+  }
+  return false;
+}
+
+function composition(content) {
+  return [
+    el(
+      "p",
+      { class: "muted" },
+      content.convention ?? content.basis.replaceAll("-", " "),
+    ),
+    el(
+      "ul",
+      { class: "composition" },
+      content.constituents.map((item) => {
+        const species = index.species.get(item.species);
+        return el(
+          "li",
+          {},
+          el("strong", {}, species.symbol),
+          species.name,
+          item.variable ?? `${numeric(item.value)} ${unitLabel(content.unit)}`,
+        );
+      }),
+    ),
+  ];
+}
+
+function filterRecords(items, label, options, getKey) {
+  const filter = select([["", "All"], ...options], "");
+  const listing = el("div", {}, recordList(items));
+  filter.addEventListener("change", () => {
+    listing.replaceChildren(
+      recordList(
+        filter.value
+          ? items.filter((item) => getKey(item) === filter.value)
+          : items,
+      ),
+    );
+  });
+  return [field(label, filter), listing];
+}
+
+function embedded(items, params) {
+  const candidates = items.filter((item) => item.variables.length);
+  if (!candidates.length) return null;
+  const panel = el(
+    "section",
+    { class: "section" },
+    el("h2", {}, "Visualize"),
+    el("div"),
+  );
+  mountWorkbench(panel.lastChild, { candidates, params, embedded: true });
+  return panel;
+}
+
+export function mediumPage(item, params) {
+  const items = records.filter((record) => record.medium === item.id);
+  const family = item.family && index.families.get(item.family);
+  const properties = [...new Set(items.map((item) => item.property))].map(
+    (id) => index.properties.get(id),
+  );
+  return [
+    link("All media", "#/media", "back"),
+    titleBlock(
+      family ? `Mixture family · ${family.name}` : "Pure element",
+      item.name,
+      item.description,
+    ),
+    el(
+      "section",
+      { class: "panel" },
+      el("h2", {}, "Composition"),
+      el("div", { class: "badges" }, item.phases.map(badge)),
+      ...composition(item.composition),
+      Object.entries(item.phaseCompositions ?? {}).map(([phase, content]) =>
+        el(
+          "section",
+          {},
+          el("h3", {}, `${phase} composition`),
+          ...composition(content),
+        ),
+      ),
+    ),
+    el(
+      "section",
+      { class: "section" },
+      el("h2", {}, "Datasets and models"),
+      ...filterRecords(
+        items,
+        "Property",
+        properties.map(({ id, name }) => [id, name]),
+        (item) => item.property,
+      ),
+    ),
+    embedded(items, params),
+  ];
+}
+
+export function propertyPage(item, params) {
+  const items = records.filter((record) => record.property === item.id);
+  const media = [...new Set(items.map((item) => item.medium))].map((id) =>
+    index.media.get(id),
+  );
+  const variants = catalog.properties.filter(
+    ({ parent }) => parent === item.id,
+  );
+  return [
+    link("All properties", "#/properties", "back"),
+    titleBlock(
+      index.categories.get(item.category).name,
+      item.name,
+      item.description,
+    ),
+    el(
+      "section",
+      { class: "panel" },
+      el("h2", {}, "Definition"),
+      details([
+        ["Canonical unit", unitLabel(item.unit)],
+        ...(item.symbol ? [["Symbol", item.symbol]] : []),
+        ...(item.parent
+          ? [
+              [
+                "Parent property",
+                link(
+                  index.properties.get(item.parent).name,
+                  `#/properties/${item.parent}`,
+                ),
+              ],
+            ]
+          : []),
+        ...(variants.length
+          ? [
+              [
+                "Variants",
+                el(
+                  "span",
+                  { class: "inline-links" },
+                  variants.map(({ id, name }) =>
+                    link(name, `#/properties/${id}`),
+                  ),
+                ),
+              ],
+            ]
+          : []),
+        ...Object.entries(item.qualifiers ?? {}).map(([key, values]) => [
+          key,
+          values.join(", "),
+        ]),
+        ...(item.conventionFields?.length
+          ? [["Measurement conventions", item.conventionFields.join(", ")]]
+          : []),
+      ]),
+    ),
+    el(
+      "section",
+      { class: "section" },
+      el("h2", {}, "Datasets and models"),
+      ...filterRecords(
+        items,
+        "Medium",
+        media.map(({ id, name }) => [id, name]),
+        (item) => item.medium,
+      ),
+    ),
+    embedded(items, params),
+  ];
+}
