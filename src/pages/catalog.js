@@ -265,12 +265,15 @@ function composition(content) {
       : null;
   if (conversion) {
     const output = el("p", { "aria-live": "polite", class: "muted" });
+    let loading = false;
+    let loaded = false;
     conversion.append(
       el("summary", {}, `Show equivalent ${target.replace("-", " ")}s`),
       output,
     );
     conversion.addEventListener("toggle", async () => {
-      if (!conversion.open || output.childNodes.length) return;
+      if (!conversion.open || loading || loaded) return;
+      loading = true;
       output.textContent = "Loading molar masses…";
       try {
         const masses = await Promise.all(
@@ -292,7 +295,7 @@ function composition(content) {
           new Map(masses),
         );
         output.replaceChildren(
-          constituents.map((item, i) =>
+          ...constituents.map((item, i) =>
             el(
               "span",
               {},
@@ -305,8 +308,11 @@ function composition(content) {
             ),
           ),
         );
+        loaded = true;
       } catch (error) {
         output.textContent = error.message;
+      } finally {
+        loading = false;
       }
     });
   }
