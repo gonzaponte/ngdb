@@ -1,0 +1,44 @@
+[
+  {
+    "id": "baudis-xenoscope-2023",
+    "title": "Electron transport measurements in liquid xenon with Xenoscope, a large-scale DARWIN demonstrator",
+    "authors": ["L. Baudis et al."],
+    "year": 2023,
+    "kind": "article",
+    "doi": "10.1140/epjc/s10052-023-11823-1",
+    "url": "https://arxiv.org/abs/2303.13963",
+    "publication": "Eur. Phys. J. C 83, 717"
+  },
+  {
+    "id": "xenoscope-zenodo-2023",
+    "title": "Xenoscope electron transport measurements (CC BY 4.0)",
+    "authors": [
+      "Y. Biondi",
+      "L. Baudis",
+      "A. Bismark",
+      "A. P. Cimental Chávez",
+      "J. Cuenca-García",
+      "J. Franchi",
+      "M. Galloway",
+      "F. Girard",
+      "R. Peres",
+      "D. Ramírez García",
+      "P. Sánchez-Lucas",
+      "K. Thieme",
+      "C. Wittweg"
+    ],
+    "year": 2023,
+    "kind": "dataset",
+    "doi": "10.5281/zenodo.8171063",
+    "url": "https://zenodo.org/records/8171063"
+  },
+  {
+    "id": "agnes-darkside50-diffusion-2018",
+    "title": "Electroluminescence pulse shape and electron diffusion in liquid argon measured in a dual-phase TPC",
+    "authors": ["DarkSide Collaboration"],
+    "year": 2018,
+    "kind": "article",
+    "doi": "10.1016/j.nima.2018.06.077",
+    "url": "https://arxiv.org/abs/1802.01427"
+  }
+]

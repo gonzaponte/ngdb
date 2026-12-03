@@ -1,0 +1,168 @@
+[
+  {
+    "id": "xenon-drift-xenoscope",
+    "medium": "xenon",
+    "phase": "liquid",
+    "property": "drift-velocity",
+    "title": "Liquid xenon electron drift velocity (Xenoscope)",
+    "origin": "experimental",
+    "qualifiers": {
+      "particle": "electron"
+    },
+    "references": ["baudis-xenoscope-2023", "xenoscope-zenodo-2023"],
+    "variables": [
+      {
+        "id": "E",
+        "quantity": "field",
+        "unit": "V/cm",
+        "column": "Field [V/cm]"
+      }
+    ],
+    "conditions": [
+      {
+        "quantity": "temperature",
+        "value": 177.6,
+        "unit": "K",
+        "approximate": true
+      },
+      {
+        "quantity": "pressure",
+        "value": 2.05,
+        "unit": "bar",
+        "approximate": true
+      }
+    ],
+    "dependent": {
+      "unit": "mm/us",
+      "column": "Velocity [mm/μs]"
+    },
+    "uncertainties": [
+      {
+        "kind": "unspecified",
+        "representation": "symmetric",
+        "column": "Y error [mm/μs]",
+        "notes": "The authors’ CSV supplies one Y error per point."
+      }
+    ],
+    "provenance": {
+      "summary": "Author-deposited CSV reproduced unchanged from Zenodo record 8171063 (CC BY 4.0).",
+      "dataUrl": "https://zenodo.org/api/records/8171063/files/xenoscope_drift_velocity.csv/content"
+    },
+    "notes": [
+      "The paper reports cryostat conditions of 177.6 ± 0.1 K and 2.05 ± 0.01 bar."
+    ],
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/xenoscope_drift_velocity.csv"
+    }
+  },
+  {
+    "id": "xenon-diffusion-xenoscope",
+    "medium": "xenon",
+    "phase": "liquid",
+    "property": "diffusion-coefficient",
+    "title": "Liquid xenon longitudinal electron diffusion (Xenoscope)",
+    "origin": "experimental",
+    "qualifiers": {
+      "particle": "electron",
+      "direction": "longitudinal"
+    },
+    "references": ["baudis-xenoscope-2023", "xenoscope-zenodo-2023"],
+    "variables": [
+      {
+        "id": "E",
+        "quantity": "field",
+        "unit": "V/cm",
+        "column": "Field [V/cm]"
+      }
+    ],
+    "conditions": [
+      {
+        "quantity": "temperature",
+        "value": 177.6,
+        "unit": "K",
+        "approximate": true
+      },
+      {
+        "quantity": "pressure",
+        "value": 2.05,
+        "unit": "bar",
+        "approximate": true
+      }
+    ],
+    "dependent": {
+      "unit": "cm^2/s",
+      "column": "Longitudinal diffusion [cm^2/s]"
+    },
+    "uncertainties": [
+      {
+        "kind": "unspecified",
+        "representation": "symmetric",
+        "column": "Y error [cm^2/s]",
+        "notes": "The authors’ CSV supplies one Y error per point."
+      }
+    ],
+    "provenance": {
+      "summary": "Author-deposited CSV reproduced unchanged from Zenodo record 8171063 (CC BY 4.0).",
+      "dataUrl": "https://zenodo.org/api/records/8171063/files/xenoscope_longitudinal_diffusion.csv/content"
+    },
+    "notes": [
+      "The paper reports cryostat conditions of 177.6 ± 0.1 K and 2.05 ± 0.01 bar."
+    ],
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/xenoscope_longitudinal_diffusion.csv"
+    }
+  },
+  {
+    "id": "argon-diffusion-darkside50",
+    "medium": "argon",
+    "phase": "liquid",
+    "property": "diffusion-coefficient",
+    "title": "Liquid argon longitudinal electron diffusion (DarkSide-50)",
+    "origin": "experimental",
+    "qualifiers": {
+      "particle": "electron",
+      "direction": "longitudinal"
+    },
+    "references": ["agnes-darkside50-diffusion-2018"],
+    "variables": [
+      {
+        "id": "E",
+        "quantity": "field",
+        "unit": "V/cm",
+        "column": "drift_field"
+      }
+    ],
+    "conditions": [
+      {
+        "quantity": "extraction-field",
+        "value": 2.8,
+        "unit": "kV/cm"
+      }
+    ],
+    "dependent": {
+      "unit": "cm^2/s",
+      "column": "dl"
+    },
+    "provenance": {
+      "summary": "The three field settings of DarkSide-50 Table 5, using atmospheric argon and selected argon-39 beta decays.",
+      "dataUrl": "https://arxiv.org/html/1802.01427v2#S3.T5"
+    },
+    "uncertainties": [
+      {
+        "kind": "unspecified",
+        "representation": "symmetric",
+        "column": "dl_uncertainty",
+        "notes": "Table 5 includes the fit and drift velocity contributions only."
+      }
+    ],
+    "notes": [
+      "The reported selection uses radii of 0–15 cm and an S2 signal of 10,000–50,000 photoelectrons."
+    ],
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/argon-diffusion-darkside50.csv"
+    }
+  }
+]

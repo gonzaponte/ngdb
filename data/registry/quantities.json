@@ -38,5 +38,11 @@
     "id": "xenon-mole-fraction",
     "name": "Xenon mole fraction",
     "unit": "fraction"
+  },
+  {
+    "id": "extraction-field",
+    "name": "Extraction electric field",
+    "unit": "V/m",
+    "description": "Field applied to extract electrons at an interface, distinct from the bulk drift field."
   }
 ]
