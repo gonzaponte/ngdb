@@ -34,6 +34,7 @@
               git
               just
               nixfmt
+              nodejs_24
             ];
           };
         }

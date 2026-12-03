@@ -9,3 +9,24 @@ fmt-check:
 
 check:
     nix flake check
+
+install:
+    npm ci
+
+dev:
+    npm run dev
+
+build:
+    npm run build
+
+test:
+    npm test
+
+lint:
+    npm run lint
+
+format:
+    npm run format
+
+validate:
+    npm run validate

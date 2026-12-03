@@ -1,0 +1,51 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #17243b;
+  background: #f5f7fb;
+  color-scheme: light;
+}
+body {
+  margin: 0;
+}
+a {
+  color: #115c9d;
+}
+.shell {
+  width: min(1200px, calc(100% - 2rem));
+  margin: 0 auto;
+}
+.site-header {
+  background: #fff;
+  border-bottom: 1px solid #d5deec;
+}
+.header-inner {
+  min-height: 4rem;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+}
+.brand {
+  font-weight: 850;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.site-footer {
+  padding-block: 1.5rem;
+  border-top: 1px solid #d5deec;
+}
+.skip {
+  position: absolute;
+  transform: translateY(-100%);
+  background: white;
+  padding: 0.5rem;
+}
+.skip:focus {
+  transform: none;
+  z-index: 1;
+}
