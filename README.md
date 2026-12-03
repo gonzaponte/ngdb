@@ -1,31 +1,42 @@
 # Noble Gas Database
 
-NGDB is a scientific reference project for the physical properties of noble
-gases and noble gas detector media. The planned static web application will let
-researchers explore and compare datasets and trace them to their original
-sources.
+NGDB is a scientific reference for the physical properties of noble gases and
+noble gas detector media. Browse media and property definitions, inspect original
+numerical values and references, or compare datasets and models on a shared
+axis. The application is static and can be served from a GitHub Pages project
+subdirectory.
 
-## Development setup
+## Development
 
-Install Nix with flakes enabled. Run `nix develop` from the repository root to
-enter the pinned development shell. If you have direnv installed and hooked
-into your shell, run `direnv allow` once from the repository root to load the
-same environment automatically.
+Install Nix with flakes enabled, then run `nix develop`. If direnv is configured,
+run `direnv allow` once from the repository root. The shell supplies Node.js 24,
+npm, just, and nixfmt. Node.js 24 can also be used directly.
 
-Run `just` to list the available commands. Use `just fmt` to format `flake.nix`,
-`just fmt-check` to check its formatting, and `just check` to run the flake
-checks.
+```sh
+npm ci
+npm run dev
+npm run validate
+npm test
+npm run lint
+npm run format:check
+npm run build
+npm run preview
+```
 
-## Repository layout
+`just` lists the equivalent recipes and the separate Nix formatting check.
+`npm run build` validates the scientific catalog before writing `dist/`.
 
-| Path | Purpose |
-| --- | --- |
-| `data/` | Scientific datasets, metadata, schemas, and registries |
-| `src/` | Static application, scientific computation, and visualization |
-| `scripts/` | Data validation, processing, and generation |
-| `docs/` | Architecture, scientific conventions, and contribution guides |
-| `tests/` | Automated tests and fixtures |
-| `.github/workflows/` | Continuous integration and GitHub Pages deployment |
+## Data and deployment
 
-Development proceeds in small, focused commits. The scientific requirements
-and planned milestones are described in [context.txt](context.txt).
+The repository is the source of truth. Catalog metadata lives in `data/`,
+scientific evaluation and presentation in `src/`, and contribution checks in
+`scripts/`. The starter catalog includes NIST WebBook records and published
+liquid argon measurements and fits. Source links are attached to individual
+records. Mixture entries without values are labeled as nominal compositions.
+
+Read the [data model](docs/data-model.md), [contribution workflow](docs/contributing.md),
+and [project context](context.txt) for scientific conventions and scope.
+
+In the GitHub repository’s **Settings → Pages**, set the source to **GitHub
+Actions**. The workflow tests pull requests, then builds and deploys a validated
+artifact on pushes to `main`. See [GitHub’s setup instructions](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
