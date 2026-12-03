@@ -36,6 +36,8 @@ records. Mixture entries without values are labeled as nominal compositions.
 
 Read the [data model](docs/data-model.md), [contribution workflow](docs/contributing.md),
 and [project context](context.txt) for scientific conventions and scope.
+The [literature guide](docs/literature.md) tracks source data and candidates for
+electron transport, scintillation, and optics.
 
 In the GitHub repository’s **Settings → Pages**, set the source to **GitHub
 Actions**. The workflow tests pull requests, then builds and deploys a validated
