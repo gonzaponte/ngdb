@@ -18,5 +18,15 @@
     "doi": "10.1103/PhysRevD.97.112005",
     "url": "https://arxiv.org/abs/1801.06653",
     "publication": "Phys. Rev. D 97, 112005"
+  },
+  {
+    "id": "neumeier-ar-xe-2015",
+    "title": "Intense vacuum ultraviolet and infrared scintillation of liquid Ar–Xe mixtures",
+    "authors": ["A. Neumeier et al."],
+    "year": 2015,
+    "kind": "article",
+    "doi": "10.1209/0295-5075/109/12001",
+    "url": "https://arxiv.org/abs/1511.07723",
+    "publication": "Europhys. Lett. 109, 12001"
   }
 ]

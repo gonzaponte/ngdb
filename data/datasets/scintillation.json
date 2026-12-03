@@ -100,5 +100,48 @@
       "format": "csv",
       "path": "datasets/files/argon-scintillation-efficiency-aris.csv"
     }
+  },
+  {
+    "id": "argon-vuv-scintillation-yield-neumeier",
+    "title": "Liquid argon VUV photon yield under electron beam excitation",
+    "medium": "argon",
+    "phase": "liquid",
+    "property": "scintillation-yield",
+    "references": ["neumeier-ar-xe-2015"],
+    "origin": "experimental",
+    "conventions": {
+      "excitation": "12 keV incident electron beam through the cell entrance membrane",
+      "spectrum": "120–140 nm band in the reported liquid argon photon yield"
+    },
+    "conditions": [
+      {
+        "quantity": "temperature",
+        "unit": "K",
+        "value": 86,
+        "approximate": true
+      }
+    ],
+    "variables": [],
+    "dependent": {
+      "unit": "MeV^-1",
+      "column": "yield"
+    },
+    "uncertainties": [
+      {
+        "kind": "unspecified",
+        "representation": "symmetric",
+        "column": "reported_uncertainty"
+      }
+    ],
+    "provenance": {
+      "summary": "Published band-integrated yield from the liquid spectrum. Its absolute scale was transferred from calibrated gaseous argon measurements."
+    },
+    "notes": [
+      "The paper reports the yield per deposited energy. The 12 keV beam energy is specified before the entrance membrane."
+    ],
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/argon-vuv-scintillation-yield-neumeier.csv"
+    }
   }
 ]
