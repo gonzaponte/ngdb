@@ -175,7 +175,7 @@ export async function renderPlots(root, plot, config) {
     const title = (panel) => `${nameFor(panel)} (${unitLabel(panel.yUnit)})`;
     const host = el("div", {
       class: "plot",
-      role: "img",
+      role: "group",
       "aria-label": `${panels.map(nameFor).join(" and ")} by ${plot.quantity.name}`,
     });
     const data = panels.flatMap((panel, i) => {

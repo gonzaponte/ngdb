@@ -1,4 +1,4 @@
-import { catalog, index } from "../catalog-data.js";
+import { catalog, index, loadRows } from "../catalog-data.js";
 import { el, field, link, numeric, select } from "../components/dom.js";
 import {
   badge,
@@ -6,8 +6,13 @@ import {
   recordList,
   titleBlock,
 } from "../components/records.js";
-import { unitLabel } from "../scientific/units.js";
+import { convert, unitLabel } from "../scientific/units.js";
+import {
+  changeFractionBasis,
+  resolveComposition,
+} from "../scientific/composition.js";
 import { mountWorkbench } from "../comparison/workbench.js";
+import { plotAxes } from "../comparison/config.js";
 
 const records = [...catalog.datasets, ...catalog.models];
 const phases = ["gas", "liquid", "solid"];
@@ -236,6 +241,75 @@ function ancestor(category, id) {
 }
 
 function composition(content) {
+  const fixed = !content.constituents.some(({ variable }) => variable);
+  const normalized =
+    fixed && content.basis.endsWith("-fraction")
+      ? resolveComposition(content)
+      : null;
+  const target = {
+    "mole-fraction": "mass-fraction",
+    "mass-fraction": "mole-fraction",
+  }[content.basis];
+  const sources = normalized?.constituents.map(({ species }) => {
+    const records = catalog.datasets.filter(
+      (record) =>
+        record.medium === species &&
+        record.property === "molar-mass" &&
+        !record.variables.length,
+    );
+    return records.length === 1 ? records[0] : null;
+  });
+  const conversion =
+    target && sources?.length > 1 && sources.every(Boolean)
+      ? el("details")
+      : null;
+  if (conversion) {
+    const output = el("p", { "aria-live": "polite", class: "muted" });
+    conversion.append(
+      el("summary", {}, `Show equivalent ${target.replace("-", " ")}s`),
+      output,
+    );
+    conversion.addEventListener("toggle", async () => {
+      if (!conversion.open || output.childNodes.length) return;
+      output.textContent = "Loading molar masses…";
+      try {
+        const masses = await Promise.all(
+          sources.map(async (record) => {
+            const [row] = await loadRows(record);
+            return [
+              record.medium,
+              convert(
+                row[record.dependent.column],
+                record.dependent.unit,
+                "g/mol",
+              ),
+            ];
+          }),
+        );
+        const { constituents } = changeFractionBasis(
+          normalized,
+          target,
+          new Map(masses),
+        );
+        output.replaceChildren(
+          constituents.map((item, i) =>
+            el(
+              "span",
+              {},
+              i > 0 ? " · " : "",
+              link(
+                index.species.get(item.species).symbol,
+                `#/datasets/${sources[i].id}`,
+              ),
+              ` ${numeric(item.value)}`,
+            ),
+          ),
+        );
+      } catch (error) {
+        output.textContent = error.message;
+      }
+    });
+  }
   return [
     el(
       "p",
@@ -252,10 +326,27 @@ function composition(content) {
           {},
           el("strong", {}, species.symbol),
           species.name,
-          item.variable ?? `${numeric(item.value)} ${unitLabel(content.unit)}`,
+          item.variable ??
+            (content.unit === "fraction"
+              ? numeric(item.value)
+              : `${numeric(item.value)} ${unitLabel(content.unit)}`),
         );
       }),
     ),
+    normalized &&
+      content.unit !== "fraction" &&
+      el(
+        "p",
+        { class: "muted" },
+        "Normalized fractions: ",
+        normalized.constituents
+          .map(
+            ({ species, value }) =>
+              `${index.species.get(species).symbol} ${numeric(value)}`,
+          )
+          .join(" · "),
+      ),
+    conversion,
   ];
 }
 
@@ -275,7 +366,7 @@ function filterRecords(items, label, options, getKey) {
 }
 
 function embedded(items, params) {
-  const candidates = items.filter((item) => item.variables.length);
+  const candidates = items.filter((item) => plotAxes(item).length);
   if (!candidates.length) return null;
   const panel = el(
     "section",

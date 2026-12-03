@@ -54,8 +54,8 @@ export function fixedConditions(record) {
   return record.conditions?.length
     ? record.conditions
         .map(
-          ({ quantity, value, unit }) =>
-            `${index.quantities.get(quantity).name}: ${numeric(value)} ${unitLabel(unit)}`,
+          ({ quantity, value, unit, approximate }) =>
+            `${index.quantities.get(quantity).name}: ${approximate ? "≈" : ""}${numeric(value)} ${unitLabel(unit)}`,
         )
         .join(" · ")
     : "None recorded";

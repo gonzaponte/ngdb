@@ -485,6 +485,7 @@ tbody tr:nth-child(even) {
 }
 .plot {
   min-height: 370px;
+  overflow: hidden;
   width: 100%;
 }
 .plot-panel {

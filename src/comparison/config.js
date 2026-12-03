@@ -95,13 +95,22 @@ export function readConfig(data, candidates) {
 
 export function axisChoices(records) {
   if (!records.length) return [];
-  return [
-    ...new Set(records[0].variables.map(({ quantity }) => quantity)),
-  ].filter((quantity) =>
-    records.every(({ variables }) =>
-      variables.some((axis) => axis.quantity === quantity),
-    ),
-  );
+  return plotAxes(records[0])
+    .map(({ quantity }) => quantity)
+    .filter((quantity) =>
+      records.every((record) =>
+        plotAxes(record).some((axis) => axis.quantity === quantity),
+      ),
+    );
+}
+
+export function plotAxes(record) {
+  if (record.variables.length || !record.storage) return record.variables;
+  return (record.conditions ?? []).map((condition) => ({
+    quantity: condition.quantity,
+    unit: condition.unit,
+    condition,
+  }));
 }
 
 export function propertyKey(record) {
@@ -117,25 +126,30 @@ export function propertyKey(record) {
 export function defaultConfig(records) {
   const preferred =
     records.find((item) => item.id === "argon-density-1bar") ?? records[0];
+  const x = preferred && plotAxes(preferred)[0]?.quantity;
   const selected = preferred
     ? records
         .filter(
           (item) =>
             propertyKey(item) === propertyKey(preferred) &&
             item.phase === preferred.phase &&
-            axisChoices([preferred, item]).length,
+            plotAxes(item).some(({ quantity }) => quantity === x),
         )
         .slice(0, 3)
     : [];
   return readConfig(
-    { version: 1, selected: selected.map(({ id }) => id) },
+    { version: 1, selected: selected.map(({ id }) => id), x },
     records,
   );
 }
 
-export function comparisonRoute(selected = []) {
+export function comparisonRoute(configOrSelection = []) {
   const params = new URLSearchParams({
-    plot: JSON.stringify({ version: 1, selected }),
+    plot: JSON.stringify(
+      Array.isArray(configOrSelection)
+        ? { version: 1, selected: configOrSelection }
+        : configOrSelection,
+    ),
   });
   return `#/compare?${params}`;
 }

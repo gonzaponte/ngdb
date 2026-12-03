@@ -17,7 +17,7 @@ import {
   referenceList,
   titleBlock,
 } from "../components/records.js";
-import { comparisonRoute } from "../comparison/config.js";
+import { comparisonRoute, plotAxes } from "../comparison/config.js";
 import { mountWorkbench } from "../comparison/workbench.js";
 import { modelEvaluator, modelExpression } from "../scientific/expression.js";
 import { unitLabel } from "../scientific/units.js";
@@ -122,7 +122,7 @@ export function datasetPage(record, params) {
     })
     .catch((error) => file.append(el("p", { class: "notice" }, error.message)));
   const panel =
-    record.variables.length &&
+    plotAxes(record).length &&
     el("section", { class: "section" }, el("h2", {}, "Visualize"), el("div"));
   if (panel) {
     const candidates = [
@@ -220,7 +220,7 @@ export function modelPage(model, params) {
         (record) =>
           record.medium === model.medium &&
           record.property === model.property &&
-          record.variables.length,
+          plotAxes(record).length,
       ),
     ];
     mountWorkbench(panel.lastChild, { candidates, params, embedded: true });

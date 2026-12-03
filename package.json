@@ -10,7 +10,7 @@
     "dev": "vite",
     "build": "npm run validate && vite build",
     "preview": "vite preview",
-    "test": "node --test",
+    "test": "node --test --test-isolation=none",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",

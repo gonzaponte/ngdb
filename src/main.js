@@ -3,6 +3,7 @@ import { catalog, index } from "./catalog-data.js";
 import { el, link } from "./components/dom.js";
 import { titleBlock } from "./components/records.js";
 import { mountWorkbench } from "./comparison/workbench.js";
+import { plotAxes } from "./comparison/config.js";
 import {
   home,
   mediaIndex,
@@ -10,18 +11,18 @@ import {
   propertyIndex,
   propertyPage,
 } from "./pages/catalog.js";
-import { datasetPage, modelPage, referencePage } from "./pages/record.js";
 import { disposePlots } from "./visualization/plotly.js";
 
 const content = document.querySelector("main");
 const navigation = document.querySelectorAll("nav a");
 let lastRoute;
+let routeRevision = 0;
 
 function comparePage(params) {
   const workspace = el("div", { class: "comparison-page" });
   mountWorkbench(workspace, {
     candidates: [...catalog.datasets, ...catalog.models].filter(
-      (record) => record.variables.length,
+      (record) => plotAxes(record).length,
     ),
     params,
   });
@@ -35,9 +36,10 @@ function comparePage(params) {
   ];
 }
 
-function route() {
+async function route() {
   const hash = location.hash.slice(1);
   if (hash === "main") return;
+  const revision = ++routeRevision;
   const [path, query] = (hash || "/").split("?");
   const [, page, id, extra] = path.split("/");
   const params = new URLSearchParams(query);
@@ -53,13 +55,28 @@ function route() {
         ? propertyIndex(params)
         : index.properties.has(id) &&
           propertyPage(index.properties.get(id), params);
-    else if (page === "datasets" && index.datasets.has(id))
-      nodes = datasetPage(index.datasets.get(id), params);
-    else if (page === "models" && index.models.has(id))
-      nodes = modelPage(index.models.get(id), params);
-    else if (page === "references" && index.references.has(id))
-      nodes = referencePage(index.references.get(id));
     else if (page === "compare" && !id) nodes = comparePage(params);
+    else if (
+      ["datasets", "models", "references"].includes(page) &&
+      index[page].has(id)
+    ) {
+      try {
+        const { datasetPage, modelPage, referencePage } =
+          await import("./pages/record.js");
+        if (revision !== routeRevision) return;
+        const render = {
+          datasets: datasetPage,
+          models: modelPage,
+          references: referencePage,
+        }[page];
+        nodes = render(index[page].get(id), params);
+      } catch (error) {
+        if (revision !== routeRevision) return;
+        nodes = [
+          titleBlock("Catalog", "Could not open this record", error.message),
+        ];
+      }
+    }
   }
   nodes ||= [
     titleBlock(

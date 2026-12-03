@@ -5,7 +5,7 @@ import {
   convert,
   convertDifference,
 } from "../scientific/units.js";
-import { axisChoices, propertyKey } from "./config.js";
+import { axisChoices, plotAxes, propertyKey } from "./config.js";
 
 export function checkedUnit(name, canonical) {
   const value = name.trim() || canonical;
@@ -15,15 +15,26 @@ export function checkedUnit(name, canonical) {
   return value;
 }
 
-function sameConditions(a, b, index) {
+function sameConditions(a, b, index, x, leftSlices, rightSlices) {
   if (a.phase !== b.phase) return false;
-  const left = a.conditions ?? [];
-  const right = b.conditions ?? [];
+  const left = [...(a.conditions ?? []), ...leftSlices].filter(
+    ({ quantity }) => quantity !== x,
+  );
+  const right = [...(b.conditions ?? []), ...rightSlices].filter(
+    ({ quantity }) => quantity !== x,
+  );
   return (
     left.length === right.length &&
     left.every((item) => {
       const other = right.find(({ quantity }) => quantity === item.quantity);
-      if (!other) return false;
+      if (
+        !other ||
+        item.approximate ||
+        other.approximate ||
+        item.value === undefined ||
+        other.value === undefined
+      )
+        return false;
       const canonical = index.quantities.get(item.quantity).unit;
       const x = convert(item.value, item.unit, canonical);
       const y = convert(other.value, other.unit, canonical);
@@ -37,11 +48,9 @@ function sameConditions(a, b, index) {
 
 function uncertaintyValues(record, row, to, kind) {
   const from = record.dependent.unit;
-  const uncertainties = (record.uncertainties ?? []).filter(
-    (item) => item.kind === kind,
-  );
+  const uncertainties = record.uncertainties ?? [];
   const errors = uncertainties.filter(
-    (item) => !item.representation.endsWith("-limit"),
+    (item) => item.kind === kind && !item.representation.endsWith("-limit"),
   );
   const value = (column) =>
     row[column] === null ? null : convertDifference(row[column], from, to);
@@ -121,7 +130,11 @@ function datasetSeries(
   const data = rows
     .filter((row) => slices.every((item) => row[item.column] === item.value))
     .flatMap((row) => {
-      const x = convert(row[axis.column], axis.unit, xUnit);
+      const x = convert(
+        axis.condition?.value ?? row[axis.column],
+        axis.unit,
+        xUnit,
+      );
       const measurement = row[record.dependent.column];
       const { low, high, limits } = uncertaintyValues(
         record,
@@ -140,7 +153,11 @@ function datasetSeries(
     })
     .sort((a, b) => a.x - b.x);
   const source = data.filter(({ status }) => status === "source");
-  let transform = config.transform;
+  let transform = axis.condition ? "points" : config.transform;
+  if (axis.condition?.approximate)
+    warnings.push(
+      `${record.title} is plotted at its approximate reported ${axis.quantity}.`,
+    );
   if (
     transform !== "points" &&
     source.some((point, i) => i > 0 && point.x === source[i - 1].x)
@@ -244,7 +261,7 @@ export async function preparePlots(records, config, index, loadRows) {
   for (const record of records) {
     const key = propertyKey(record);
     const property = index.properties.get(record.property);
-    const axis = record.variables.find((item) => item.quantity === config.x);
+    const axis = plotAxes(record).find((item) => item.quantity === config.x);
     if (!panels.has(key)) {
       panels.set(key, {
         key,
@@ -256,21 +273,6 @@ export async function preparePlots(records, config, index, loadRows) {
       });
     }
     const panel = panels.get(key);
-    const representative = panel.series[0]?.record;
-    if (representative && !sameConditions(representative, record, index)) {
-      warnings.push(
-        `${record.title} and ${representative.title} differ in phase or recorded fixed conditions. Compare with care.`,
-      );
-    }
-    if (
-      representative &&
-      config.x === "temperature" &&
-      record.variables.length !== representative.variables.length
-    ) {
-      warnings.push(
-        `${record.title} and ${representative.title} have different independent variables. Review the selected slices.`,
-      );
-    }
     const options = Object.hasOwn(config.series, record.id)
       ? config.series[record.id]
       : {};
@@ -286,6 +288,22 @@ export async function preparePlots(records, config, index, loadRows) {
           warnings,
         )
       : modelSeries(record, axis, xUnit, panel.yUnit, options, warnings);
+    const representative = panel.series[0];
+    if (
+      representative &&
+      !sameConditions(
+        representative.record,
+        record,
+        index,
+        config.x,
+        representative.slices,
+        detail.slices,
+      )
+    ) {
+      warnings.push(
+        `${record.title} and ${representative.record.title} differ in phase, fixed conditions, or slice coordinates, or report conditions approximately. Compare with care.`,
+      );
+    }
     panel.series.push({ record, axis, ...detail });
   }
   const output = [...panels.values()];

@@ -193,11 +193,7 @@ export function mountWorkbench(root, { candidates, params, embedded = false }) {
     actions.replaceChildren(exportButton, save, load, file, share);
     if (embedded)
       actions.append(
-        link(
-          "Open in comparison",
-          comparisonRoute(config.selected),
-          "button secondary",
-        ),
+        link("Open in comparison", comparisonRoute(config), "button secondary"),
       );
   }
 
