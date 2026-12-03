@@ -1,0 +1,627 @@
+NGDB — Noble Gas Database
+Project Context and Development Instructions
+
+You are working on NGDB (Noble Gas Database), an open-source scientific database and interactive web application dedicated to the physical properties of noble gases and noble-gas-based detector media.
+
+Your task is to develop this project into a reliable, extensible and scientifically rigorous reference platform for detector physicists and researchers.
+
+Before implementing major features, understand the scientific requirements and overall architecture described below. Make reasonable engineering decisions, but do not sacrifice scientific accuracy, data traceability or maintainability for implementation convenience.
+
+1. Project Overview
+
+NGDB aims to be an encyclopedia of noble gas media and their physical properties, particularly in the context of particle detectors and radiation detection.
+
+The database should include:
+
+Pure noble gases: helium, neon, argon, krypton and xenon.
+Binary and multicomponent mixtures.
+Gaseous, liquid and solid phases.
+Experimental measurements.
+Theoretical calculations.
+Numerical simulations.
+Published parametrizations and empirical fits.
+Relevant thermodynamic, optical, scintillation and charge-transport properties.
+
+Examples of relevant properties include:
+
+Scintillation yield.
+Scintillation spectra and decay times.
+Electron and ion drift velocities.
+Longitudinal and transverse diffusion.
+Electron and ion mobility.
+Townsend ionization coefficients.
+Attachment coefficients.
+Refractive index.
+Absorption and scattering lengths.
+Density.
+Pressure and temperature dependencies.
+Dielectric properties.
+
+The application should allow users to explore a medium, inspect its properties, compare scientific datasets, visualize dependencies and retrieve the original scientific references.
+
+NGDB should be more than a static collection of tables: its central feature should be an interactive scientific visualization and comparison system.
+
+2. General Architecture and Technology
+
+The project will be hosted in a GitHub repository and deployed using GitHub Pages.
+
+The repository should be designed around a static-site architecture. The deployed application must not depend on a permanently running backend server.
+
+Preferred development environment:
+
+Nix: Reproducible development environment.
+direnv: Automatic environment loading.
+just: Common development and maintenance commands.
+GitHub Actions: Continuous integration, validation and deployment.
+GitHub Pages: Website hosting.
+
+Use a declarative Nix development environment, with a .envrc file that activates it through direnv.
+
+Provide a justfile with convenient commands for development, building, testing, formatting, linting and data validation.
+
+Choose the frontend framework, plotting libraries and other dependencies based on project requirements. Prefer mature, actively maintained libraries.
+
+Keep the application modular. Separate scientific data handling, validation, mathematical evaluation, visualization and user-interface components.
+
+Avoid introducing unnecessary infrastructure, databases or backend services.
+
+3. Scientific Data Model
+
+The scientific data model is the most important architectural component.
+
+It must be flexible enough to accommodate different types of experimental and theoretical data without requiring changes to the underlying architecture whenever a new physical property is introduced.
+
+Distinguish between:
+
+Medium composition.
+Physical phase.
+Physical properties.
+Datasets.
+Independent variables.
+Fixed experimental conditions.
+Uncertainties.
+References and provenance.
+Parametrizations.
+3.1. Compositions and mixtures
+
+Distinguish between a mixture family and an individual composition.
+
+For example:
+
+Mixture family: Argon-Xenon.
+Composition: Ar 90 mol%, Xe 10 mol%.
+Composition: Ar 95 mol%, Xe 5 mol%.
+
+A composition consists of one or more chemical constituents and their relative proportions.
+
+Support:
+
+Pure substances.
+Binary mixtures.
+Multicomponent mixtures.
+Variable mixture compositions.
+
+Mole fractions should be supported as a standard representation. Also support mass fractions, volume fractions, partial pressures and other experimentally reported composition conventions when relevant.
+
+Preserve the original composition values and conventions. Provide normalized representations and conversions where physically justified.
+
+Composition can itself be an independent variable in a dataset or parametrization.
+
+Allow phase-specific compositions when necessary. Do not assume that the composition of a liquid mixture must be identical to that of its gaseous counterpart.
+
+3.2. Physical phases
+
+Initially support only three phases:
+
+Gas.
+Liquid.
+Solid.
+
+Phase should be explicitly associated with a physical medium state.
+
+Do not attempt to implement a general thermodynamic phase-equilibrium framework, supercritical states, metastable states or complex phase-transition modeling.
+
+Temperature, pressure and density should be representable as fixed conditions or independent variables.
+
+3.3. Properties and taxonomy
+
+Properties must be defined in a centralized registry.
+
+Use a hierarchical taxonomy with categories such as:
+
+Scintillation.
+Electron and ion transport.
+Optical properties.
+Thermodynamic properties.
+Electrical properties.
+Material properties.
+
+A property definition should contain, where applicable:
+
+Stable identifier.
+Name.
+Description.
+Mathematical symbol.
+Physical dimensions.
+Canonical unit.
+Category.
+Variants.
+Relevant qualifiers.
+Measurement conventions.
+
+Distinguish between parent properties, variants and qualifiers.
+
+For example:
+
+Parent property: Drift velocity.
+Qualifier: Electron, positive ion or negative ion.
+
+Likewise:
+
+Parent property: Diffusion coefficient.
+Qualifiers: Particle species and longitudinal/transverse direction.
+
+Related but physically different quantities must not be silently treated as equivalent.
+
+For example, scintillation yield and detected photoelectron yield are distinct quantities. Similarly, phase refractive index and group refractive index must remain distinguishable.
+
+Allow structured measurement-convention metadata whenever relevant.
+
+3.4. Datasets
+
+A dataset represents a coherent collection of scientific measurements or calculated values associated with a medium and property.
+
+Support datasets with zero or more independent variables:
+
+Zero-dimensional: A single numerical value.
+One-dimensional: A property as a function of one variable.
+Multidimensional: A property as a function of multiple variables.
+
+Examples:
+
+Scintillation yield at a specified temperature and pressure.
+Electron drift velocity as a function of reduced electric field.
+Refractive index as a function of wavelength and temperature.
+Density as a function of pressure and temperature.
+Drift velocity as a function of reduced electric field and mixture composition.
+
+Distinguish between independent variables, dependent variables and fixed conditions.
+
+A condition may be fixed in one dataset and scanned as an independent variable in another.
+
+Each dataset should include, where applicable:
+
+Unique identifier.
+Title and description.
+Medium/composition.
+Physical phase.
+Property and qualifiers.
+Origin.
+Independent variables.
+Fixed conditions.
+Numerical data.
+Original units.
+Canonical units or conversion information.
+Uncertainties.
+Measurement conventions.
+References.
+Provenance information.
+Additional scientific notes.
+
+Support experimental, simulated, theoretical, compiled, digitized and derived data.
+
+3.5. Numerical data storage
+
+Use a hybrid storage approach.
+
+Prefer CSV for ordinary tabular datasets, particularly one-dimensional and relatively small irregular datasets.
+
+Support HDF5 or NetCDF for large multidimensional datasets, regular grids and simulation outputs.
+
+Keep metadata separate from numerical data.
+
+Use consistent conventions for numerical data, units, missing values and coordinate dimensions.
+
+Do not force every dataset into a two-column CSV representation.
+
+3.6. Units
+
+Preserve the original numerical values and units reported by the source.
+
+Also provide canonical units and unit conversions.
+
+Never silently overwrite original values during conversion.
+
+Use a mature physical-units library rather than implementing a custom unit-conversion system.
+
+Ensure that dimensional compatibility is checked before performing conversions.
+
+Dimensionless quantities must still retain their physical definitions and semantic identities.
+
+3.7. Uncertainties
+
+Support extensible uncertainty representations.
+
+At minimum, accommodate:
+
+Symmetric uncertainties.
+Asymmetric uncertainties.
+Statistical uncertainties.
+Systematic uncertainties.
+Upper and lower limits.
+
+Design the schema to allow covariance matrices and correlated uncertainties in the future.
+
+Do not assume that systematic uncertainties are statistically independent between measurements.
+
+Uncertainty information should be optional when the original source does not provide it.
+
+4. References and Scientific Provenance
+
+Scientific traceability is a fundamental requirement.
+
+A dataset should support multiple references of different types.
+
+Examples include:
+
+Journal articles.
+Preprints.
+Technical reports.
+Theses.
+Conference proceedings.
+Conference slides.
+Public datasets.
+Git repositories.
+Software documentation.
+Public websites and other scientific documents.
+
+Support DOI identifiers, URLs and bibliographic metadata whenever available.
+
+If numerical data are available in a public repository or supplementary material, provide a link to the actual data whenever possible, rather than only linking to the publication.
+
+Preserve information about where individual datasets originated.
+
+Distinguish between original experimental measurements, digitized values, compiled data and derived results.
+
+For digitized data, record the original publication and, where possible, the extraction method.
+
+For simulation data, preserve information about the software, version, relevant input parameters and methodology whenever available.
+
+Missing information must remain explicitly unknown. Never invent references, conditions or measurement details.
+
+5. Parametrizations and Mathematical Models
+
+Parametrizations are independent entities associated with a medium and property.
+
+Distinguish between:
+
+Empirical fits.
+Theoretical models.
+Simulation-derived parametrizations.
+
+A parametrization should describe one physical property. Do not introduce multi-output parametrizations initially.
+
+Each parametrization should support:
+
+Unique identifier.
+Associated medium and phase.
+Associated property and qualifiers.
+Independent variables.
+Mathematical expression.
+Named parameters.
+Parameter values and units.
+Parameter uncertainties.
+Covariance information, when available.
+Validity domain.
+References.
+Associated source datasets, when known.
+Additional scientific notes.
+5.1. Mathematical representation
+
+Store expressions using a canonical machine-readable mathematical representation.
+
+Generate the following representations from the canonical expression:
+
+LaTeX for equation display.
+Python.
+C++.
+JavaScript.
+Other programming languages when practical.
+
+Do not maintain independent handwritten equations for each output format.
+
+The canonical mathematical representation must be the source of truth.
+
+Use a restricted mathematical expression parser and evaluator. Never execute arbitrary code supplied through scientific data files.
+
+5.2. Evaluation
+
+Evaluate parametrizations dynamically when needed.
+
+Do not rely exclusively on precomputed curves.
+
+The website should be capable of generating numerical samples from the stored expressions and parameters.
+
+Allow users to explore parametrizations interactively where appropriate.
+
+Preserve published parameter values. Any user-modified parameters must be temporary and clearly distinguished from the original values.
+
+5.3. Validity ranges and extrapolation
+
+Every parametrization should specify its validity domain when known.
+
+Allow evaluation outside this domain, but explicitly flag extrapolated results.
+
+Never silently present extrapolated values as validated predictions.
+
+Distinguish between the published validity domain and the domain requested by the user.
+
+6. Visualization System
+
+Visualization is one of the central features of NGDB.
+
+Implement two complementary interfaces using the same underlying scientific plotting engine.
+
+6.1. Embedded visualizations
+
+Individual medium and property pages should include relevant plots.
+
+Users should be able to:
+
+Inspect available datasets.
+Select individual datasets.
+Overlay associated parametrizations.
+View experimental conditions.
+Toggle curves and datasets.
+Inspect references.
+Explore the dependency of properties on physical variables.
+6.2. Dedicated comparison workspace
+
+Implement a separate workspace for more advanced comparisons.
+
+It should eventually support:
+
+Combining datasets from different media.
+Comparing different publications.
+Overlaying multiple parametrizations.
+Plotting multiple properties sharing a common independent variable.
+Multiple Y axes when appropriate.
+Separate panels for quantities with different physical dimensions.
+Linear and logarithmic axes.
+Unit conversions.
+Interactive parameter exploration.
+Data transformations.
+Interpolation and resampling.
+Exporting plots and numerical data.
+Saving and sharing plot configurations.
+
+Different datasets should be compared only when their physical definitions and conditions are sufficiently compatible.
+
+Implement compatibility checks and warnings.
+
+Do not silently compare physically different properties.
+
+Preserve the original data when applying transformations.
+
+Interpolation, resampling and extrapolation should be explicit operations.
+
+6.3. Plot configurations
+
+Support saving plot configurations in a portable, version-controlled-friendly format, preferably JSON.
+
+A saved configuration should identify the selected datasets, parametrizations, axes, units, transformations and display settings.
+
+The same configuration should be usable in the embedded visualizer and comparison workspace wherever applicable.
+
+7. Data Validation and Contribution Workflow
+
+NGDB is a curated scientific database.
+
+Scientific data will be added to the repository through GitHub pull requests.
+
+The repository is the source of truth.
+
+Implement automated validation through GitHub Actions.
+
+Validation should cover:
+
+Metadata schema compliance.
+Unique identifiers.
+Referential integrity.
+Valid medium and property references.
+Valid units and dimensional compatibility.
+Valid numerical data.
+Correct variable definitions.
+Consistency of mixture compositions.
+Valid parametrization expressions.
+Valid parameter definitions.
+Reference integrity.
+Presence of required provenance information.
+Consistency between metadata and numerical files.
+
+Scientific checks should be distinguished from purely structural checks.
+
+Not every scientifically unusual value should automatically cause rejection. Where appropriate, generate warnings for maintainer review.
+
+Provide useful error messages that identify the affected file and field.
+
+Contributions should be reviewed by maintainers before merging.
+
+Do not allow invalid data to reach the deployed website.
+
+8. Repository Organization
+
+Design a modular repository with a clear separation between:
+
+Scientific data.
+Data schemas.
+Shared registries.
+Frontend application.
+Scientific computation.
+Visualization.
+Validation.
+Documentation.
+Development infrastructure.
+
+A possible initial structure is:
+
+text
+NGDB/
+├── data/
+│   ├── schema/
+│   ├── registry/
+│   ├── media/
+│   ├── datasets/
+│   ├── parametrizations/
+│   └── references/
+│
+├── src/
+│   ├── components/
+│   ├── pages/
+│   ├── visualization/
+│   ├── comparison/
+│   ├── scientific/
+│   └── styles/
+│
+├── scripts/
+│   ├── validation/
+│   ├── data-processing/
+│   └── generation/
+│
+├── docs/
+│   ├── architecture/
+│   ├── data-model/
+│   └── contributing/
+│
+├── tests/
+├── flake.nix
+├── .envrc
+├── justfile
+├── README.md
+└── .github/
+    └── workflows/
+
+
+This is a suggested starting point, not a rigid requirement. Adjust it when a better structure is justified.
+
+Avoid creating unnecessary directory nesting or excessive abstraction.
+
+9. User Interface and User Experience
+
+The website should feel like a modern scientific reference tool.
+
+Prioritize:
+
+Clear navigation.
+Searchable media and property catalogs.
+Readable scientific tables.
+Proper mathematical notation.
+LaTeX rendering.
+Interactive scientific plots.
+Direct access to references.
+Clear display of units and experimental conditions.
+Responsive layouts.
+Consistent visual language.
+
+Users should be able to navigate naturally from a medium to its properties, from a property to its datasets, and from a dataset to its original references.
+
+Make the comparison workspace discoverable.
+
+Avoid excessive visual decoration. Scientific information and visualizations should be the focus.
+
+10. Development Philosophy
+
+Follow these principles throughout development:
+
+Scientific correctness takes priority over convenience.
+Keep the scientific data model independent of the frontend.
+Preserve original measurements and source information.
+Prefer explicit metadata over implicit assumptions.
+Never silently perform scientifically questionable conversions or comparisons.
+Make schemas extensible without making ordinary datasets unnecessarily complicated.
+Prefer established libraries over custom implementations.
+Keep the application compatible with static hosting.
+Write automated tests for scientific calculations and validation.
+Document architectural decisions and non-obvious scientific conventions.
+
+Do not introduce a backend or external database unless a concrete requirement justifies it.
+
+Do not implement speculative features simply because they might be useful someday.
+
+11. Implementation Strategy
+
+Develop NGDB incrementally.
+
+Recommended milestones:
+
+Milestone 1 — Foundations
+
+Initialize the Nix development environment.
+Configure direnv and just.
+Establish the frontend application.
+Configure formatting, linting and tests.
+Establish GitHub Actions and GitHub Pages deployment.
+
+Milestone 2 — Scientific data model
+
+Define schemas and registries.
+Implement medium and composition definitions.
+Implement property definitions.
+Implement datasets and references.
+Implement unit handling.
+Implement data validation.
+
+Milestone 3 — Data access and presentation
+
+Implement data loading.
+Build media navigation.
+Build property pages.
+Display datasets, conditions and references.
+Implement scientific tables.
+
+Milestone 4 — Parametrizations
+
+Define the canonical mathematical representation.
+Implement expression validation and evaluation.
+Generate LaTeX.
+Implement programming-language exports.
+Implement validity-range handling.
+
+Milestone 5 — Visualization
+
+Implement embedded plots.
+Support multiple datasets.
+Overlay parametrizations.
+Implement unit conversions and compatibility checks.
+
+Milestone 6 — Comparison workspace
+
+Implement advanced dataset selection.
+Support multiple properties and axes.
+Add transformations and interpolation.
+Implement plot configurations and exports.
+
+Milestone 7 — Scientific data population
+
+Add representative noble-gas datasets.
+Add parametrizations and references.
+Test the complete contribution and validation workflow.
+12. Instructions for Codex
+
+Treat this document as the project's persistent scientific and architectural context.
+
+Before implementing a substantial feature:
+
+Inspect the existing repository.
+Understand the existing architecture.
+Check whether relevant functionality already exists.
+Avoid duplicating existing abstractions.
+Explain significant architectural decisions.
+
+When requirements are ambiguous, prefer the simplest implementation consistent with the scientific requirements. Ask for clarification when a decision could materially affect the scientific data model.
+
+Do not populate the database with invented scientific measurements or fabricated references. Use clearly identified test fixtures when real data are unavailable.
+
+Prioritize a coherent, working application over implementing every planned feature simultaneously.
+
+The ultimate objective is to build a maintainable, extensible and scientifically trustworthy Noble Gas Database (NGDB) that can grow into a comprehensive reference platform for detector physics.
