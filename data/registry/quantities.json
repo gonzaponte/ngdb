@@ -1,0 +1,42 @@
+[
+  {
+    "id": "temperature",
+    "name": "Temperature",
+    "unit": "K"
+  },
+  {
+    "id": "pressure",
+    "name": "Pressure",
+    "unit": "Pa"
+  },
+  {
+    "id": "density",
+    "name": "Mass density",
+    "unit": "kg/m^3"
+  },
+  {
+    "id": "wavelength",
+    "name": "Wavelength",
+    "unit": "nm"
+  },
+  {
+    "id": "field",
+    "name": "Electric field",
+    "unit": "V/m"
+  },
+  {
+    "id": "reduced-electric-field",
+    "name": "Reduced electric field",
+    "unit": "Td"
+  },
+  {
+    "id": "argon-mole-fraction",
+    "name": "Argon mole fraction",
+    "unit": "fraction"
+  },
+  {
+    "id": "xenon-mole-fraction",
+    "name": "Xenon mole fraction",
+    "unit": "fraction"
+  }
+]

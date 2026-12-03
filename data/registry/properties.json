@@ -1,0 +1,87 @@
+[
+  {
+    "id": "density",
+    "name": "Mass density",
+    "unit": "kg/m^3",
+    "category": "thermodynamics",
+    "description": "Mass per unit volume.",
+    "symbol": "ρ"
+  },
+  {
+    "id": "vapor-pressure",
+    "name": "Saturation vapor pressure",
+    "unit": "Pa",
+    "category": "thermodynamics",
+    "description": "Equilibrium vapor pressure above the liquid phase.",
+    "symbol": "Pₛₐₜ"
+  },
+  {
+    "id": "sound-speed",
+    "name": "Speed of sound",
+    "unit": "m/s",
+    "category": "thermodynamics",
+    "description": "Speed of small acoustic disturbances under the reported conditions.",
+    "symbol": "c"
+  },
+  {
+    "id": "triple-point-temperature",
+    "name": "Triple-point temperature",
+    "unit": "K",
+    "category": "thermodynamics",
+    "description": "Temperature of solid, liquid, and vapor coexistence."
+  },
+  {
+    "id": "molar-mass",
+    "name": "Molar mass",
+    "unit": "g/mol",
+    "category": "material",
+    "description": "Mass per mole of the reported elemental or isotopic composition.",
+    "symbol": "M"
+  },
+  {
+    "id": "refractive-index",
+    "name": "Refractive index",
+    "unit": "fraction",
+    "category": "optical",
+    "description": "Ratio of vacuum light speed to the reported propagation speed.",
+    "qualifiers": {
+      "type": ["phase", "group"]
+    }
+  },
+  {
+    "id": "scintillation-yield",
+    "name": "Scintillation photon yield",
+    "unit": "MeV^-1",
+    "category": "scintillation",
+    "description": "Scintillation photons emitted per deposited energy.",
+    "conventionFields": ["excitation"]
+  },
+  {
+    "id": "drift-velocity",
+    "name": "Drift velocity",
+    "unit": "m/s",
+    "category": "transport",
+    "description": "Net particle drift velocity in a specified field.",
+    "qualifiers": {
+      "particle": ["electron", "positive ion", "negative ion"]
+    }
+  },
+  {
+    "id": "diffusion-coefficient",
+    "name": "Diffusion coefficient",
+    "unit": "m^2/s",
+    "category": "transport",
+    "description": "Rate at which a particle population spreads through the medium.",
+    "qualifiers": {
+      "particle": ["electron", "positive ion", "negative ion"],
+      "direction": ["longitudinal", "transverse"]
+    }
+  },
+  {
+    "id": "relative-permittivity",
+    "name": "Relative permittivity",
+    "unit": "fraction",
+    "category": "electrical",
+    "description": "Permittivity of the medium relative to that of free space."
+  }
+]

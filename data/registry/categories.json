@@ -1,0 +1,26 @@
+[
+  {
+    "id": "thermodynamics",
+    "name": "Thermodynamic properties"
+  },
+  {
+    "id": "optical",
+    "name": "Optical properties"
+  },
+  {
+    "id": "scintillation",
+    "name": "Scintillation"
+  },
+  {
+    "id": "transport",
+    "name": "Electron and ion transport"
+  },
+  {
+    "id": "electrical",
+    "name": "Electrical properties"
+  },
+  {
+    "id": "material",
+    "name": "Material properties"
+  }
+]

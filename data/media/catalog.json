@@ -1,0 +1,126 @@
+[
+  {
+    "id": "helium",
+    "name": "Helium",
+    "symbol": "He",
+    "phases": ["gas", "liquid", "solid"],
+    "composition": {
+      "basis": "mole-fraction",
+      "unit": "fraction",
+      "constituents": [
+        {
+          "species": "helium",
+          "value": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "neon",
+    "name": "Neon",
+    "symbol": "Ne",
+    "phases": ["gas", "liquid", "solid"],
+    "composition": {
+      "basis": "mole-fraction",
+      "unit": "fraction",
+      "constituents": [
+        {
+          "species": "neon",
+          "value": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "argon",
+    "name": "Argon",
+    "symbol": "Ar",
+    "phases": ["gas", "liquid", "solid"],
+    "composition": {
+      "basis": "mole-fraction",
+      "unit": "fraction",
+      "constituents": [
+        {
+          "species": "argon",
+          "value": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "krypton",
+    "name": "Krypton",
+    "symbol": "Kr",
+    "phases": ["gas", "liquid", "solid"],
+    "composition": {
+      "basis": "mole-fraction",
+      "unit": "fraction",
+      "constituents": [
+        {
+          "species": "krypton",
+          "value": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "xenon",
+    "name": "Xenon",
+    "symbol": "Xe",
+    "phases": ["gas", "liquid", "solid"],
+    "composition": {
+      "basis": "mole-fraction",
+      "unit": "fraction",
+      "constituents": [
+        {
+          "species": "xenon",
+          "value": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "argon-xenon-5",
+    "name": "Argon–xenon (5 mol% Xe)",
+    "symbol": "Ar–Xe",
+    "family": "argon-xenon",
+    "phases": ["gas"],
+    "description": "Nominal gas mixture composition. No evaluated property data have been added.",
+    "composition": {
+      "basis": "mole-fraction",
+      "unit": "percentFraction",
+      "constituents": [
+        {
+          "species": "argon",
+          "value": 95
+        },
+        {
+          "species": "xenon",
+          "value": 5
+        }
+      ]
+    }
+  },
+  {
+    "id": "argon-xenon-10",
+    "name": "Argon–xenon (10 mol% Xe)",
+    "symbol": "Ar–Xe",
+    "family": "argon-xenon",
+    "phases": ["gas"],
+    "description": "Nominal gas mixture composition. No evaluated property data have been added.",
+    "composition": {
+      "basis": "mole-fraction",
+      "unit": "percentFraction",
+      "constituents": [
+        {
+          "species": "argon",
+          "value": 90
+        },
+        {
+          "species": "xenon",
+          "value": 10
+        }
+      ]
+    }
+  }
+]

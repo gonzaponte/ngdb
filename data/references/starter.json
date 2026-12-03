@@ -1,0 +1,122 @@
+[
+  {
+    "id": "nist-helium",
+    "title": "Helium — NIST Chemistry WebBook",
+    "authors": ["National Institute of Standards and Technology"],
+    "kind": "website",
+    "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7440597"
+  },
+  {
+    "id": "nist-neon",
+    "title": "Neon — NIST Chemistry WebBook",
+    "authors": ["National Institute of Standards and Technology"],
+    "kind": "website",
+    "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7440019"
+  },
+  {
+    "id": "nist-argon",
+    "title": "Argon — NIST Chemistry WebBook",
+    "authors": ["National Institute of Standards and Technology"],
+    "kind": "website",
+    "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7440371"
+  },
+  {
+    "id": "nist-krypton",
+    "title": "Krypton — NIST Chemistry WebBook",
+    "authors": ["National Institute of Standards and Technology"],
+    "kind": "website",
+    "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7439909"
+  },
+  {
+    "id": "nist-xenon",
+    "title": "Xenon — NIST Chemistry WebBook",
+    "authors": ["National Institute of Standards and Technology"],
+    "kind": "website",
+    "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7440633"
+  },
+  {
+    "id": "nist-fluid-argon",
+    "title": "Argon isobaric fluid properties — NIST Chemistry WebBook",
+    "kind": "dataset",
+    "authors": ["National Institute of Standards and Technology"],
+    "url": "https://webbook.nist.gov/cgi/fluid.cgi?ID=C7440371&Action=Page",
+    "dataUrl": "https://webbook.nist.gov/cgi/fluid.cgi?Action=Data&Wide=on&ID=C7440371&Type=IsoBar&Digits=5&P=1&TLow=180&THigh=260&TInc=10&RefState=DEF&TUnit=K&PUnit=bar&DUnit=kg%2Fm3&HUnit=kJ%2Fkg&WUnit=m%2Fs&VisUnit=uPa%2As&STUnit=N%2Fm"
+  },
+  {
+    "id": "nist-fluid-krypton",
+    "title": "Krypton isobaric fluid properties — NIST Chemistry WebBook",
+    "kind": "dataset",
+    "authors": ["National Institute of Standards and Technology"],
+    "url": "https://webbook.nist.gov/cgi/fluid.cgi?ID=C7439909&Action=Page",
+    "dataUrl": "https://webbook.nist.gov/cgi/fluid.cgi?Action=Data&Wide=on&ID=C7439909&Type=IsoBar&Digits=5&P=1&TLow=180&THigh=260&TInc=10&RefState=DEF&TUnit=K&PUnit=bar&DUnit=kg%2Fm3&HUnit=kJ%2Fkg&WUnit=m%2Fs&VisUnit=uPa%2As&STUnit=N%2Fm"
+  },
+  {
+    "id": "nist-fluid-xenon",
+    "title": "Xenon isobaric fluid properties — NIST Chemistry WebBook",
+    "kind": "dataset",
+    "authors": ["National Institute of Standards and Technology"],
+    "url": "https://webbook.nist.gov/cgi/fluid.cgi?ID=C7440633&Action=Page",
+    "dataUrl": "https://webbook.nist.gov/cgi/fluid.cgi?Action=Data&Wide=on&ID=C7440633&Type=IsoBar&Digits=5&P=1&TLow=180&THigh=260&TInc=10&RefState=DEF&TUnit=K&PUnit=bar&DUnit=kg%2Fm3&HUnit=kJ%2Fkg&WUnit=m%2Fs&VisUnit=uPa%2As&STUnit=N%2Fm"
+  },
+  {
+    "id": "ancsin-1978",
+    "title": "Vapor Pressure and Triple Point of Neon and the Influence of Impurities on these Properties",
+    "kind": "article",
+    "authors": ["J. Ancsin"],
+    "year": 1978,
+    "publication": "Metrologia 14(1), 1"
+  },
+  {
+    "id": "nist-neon-phase-change",
+    "title": "Neon phase change data — NIST Chemistry WebBook",
+    "kind": "website",
+    "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7440019&Mask=4"
+  },
+  {
+    "id": "nist-argon-antoine",
+    "title": "Argon Antoine coefficients — NIST Chemistry WebBook",
+    "kind": "website",
+    "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7440371&Mask=4&Type=ANTOINE&Units=SI"
+  },
+  {
+    "id": "drii-rabinovich-1966",
+    "title": "Dependence of Vapor Pressure of Argon",
+    "kind": "article",
+    "authors": ["L. I. Drii", "V. A. Rabinovich"],
+    "year": 1966,
+    "publication": "Zh. Fiz. Khim. 40, 709–711"
+  },
+  {
+    "id": "mccain-ziegler-1967",
+    "title": "The Critical Temperature, Critical Pressure, and Vapor Pressure of Argon",
+    "kind": "article",
+    "authors": ["W. D. McCain Jr.", "W. T. Ziegler"],
+    "year": 1967,
+    "publication": "J. Chem. Eng. Data 12(2), 199–202",
+    "doi": "10.1021/je60033a012"
+  },
+  {
+    "id": "nist-xenon-antoine",
+    "title": "Xenon Antoine coefficients — NIST Chemistry WebBook",
+    "kind": "website",
+    "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7440633&Mask=4&Type=ANTOINE&Units=SI"
+  },
+  {
+    "id": "chen-1975",
+    "title": "The Enthalpy of Vaporization and Internal Energy of Liquid Argon, Krypton, and Xenon Determined from Vapor Pressures",
+    "kind": "article",
+    "authors": ["H. H. Chen", "C. C. Lim", "R. A. Aziz"],
+    "year": 1975,
+    "publication": "J. Chem. Thermodyn. 7(2), 191–199",
+    "doi": "10.1016/0021-9614(75)90268-2"
+  },
+  {
+    "id": "michels-wassenaar-1950",
+    "title": "Vapour Pressure of Liquid Xenon",
+    "kind": "article",
+    "authors": ["A. Michels", "T. Wassenaar"],
+    "year": 1950,
+    "publication": "Physica 16(3), 253–256",
+    "doi": "10.1016/0031-8914(50)90023-1"
+  }
+]

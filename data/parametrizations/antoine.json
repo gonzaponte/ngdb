@@ -1,0 +1,262 @@
+[
+  {
+    "id": "argon-antoine-drii-rabinovich-1966",
+    "title": "Argon · Antoine fit to Drii et al. (1966)",
+    "medium": "argon",
+    "phase": "liquid",
+    "property": "vapor-pressure",
+    "kind": "empirical",
+    "references": ["nist-argon-antoine", "drii-rabinovich-1966"],
+    "notes": [
+      "NIST fitted these coefficients to the cited source data. The fit describes liquid–vapor coexistence."
+    ],
+    "expression": {
+      "op": "^",
+      "args": [
+        10,
+        {
+          "op": "-",
+          "args": [
+            "A",
+            {
+              "op": "/",
+              "args": [
+                "B",
+                {
+                  "op": "+",
+                  "args": ["T", "C"]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "variables": [
+      {
+        "id": "T",
+        "quantity": "temperature",
+        "unit": "K"
+      }
+    ],
+    "outputUnit": "bar",
+    "parameters": [
+      {
+        "id": "A",
+        "value": 3.29555,
+        "unit": "fraction"
+      },
+      {
+        "id": "B",
+        "value": 215.24,
+        "unit": "K"
+      },
+      {
+        "id": "C",
+        "value": -22.233,
+        "unit": "K"
+      }
+    ],
+    "validity": {
+      "T": {
+        "min": 83.78,
+        "max": 150.72
+      }
+    }
+  },
+  {
+    "id": "argon-antoine-mccain-ziegler-1967",
+    "title": "Argon · Antoine fit to Jr. et al. (1967)",
+    "medium": "argon",
+    "phase": "liquid",
+    "property": "vapor-pressure",
+    "kind": "empirical",
+    "references": ["nist-argon-antoine", "mccain-ziegler-1967"],
+    "notes": [
+      "NIST fitted these coefficients to the cited source data. The fit describes liquid–vapor coexistence."
+    ],
+    "expression": {
+      "op": "^",
+      "args": [
+        10,
+        {
+          "op": "-",
+          "args": [
+            "A",
+            {
+              "op": "/",
+              "args": [
+                "B",
+                {
+                  "op": "+",
+                  "args": ["T", "C"]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "variables": [
+      {
+        "id": "T",
+        "quantity": "temperature",
+        "unit": "K"
+      }
+    ],
+    "outputUnit": "bar",
+    "parameters": [
+      {
+        "id": "A",
+        "value": 4.46903,
+        "unit": "fraction"
+      },
+      {
+        "id": "B",
+        "value": 481.012,
+        "unit": "K"
+      },
+      {
+        "id": "C",
+        "value": 22.156,
+        "unit": "K"
+      }
+    ],
+    "validity": {
+      "T": {
+        "min": 114.4,
+        "max": 150.31
+      }
+    }
+  },
+  {
+    "id": "xenon-antoine-chen-1975",
+    "title": "Xenon · Antoine fit to Chen et al. (1975)",
+    "medium": "xenon",
+    "phase": "liquid",
+    "property": "vapor-pressure",
+    "kind": "empirical",
+    "references": ["nist-xenon-antoine", "chen-1975"],
+    "notes": [
+      "NIST fitted these coefficients to the cited source data. The fit describes liquid–vapor coexistence."
+    ],
+    "expression": {
+      "op": "^",
+      "args": [
+        10,
+        {
+          "op": "-",
+          "args": [
+            "A",
+            {
+              "op": "/",
+              "args": [
+                "B",
+                {
+                  "op": "+",
+                  "args": ["T", "C"]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "variables": [
+      {
+        "id": "T",
+        "quantity": "temperature",
+        "unit": "K"
+      }
+    ],
+    "outputUnit": "bar",
+    "parameters": [
+      {
+        "id": "A",
+        "value": 2.83881,
+        "unit": "fraction"
+      },
+      {
+        "id": "B",
+        "value": 326.595,
+        "unit": "K"
+      },
+      {
+        "id": "C",
+        "value": -49.796,
+        "unit": "K"
+      }
+    ],
+    "validity": {
+      "T": {
+        "min": 161.43,
+        "max": 162.63
+      }
+    }
+  },
+  {
+    "id": "xenon-antoine-michels-wassenaar-1950",
+    "title": "Xenon · Antoine fit to Michels et al. (1950)",
+    "medium": "xenon",
+    "phase": "liquid",
+    "property": "vapor-pressure",
+    "kind": "empirical",
+    "references": ["nist-xenon-antoine", "michels-wassenaar-1950"],
+    "notes": [
+      "NIST fitted these coefficients to the cited source data. The fit describes liquid–vapor coexistence."
+    ],
+    "expression": {
+      "op": "^",
+      "args": [
+        10,
+        {
+          "op": "-",
+          "args": [
+            "A",
+            {
+              "op": "/",
+              "args": [
+                "B",
+                {
+                  "op": "+",
+                  "args": ["T", "C"]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "variables": [
+      {
+        "id": "T",
+        "quantity": "temperature",
+        "unit": "K"
+      }
+    ],
+    "outputUnit": "bar",
+    "parameters": [
+      {
+        "id": "A",
+        "value": 3.80675,
+        "unit": "fraction"
+      },
+      {
+        "id": "B",
+        "value": 577.661,
+        "unit": "K"
+      },
+      {
+        "id": "C",
+        "value": -13.0,
+        "unit": "K"
+      }
+    ],
+    "validity": {
+      "T": {
+        "min": 161.7,
+        "max": 184.7
+      }
+    }
+  }
+]

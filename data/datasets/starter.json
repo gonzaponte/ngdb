@@ -1,0 +1,357 @@
+[
+  {
+    "id": "helium-molar-mass",
+    "title": "Helium molar mass",
+    "medium": "helium",
+    "phase": null,
+    "property": "molar-mass",
+    "references": ["nist-helium"],
+    "origin": "compiled",
+    "provenance": {
+      "summary": "Numerical molar mass from the WebBook molecular-weight entry."
+    },
+    "variables": [],
+    "dependent": {
+      "unit": "g/mol",
+      "column": "molar_mass"
+    },
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/helium-molar-mass.csv"
+    }
+  },
+  {
+    "id": "neon-molar-mass",
+    "title": "Neon molar mass",
+    "medium": "neon",
+    "phase": null,
+    "property": "molar-mass",
+    "references": ["nist-neon"],
+    "origin": "compiled",
+    "provenance": {
+      "summary": "Numerical molar mass from the WebBook molecular-weight entry."
+    },
+    "variables": [],
+    "dependent": {
+      "unit": "g/mol",
+      "column": "molar_mass"
+    },
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/neon-molar-mass.csv"
+    }
+  },
+  {
+    "id": "argon-molar-mass",
+    "title": "Argon molar mass",
+    "medium": "argon",
+    "phase": null,
+    "property": "molar-mass",
+    "references": ["nist-argon"],
+    "origin": "compiled",
+    "provenance": {
+      "summary": "Numerical molar mass from the WebBook molecular-weight entry."
+    },
+    "variables": [],
+    "dependent": {
+      "unit": "g/mol",
+      "column": "molar_mass"
+    },
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/argon-molar-mass.csv"
+    }
+  },
+  {
+    "id": "krypton-molar-mass",
+    "title": "Krypton molar mass",
+    "medium": "krypton",
+    "phase": null,
+    "property": "molar-mass",
+    "references": ["nist-krypton"],
+    "origin": "compiled",
+    "provenance": {
+      "summary": "Numerical molar mass from the WebBook molecular-weight entry."
+    },
+    "variables": [],
+    "dependent": {
+      "unit": "g/mol",
+      "column": "molar_mass"
+    },
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/krypton-molar-mass.csv"
+    }
+  },
+  {
+    "id": "xenon-molar-mass",
+    "title": "Xenon molar mass",
+    "medium": "xenon",
+    "phase": null,
+    "property": "molar-mass",
+    "references": ["nist-xenon"],
+    "origin": "compiled",
+    "provenance": {
+      "summary": "Numerical molar mass from the WebBook molecular-weight entry."
+    },
+    "variables": [],
+    "dependent": {
+      "unit": "g/mol",
+      "column": "molar_mass"
+    },
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/xenon-molar-mass.csv"
+    }
+  },
+  {
+    "id": "argon-density-1bar",
+    "title": "Argon · gas density at 1 bar",
+    "medium": "argon",
+    "phase": "gas",
+    "property": "density",
+    "references": ["nist-fluid-argon"],
+    "origin": "derived",
+    "provenance": {
+      "summary": "Calculated by the NIST WebBook fluid property service. Temperature and the selected property were copied from its isobaric table.",
+      "dataUrl": "https://webbook.nist.gov/cgi/fluid.cgi?Action=Data&Wide=on&ID=C7440371&Type=IsoBar&Digits=5&P=1&TLow=180&THigh=260&TInc=10&RefState=DEF&TUnit=K&PUnit=bar&DUnit=kg%2Fm3&HUnit=kJ%2Fkg&WUnit=m%2Fs&VisUnit=uPa%2As&STUnit=N%2Fm",
+      "software": "NIST Chemistry WebBook fluid property service"
+    },
+    "variables": [
+      {
+        "id": "T",
+        "quantity": "temperature",
+        "unit": "K",
+        "column": "temperature"
+      }
+    ],
+    "conditions": [
+      {
+        "quantity": "pressure",
+        "value": 1,
+        "unit": "bar"
+      }
+    ],
+    "dependent": {
+      "unit": "kg/m^3",
+      "column": "value"
+    },
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/argon-density-1bar.csv"
+    }
+  },
+  {
+    "id": "argon-sound-speed-1bar",
+    "title": "Argon · gas sound speed at 1 bar",
+    "medium": "argon",
+    "phase": "gas",
+    "property": "sound-speed",
+    "references": ["nist-fluid-argon"],
+    "origin": "derived",
+    "provenance": {
+      "summary": "Calculated by the NIST WebBook fluid property service. Temperature and the selected property were copied from its isobaric table.",
+      "dataUrl": "https://webbook.nist.gov/cgi/fluid.cgi?Action=Data&Wide=on&ID=C7440371&Type=IsoBar&Digits=5&P=1&TLow=180&THigh=260&TInc=10&RefState=DEF&TUnit=K&PUnit=bar&DUnit=kg%2Fm3&HUnit=kJ%2Fkg&WUnit=m%2Fs&VisUnit=uPa%2As&STUnit=N%2Fm",
+      "software": "NIST Chemistry WebBook fluid property service"
+    },
+    "variables": [
+      {
+        "id": "T",
+        "quantity": "temperature",
+        "unit": "K",
+        "column": "temperature"
+      }
+    ],
+    "conditions": [
+      {
+        "quantity": "pressure",
+        "value": 1,
+        "unit": "bar"
+      }
+    ],
+    "dependent": {
+      "unit": "m/s",
+      "column": "value"
+    },
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/argon-sound-speed-1bar.csv"
+    }
+  },
+  {
+    "id": "krypton-density-1bar",
+    "title": "Krypton · gas density at 1 bar",
+    "medium": "krypton",
+    "phase": "gas",
+    "property": "density",
+    "references": ["nist-fluid-krypton"],
+    "origin": "derived",
+    "provenance": {
+      "summary": "Calculated by the NIST WebBook fluid property service. Temperature and the selected property were copied from its isobaric table.",
+      "dataUrl": "https://webbook.nist.gov/cgi/fluid.cgi?Action=Data&Wide=on&ID=C7439909&Type=IsoBar&Digits=5&P=1&TLow=180&THigh=260&TInc=10&RefState=DEF&TUnit=K&PUnit=bar&DUnit=kg%2Fm3&HUnit=kJ%2Fkg&WUnit=m%2Fs&VisUnit=uPa%2As&STUnit=N%2Fm",
+      "software": "NIST Chemistry WebBook fluid property service"
+    },
+    "variables": [
+      {
+        "id": "T",
+        "quantity": "temperature",
+        "unit": "K",
+        "column": "temperature"
+      }
+    ],
+    "conditions": [
+      {
+        "quantity": "pressure",
+        "value": 1,
+        "unit": "bar"
+      }
+    ],
+    "dependent": {
+      "unit": "kg/m^3",
+      "column": "value"
+    },
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/krypton-density-1bar.csv"
+    }
+  },
+  {
+    "id": "krypton-sound-speed-1bar",
+    "title": "Krypton · gas sound speed at 1 bar",
+    "medium": "krypton",
+    "phase": "gas",
+    "property": "sound-speed",
+    "references": ["nist-fluid-krypton"],
+    "origin": "derived",
+    "provenance": {
+      "summary": "Calculated by the NIST WebBook fluid property service. Temperature and the selected property were copied from its isobaric table.",
+      "dataUrl": "https://webbook.nist.gov/cgi/fluid.cgi?Action=Data&Wide=on&ID=C7439909&Type=IsoBar&Digits=5&P=1&TLow=180&THigh=260&TInc=10&RefState=DEF&TUnit=K&PUnit=bar&DUnit=kg%2Fm3&HUnit=kJ%2Fkg&WUnit=m%2Fs&VisUnit=uPa%2As&STUnit=N%2Fm",
+      "software": "NIST Chemistry WebBook fluid property service"
+    },
+    "variables": [
+      {
+        "id": "T",
+        "quantity": "temperature",
+        "unit": "K",
+        "column": "temperature"
+      }
+    ],
+    "conditions": [
+      {
+        "quantity": "pressure",
+        "value": 1,
+        "unit": "bar"
+      }
+    ],
+    "dependent": {
+      "unit": "m/s",
+      "column": "value"
+    },
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/krypton-sound-speed-1bar.csv"
+    }
+  },
+  {
+    "id": "xenon-density-1bar",
+    "title": "Xenon · gas density at 1 bar",
+    "medium": "xenon",
+    "phase": "gas",
+    "property": "density",
+    "references": ["nist-fluid-xenon"],
+    "origin": "derived",
+    "provenance": {
+      "summary": "Calculated by the NIST WebBook fluid property service. Temperature and the selected property were copied from its isobaric table.",
+      "dataUrl": "https://webbook.nist.gov/cgi/fluid.cgi?Action=Data&Wide=on&ID=C7440633&Type=IsoBar&Digits=5&P=1&TLow=180&THigh=260&TInc=10&RefState=DEF&TUnit=K&PUnit=bar&DUnit=kg%2Fm3&HUnit=kJ%2Fkg&WUnit=m%2Fs&VisUnit=uPa%2As&STUnit=N%2Fm",
+      "software": "NIST Chemistry WebBook fluid property service"
+    },
+    "variables": [
+      {
+        "id": "T",
+        "quantity": "temperature",
+        "unit": "K",
+        "column": "temperature"
+      }
+    ],
+    "conditions": [
+      {
+        "quantity": "pressure",
+        "value": 1,
+        "unit": "bar"
+      }
+    ],
+    "dependent": {
+      "unit": "kg/m^3",
+      "column": "value"
+    },
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/xenon-density-1bar.csv"
+    }
+  },
+  {
+    "id": "xenon-sound-speed-1bar",
+    "title": "Xenon · gas sound speed at 1 bar",
+    "medium": "xenon",
+    "phase": "gas",
+    "property": "sound-speed",
+    "references": ["nist-fluid-xenon"],
+    "origin": "derived",
+    "provenance": {
+      "summary": "Calculated by the NIST WebBook fluid property service. Temperature and the selected property were copied from its isobaric table.",
+      "dataUrl": "https://webbook.nist.gov/cgi/fluid.cgi?Action=Data&Wide=on&ID=C7440633&Type=IsoBar&Digits=5&P=1&TLow=180&THigh=260&TInc=10&RefState=DEF&TUnit=K&PUnit=bar&DUnit=kg%2Fm3&HUnit=kJ%2Fkg&WUnit=m%2Fs&VisUnit=uPa%2As&STUnit=N%2Fm",
+      "software": "NIST Chemistry WebBook fluid property service"
+    },
+    "variables": [
+      {
+        "id": "T",
+        "quantity": "temperature",
+        "unit": "K",
+        "column": "temperature"
+      }
+    ],
+    "conditions": [
+      {
+        "quantity": "pressure",
+        "value": 1,
+        "unit": "bar"
+      }
+    ],
+    "dependent": {
+      "unit": "m/s",
+      "column": "value"
+    },
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/xenon-sound-speed-1bar.csv"
+    }
+  },
+  {
+    "id": "neon-triple-point-ancsin",
+    "title": "Neon triple-point temperature",
+    "medium": "neon",
+    "phase": null,
+    "property": "triple-point-temperature",
+    "references": ["nist-neon-phase-change", "ancsin-1978"],
+    "origin": "compiled",
+    "provenance": {
+      "summary": "Ancsin’s value as reported by NIST TRC. The uncertainty is assigned by NIST TRC."
+    },
+    "variables": [],
+    "dependent": {
+      "unit": "K",
+      "column": "temperature"
+    },
+    "uncertainties": [
+      {
+        "kind": "unspecified",
+        "representation": "symmetric",
+        "column": "trc_uncertainty"
+      }
+    ],
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/neon-triple-point-ancsin.csv"
+    }
+  }
+]

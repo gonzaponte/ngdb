@@ -1,0 +1,27 @@
+[
+  {
+    "id": "helium",
+    "name": "Helium",
+    "symbol": "He"
+  },
+  {
+    "id": "neon",
+    "name": "Neon",
+    "symbol": "Ne"
+  },
+  {
+    "id": "argon",
+    "name": "Argon",
+    "symbol": "Ar"
+  },
+  {
+    "id": "krypton",
+    "name": "Krypton",
+    "symbol": "Kr"
+  },
+  {
+    "id": "xenon",
+    "name": "Xenon",
+    "symbol": "Xe"
+  }
+]
