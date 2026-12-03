@@ -44,5 +44,11 @@
     "name": "Extraction electric field",
     "unit": "V/m",
     "description": "Field applied to extract electrons at an interface, distinct from the bulk drift field."
+  },
+  {
+    "id": "nuclear-recoil-energy",
+    "name": "Nuclear recoil energy",
+    "unit": "keV",
+    "description": "Kinetic energy deposited by a recoiling nucleus. This axis uses the nuclear recoil energy scale."
   }
 ]

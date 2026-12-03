@@ -1,0 +1,104 @@
+[
+  {
+    "id": "xenon-primary-scintillation-w-henriques",
+    "title": "Gaseous xenon primary scintillation W value (Henriques et al.)",
+    "medium": "xenon",
+    "phase": "gas",
+    "property": "scintillation-w-value",
+    "origin": "experimental",
+    "references": ["henriques-xenon-scintillation-2024"],
+    "conventions": {
+      "excitation": "Combined x-ray, gamma-ray and alpha-particle measurements",
+      "spectrum": "Second and third xenon continua combined",
+      "recombination-treatment": "Non-recombination primary scintillation"
+    },
+    "variables": [],
+    "conditions": [
+      {
+        "quantity": "pressure",
+        "value": 1.2,
+        "unit": "bar"
+      }
+    ],
+    "dependent": {
+      "unit": "eV",
+      "column": "wsc"
+    },
+    "uncertainties": [
+      {
+        "kind": "statistical",
+        "representation": "symmetric",
+        "column": "stat"
+      },
+      {
+        "kind": "systematic",
+        "representation": "asymmetric",
+        "lower": "syst_low",
+        "upper": "syst_high"
+      }
+    ],
+    "provenance": {
+      "summary": "Combined experimental energy cost per primary scintillation photon, including the second and third continua as reported by the authors."
+    },
+    "notes": [
+      "The result combines 5.9–60 keV x-ray and gamma-ray measurements with 1.5–2.5 MeV alpha-particle measurements.",
+      "The paper also gives estimates for other continuum treatments. Those estimates use different conventions and are not combined with this entry."
+    ],
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/xenon-primary-scintillation-w-henriques.csv"
+    }
+  },
+  {
+    "id": "argon-scintillation-efficiency-aris",
+    "title": "Liquid argon relative nuclear recoil scintillation efficiency (ARIS)",
+    "medium": "argon",
+    "phase": "liquid",
+    "property": "relative-nuclear-recoil-scintillation-efficiency",
+    "references": ["aris-2018"],
+    "origin": "experimental",
+    "conventions": {
+      "reference-recoil": "59.5 keV gamma ray from americium-241 at zero electric field"
+    },
+    "conditions": [
+      {
+        "quantity": "field",
+        "unit": "V/cm",
+        "value": 0
+      }
+    ],
+    "variables": [
+      {
+        "id": "E",
+        "quantity": "nuclear-recoil-energy",
+        "unit": "keV",
+        "column": "recoil_energy"
+      }
+    ],
+    "dependent": {
+      "unit": "fraction",
+      "column": "leff"
+    },
+    "uncertainties": [
+      {
+        "kind": "statistical",
+        "representation": "symmetric",
+        "column": "stat"
+      },
+      {
+        "kind": "systematic",
+        "representation": "symmetric",
+        "column": "syst",
+        "notes": "The authors’ total systematic error for each point. No assumption of independence between points is made."
+      }
+    ],
+    "provenance": {
+      "summary": "Table 2 of the ARIS paper, with separate statistical and total systematic errors transcribed as reported.",
+      "dataUrl": "https://arxiv.org/html/1801.06653v2#S7.T2"
+    },
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/argon-scintillation-efficiency-aris.csv"
+    }
+  }
+]

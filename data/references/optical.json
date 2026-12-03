@@ -1,0 +1,30 @@
+[
+  {
+    "id": "sinnock-smith-1969",
+    "title": "Refractive Indices of the Condensed Inert Gases",
+    "authors": ["A. C. Sinnock", "B. L. Smith"],
+    "year": 1969,
+    "kind": "article",
+    "doi": "10.1103/PhysRev.181.1297",
+    "publication": "Phys. Rev. 181, 1297–1307"
+  },
+  {
+    "id": "polyanskiy-optical-data-2024",
+    "title": "Refractiveindex.info database of optical constants",
+    "authors": ["M. N. Polyanskiy"],
+    "year": 2024,
+    "kind": "dataset",
+    "doi": "10.1038/s41597-023-02898-2",
+    "url": "https://refractiveindex.info/?shelf=main&book=Xe&page=Sinnock-liquid-178K",
+    "dataUrl": "https://raw.githubusercontent.com/polyanskiy/refractiveindex.info-database/37773dce8128ccabcd9d5108d9958d6041244661/database/data/main/Xe/nk/Sinnock-liquid-178K.yml"
+  },
+  {
+    "id": "solovov-2004",
+    "title": "Measurement of the refractive index and attenuation length of liquid xenon for its scintillation light",
+    "authors": ["V. N. Solovov et al."],
+    "year": 2004,
+    "kind": "article",
+    "doi": "10.1016/j.nima.2003.08.117",
+    "url": "https://arxiv.org/abs/physics/0307044"
+  }
+]

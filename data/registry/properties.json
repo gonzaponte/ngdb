@@ -97,5 +97,29 @@
     "unit": "m",
     "category": "optical",
     "description": "Mean free path for Rayleigh scattering of photons."
+  },
+  {
+    "id": "optical-attenuation-length",
+    "name": "Optical attenuation length",
+    "unit": "m",
+    "category": "optical",
+    "description": "Characteristic length for loss of intensity from the measured light signal. It can include absorption and scattering contributions."
+  },
+  {
+    "id": "scintillation-w-value",
+    "name": "Primary scintillation W value",
+    "unit": "eV",
+    "category": "scintillation",
+    "description": "Mean deposited energy per emitted primary scintillation photon under a stated excitation, spectral selection, and treatment of recombination.",
+    "conventionFields": ["excitation", "spectrum", "recombination-treatment"]
+  },
+  {
+    "id": "relative-nuclear-recoil-scintillation-efficiency",
+    "name": "Relative nuclear recoil scintillation efficiency",
+    "unit": "fraction",
+    "category": "scintillation",
+    "description": "Nuclear recoil scintillation yield per deposited energy relative to a specified electronic recoil reference.",
+    "symbol": "ℒₑff",
+    "conventionFields": ["reference-recoil"]
   }
 ]

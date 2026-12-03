@@ -1,0 +1,133 @@
+[
+  {
+    "id": "xenon-phase-index-sinnock-178k",
+    "title": "Liquid xenon phase refractive index at 178 K (Sinnock and Smith)",
+    "medium": "xenon",
+    "phase": "liquid",
+    "property": "refractive-index",
+    "qualifiers": {
+      "type": "phase"
+    },
+    "origin": "compiled",
+    "references": ["sinnock-smith-1969", "polyanskiy-optical-data-2024"],
+    "variables": [
+      {
+        "id": "lambda",
+        "quantity": "wavelength",
+        "unit": "um",
+        "column": "wavelength"
+      }
+    ],
+    "dependent": {
+      "unit": "fraction",
+      "column": "n"
+    },
+    "conditions": [
+      {
+        "quantity": "temperature",
+        "value": 178,
+        "unit": "K"
+      }
+    ],
+    "provenance": {
+      "summary": "Published measurements from Sinnock and Smith, transcribed by refractiveindex.info (CC0 1.0). The two numerical columns are reserialized as CSV without changing their values.",
+      "dataUrl": "https://raw.githubusercontent.com/polyanskiy/refractiveindex.info-database/37773dce8128ccabcd9d5108d9958d6041244661/database/data/main/Xe/nk/Sinnock-liquid-178K.yml"
+    },
+    "notes": ["The source table does not give a per-point uncertainty."],
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/xenon-phase-index-sinnock-178k.csv"
+    }
+  },
+  {
+    "id": "xenon-phase-index-solovov",
+    "title": "Liquid xenon phase refractive index at 178 nm (Solovov et al.)",
+    "medium": "xenon",
+    "phase": "liquid",
+    "property": "refractive-index",
+    "qualifiers": {
+      "type": "phase"
+    },
+    "origin": "experimental",
+    "references": ["solovov-2004"],
+    "variables": [],
+    "conditions": [
+      {
+        "quantity": "temperature",
+        "value": 170,
+        "unit": "K",
+        "approximate": true
+      },
+      {
+        "quantity": "wavelength",
+        "value": 178,
+        "unit": "nm"
+      }
+    ],
+    "dependent": {
+      "unit": "fraction",
+      "column": "value"
+    },
+    "uncertainties": [
+      {
+        "kind": "unspecified",
+        "representation": "symmetric",
+        "column": "uncertainty"
+      }
+    ],
+    "provenance": {
+      "summary": "Final measurement reported for liquid xenon scintillation light in the paper’s abstract and results."
+    },
+    "notes": ["The reported temperature is 170 ± 1 K."],
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/xenon-phase-index-solovov.csv"
+    }
+  },
+  {
+    "id": "xenon-attenuation-solovov",
+    "title": "Liquid xenon attenuation length at 178 nm (Solovov et al.)",
+    "medium": "xenon",
+    "phase": "liquid",
+    "property": "optical-attenuation-length",
+    "qualifiers": {},
+    "origin": "experimental",
+    "references": ["solovov-2004"],
+    "variables": [],
+    "conditions": [
+      {
+        "quantity": "temperature",
+        "value": 170,
+        "unit": "K",
+        "approximate": true
+      },
+      {
+        "quantity": "wavelength",
+        "value": 178,
+        "unit": "nm"
+      }
+    ],
+    "dependent": {
+      "unit": "mm",
+      "column": "value"
+    },
+    "uncertainties": [
+      {
+        "kind": "unspecified",
+        "representation": "symmetric",
+        "column": "uncertainty"
+      }
+    ],
+    "provenance": {
+      "summary": "Final measurement reported for liquid xenon scintillation light in the paper’s abstract and results."
+    },
+    "notes": [
+      "The reported temperature is 170 ± 1 K.",
+      "This quantity is the measured attenuation length, with absorption and scattering contributions unresolved."
+    ],
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/xenon-attenuation-solovov.csv"
+    }
+  }
+]

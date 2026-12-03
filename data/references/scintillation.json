@@ -1,0 +1,22 @@
+[
+  {
+    "id": "henriques-xenon-scintillation-2024",
+    "title": "Understanding the xenon primary scintillation yield for cutting-edge rare event experiments",
+    "authors": ["C. A. O. Henriques et al."],
+    "year": 2024,
+    "kind": "article",
+    "doi": "10.1088/1475-7516/2024/06/041",
+    "url": "https://arxiv.org/abs/2309.14202",
+    "publication": "JCAP 06, 041"
+  },
+  {
+    "id": "aris-2018",
+    "title": "Measurement of the liquid argon energy response to nuclear and electronic recoils",
+    "authors": ["P. Agnes et al. (ARIS)"],
+    "year": 2018,
+    "kind": "article",
+    "doi": "10.1103/PhysRevD.97.112005",
+    "url": "https://arxiv.org/abs/1801.06653",
+    "publication": "Phys. Rev. D 97, 112005"
+  }
+]
