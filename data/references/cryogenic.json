@@ -1,0 +1,18 @@
+[
+  {
+    "id": "nist-argon-density-3bar",
+    "kind": "dataset",
+    "title": "Liquid argon isobar at 3 bar — NIST Chemistry WebBook",
+    "authors": ["National Institute of Standards and Technology"],
+    "dataUrl": "https://webbook.nist.gov/cgi/fluid.cgi?Action=Data&Wide=on&ID=C7440371&Type=IsoBar&Digits=5&P=3&TLow=84&THigh=86&TInc=1&RefState=DEF&TUnit=K&PUnit=bar&DUnit=kg%2Fm3&HUnit=kJ%2Fkg&WUnit=m%2Fs&VisUnit=uPa%2As&STUnit=N%2Fm",
+    "url": "https://webbook.nist.gov/cgi/fluid.cgi?ID=C7440371&Action=Page"
+  },
+  {
+    "id": "nist-argon-density-4bar",
+    "kind": "dataset",
+    "title": "Liquid argon isobar at 4 bar — NIST Chemistry WebBook",
+    "authors": ["National Institute of Standards and Technology"],
+    "dataUrl": "https://webbook.nist.gov/cgi/fluid.cgi?Action=Data&Wide=on&ID=C7440371&Type=IsoBar&Digits=5&P=4&TLow=84&THigh=86&TInc=1&RefState=DEF&TUnit=K&PUnit=bar&DUnit=kg%2Fm3&HUnit=kJ%2Fkg&WUnit=m%2Fs&VisUnit=uPa%2As&STUnit=N%2Fm",
+    "url": "https://webbook.nist.gov/cgi/fluid.cgi?ID=C7440371&Action=Page"
+  }
+]

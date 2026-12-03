@@ -1,0 +1,195 @@
+[
+  {
+    "id": "argon-electron-drift-walkowiak",
+    "title": "Liquid argon electron drift · Walkowiak fit",
+    "medium": "argon",
+    "phase": "liquid",
+    "property": "drift-velocity",
+    "qualifiers": {
+      "particle": "electron"
+    },
+    "kind": "empirical",
+    "references": ["walkowiak-2000", "he-mcdonald-2009"],
+    "notes": [
+      "The equation and coefficients are transcribed from equation 1 and table 1 of He and McDonald, which reproduce Walkowiak’s fit.",
+      "The field factor is written as E divided by 1 kV/cm so the noninteger exponent has a dimensionless base. The numeric coefficient values are unchanged.",
+      "The recorded bounds are the field and temperature ranges reported for the measurements."
+    ],
+    "variables": [
+      {
+        "id": "E",
+        "quantity": "field",
+        "unit": "kV/cm"
+      },
+      {
+        "id": "T",
+        "quantity": "temperature",
+        "unit": "K"
+      }
+    ],
+    "outputUnit": "mm/us",
+    "expression": {
+      "op": "+",
+      "args": [
+        {
+          "op": "*",
+          "args": [
+            {
+              "op": "+",
+              "args": [
+                {
+                  "op": "*",
+                  "args": [
+                    "P1",
+                    {
+                      "op": "-",
+                      "args": ["T", "T0"]
+                    }
+                  ]
+                },
+                1
+              ]
+            },
+            {
+              "op": "+",
+              "args": [
+                {
+                  "op": "*",
+                  "args": [
+                    {
+                      "op": "*",
+                      "args": [
+                        "P3",
+                        {
+                          "op": "/",
+                          "args": ["E", "Eref"]
+                        }
+                      ]
+                    },
+                    {
+                      "op": "log",
+                      "args": [
+                        {
+                          "op": "+",
+                          "args": [
+                            1,
+                            {
+                              "op": "/",
+                              "args": ["P4", "E"]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "*",
+                  "args": [
+                    "P5",
+                    {
+                      "op": "^",
+                      "args": [
+                        {
+                          "op": "/",
+                          "args": ["E", "Eref"]
+                        },
+                        "P6"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "*",
+          "args": [
+            "P2",
+            {
+              "op": "-",
+              "args": ["T", "T0"]
+            }
+          ]
+        }
+      ]
+    },
+    "parameters": [
+      {
+        "id": "T0",
+        "value": 90.371,
+        "unit": "K"
+      },
+      {
+        "id": "Eref",
+        "value": 1,
+        "unit": "kV/cm"
+      },
+      {
+        "id": "P1",
+        "value": -0.01481,
+        "unit": "K^-1",
+        "uncertainty": {
+          "low": 0.00095,
+          "high": 0.00095
+        }
+      },
+      {
+        "id": "P2",
+        "value": -0.0075,
+        "unit": "(mm/us)/K",
+        "uncertainty": {
+          "low": 0.0028,
+          "high": 0.0028
+        }
+      },
+      {
+        "id": "P3",
+        "value": 0.141,
+        "unit": "mm/us",
+        "uncertainty": {
+          "low": 0.023,
+          "high": 0.023
+        }
+      },
+      {
+        "id": "P4",
+        "value": 12.4,
+        "unit": "kV/cm",
+        "uncertainty": {
+          "low": 2.7,
+          "high": 2.7
+        }
+      },
+      {
+        "id": "P5",
+        "value": 1.627,
+        "unit": "mm/us",
+        "uncertainty": {
+          "low": 0.078,
+          "high": 0.078
+        }
+      },
+      {
+        "id": "P6",
+        "value": 0.317,
+        "unit": "fraction",
+        "uncertainty": {
+          "low": 0.021,
+          "high": 0.021
+        }
+      }
+    ],
+    "validity": {
+      "E": {
+        "min": 0.5,
+        "max": 12.6
+      },
+      "T": {
+        "min": 87,
+        "max": 94
+      }
+    }
+  }
+]

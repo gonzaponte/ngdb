@@ -7,6 +7,10 @@ import {
   convert,
 } from "../../src/scientific/units.js";
 import { parseNumeric } from "../../src/scientific/numeric.js";
+import {
+  fractionTolerance,
+  resolveComposition,
+} from "../../src/scientific/composition.js";
 import { modelEvaluator } from "../../src/scientific/expression.js";
 
 const schema = JSON.parse(
@@ -39,6 +43,12 @@ export async function validateCatalog(catalog, sources, readNumbers) {
         errors.push(`${location(collection, i)}: duplicate ID`);
       seen.add(record.id);
     });
+  }
+  for (const [i, record] of catalog.models.entries()) {
+    if (index.datasets.has(record.id))
+      errors.push(
+        `${location("models", i)}: ID is already in use by a dataset`,
+      );
   }
   function checkUnits(name, canonical) {
     assertUnit(name);
@@ -98,7 +108,10 @@ export async function validateCatalog(catalog, sources, readNumbers) {
     }
     if (composition.basis.endsWith("-fraction")) {
       const fraction = convert(sum, composition.unit, "fraction");
-      if (fraction > 1 + 1e-6 || (!variable && Math.abs(fraction - 1) > 1e-6)) {
+      if (
+        fraction > 1 + fractionTolerance ||
+        (!variable && Math.abs(fraction - 1) > fractionTolerance)
+      ) {
         throw new Error("Composition fractions must sum to one");
       }
     }
@@ -223,6 +236,29 @@ export async function validateCatalog(catalog, sources, readNumbers) {
       if (record.origin === "simulated" && !record.provenance.software)
         warn("Simulation software is unreported");
       const rows = parseNumeric(record, await readNumbers(record.storage));
+      const variableConstituents = composition.constituents.filter(
+        (item) => item.variable,
+      );
+      if (variableConstituents.length) {
+        const compositionAxes = variableConstituents.map(({ variable }) =>
+          record.variables.find((item) => item.id === variable),
+        );
+        for (const [i, row] of rows.entries()) {
+          const values = Object.fromEntries(
+            compositionAxes.map((axis) => [
+              axis.id,
+              convert(row[axis.column], axis.unit, composition.unit),
+            ]),
+          );
+          try {
+            resolveComposition(composition, values);
+          } catch (error) {
+            throw new Error(`Numeric row ${i + 1}: ${error.message}`, {
+              cause: error,
+            });
+          }
+        }
+      }
       const temperature = record.variables.find(
         (item) => item.quantity === "temperature",
       );

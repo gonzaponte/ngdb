@@ -38,7 +38,12 @@ export function compileExpression(expression, symbols) {
       );
     }
     const args = node.args.map((arg) => compile(arg, depth + 1));
-    return (scope) => operator[1](...args.map((fn) => fn(scope)));
+    return (scope) => {
+      const inputs = args.map((fn) => fn(scope));
+      if (!inputs.every(Number.isFinite)) return NaN;
+      const result = operator[1](...inputs);
+      return Number.isFinite(result) ? result : NaN;
+    };
   }
   return compile(expression, 0);
 }

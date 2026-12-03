@@ -1,0 +1,168 @@
+[
+  {
+    "id": "argon-group-slowness-babicz",
+    "title": "Inverse light group velocity in liquid argon",
+    "medium": "argon",
+    "phase": "liquid",
+    "property": "group-slowness",
+    "qualifiers": {},
+    "references": ["babicz-2020"],
+    "origin": "experimental",
+    "provenance": {
+      "summary": "Final time-of-flight result reported in section 6.1, with separate statistical and systematic components."
+    },
+    "variables": [],
+    "conditions": [
+      {
+        "quantity": "wavelength",
+        "value": 128,
+        "unit": "nm",
+        "approximate": true
+      }
+    ],
+    "notes": [
+      "The paper reports a liquid temperature of 88–90 K during data taking.",
+      "Statistical and systematic errors remain separate."
+    ],
+    "dependent": {
+      "unit": "ns/m",
+      "column": "value"
+    },
+    "uncertainties": [
+      {
+        "kind": "statistical",
+        "representation": "symmetric",
+        "column": "statistical"
+      },
+      {
+        "kind": "systematic",
+        "representation": "symmetric",
+        "column": "systematic"
+      }
+    ],
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/argon-group-slowness-babicz.csv"
+    }
+  },
+  {
+    "id": "argon-refractive-index-babicz",
+    "title": "Liquid argon phase refractive index at 128 nm",
+    "medium": "argon",
+    "phase": "liquid",
+    "property": "refractive-index",
+    "qualifiers": {
+      "type": "phase"
+    },
+    "references": ["babicz-2020"],
+    "origin": "derived",
+    "provenance": {
+      "summary": "Derived by the authors from their group-velocity measurement and optical parametrization, as reported in section 6.2."
+    },
+    "variables": [],
+    "conditions": [
+      {
+        "quantity": "wavelength",
+        "value": 128,
+        "unit": "nm"
+      }
+    ],
+    "notes": [
+      "The paper reports a liquid temperature of 88–90 K during data taking.",
+      "The paper uses a 90 K liquid-argon optical model in this derivation."
+    ],
+    "dependent": {
+      "unit": "fraction",
+      "column": "value"
+    },
+    "uncertainties": [
+      {
+        "kind": "unspecified",
+        "representation": "symmetric",
+        "column": "uncertainty"
+      }
+    ],
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/argon-refractive-index-babicz.csv"
+    }
+  },
+  {
+    "id": "argon-rayleigh-scattering-length-babicz",
+    "title": "Rayleigh scattering length of liquid argon at 128 nm",
+    "medium": "argon",
+    "phase": "liquid",
+    "property": "rayleigh-scattering-length",
+    "qualifiers": {},
+    "references": ["babicz-2020"],
+    "origin": "derived",
+    "provenance": {
+      "summary": "Derived by the authors from their group-velocity measurement and optical parametrization, as reported in section 6.2."
+    },
+    "variables": [],
+    "conditions": [
+      {
+        "quantity": "wavelength",
+        "value": 128,
+        "unit": "nm"
+      }
+    ],
+    "notes": [
+      "The paper reports a liquid temperature of 88–90 K during data taking.",
+      "The paper uses a 90 K liquid-argon optical model in this derivation."
+    ],
+    "dependent": {
+      "unit": "cm",
+      "column": "value"
+    },
+    "uncertainties": [
+      {
+        "kind": "unspecified",
+        "representation": "symmetric",
+        "column": "uncertainty"
+      }
+    ],
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/argon-rayleigh-scattering-length-babicz.csv"
+    }
+  },
+  {
+    "id": "argon-electron-drift-icarus",
+    "title": "Electron drift velocity in the ICARUS West cryostat",
+    "medium": "argon",
+    "phase": "liquid",
+    "property": "drift-velocity",
+    "qualifiers": {
+      "particle": "electron"
+    },
+    "references": ["icarus-2023"],
+    "origin": "experimental",
+    "provenance": {
+      "summary": "Final value reported for both West cryostat TPC volumes in the discussion of figure 16."
+    },
+    "variables": [],
+    "conditions": [
+      {
+        "quantity": "field",
+        "value": 500,
+        "unit": "V/cm",
+        "approximate": true
+      },
+      {
+        "quantity": "temperature",
+        "value": 87.5,
+        "unit": "K",
+        "approximate": true
+      }
+    ],
+    "dependent": {
+      "unit": "cm/us",
+      "column": "velocity"
+    },
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/argon-electron-drift-icarus.csv"
+    }
+  }
+]

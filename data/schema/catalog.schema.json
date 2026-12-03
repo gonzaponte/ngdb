@@ -435,6 +435,9 @@
               "unit": {
                 "type": "string",
                 "minLength": 1
+              },
+              "approximate": {
+                "type": "boolean"
               }
             }
           },
@@ -673,6 +676,9 @@
               "unit": {
                 "type": "string",
                 "minLength": 1
+              },
+              "approximate": {
+                "type": "boolean"
               }
             }
           },
@@ -829,25 +835,19 @@
           "required": ["op", "args"],
           "properties": {
             "op": {
-              "enum": ["+", "-", "*", "/", "^"]
-            },
-            "args": {
-              "type": "array",
-              "items": {
-                "$ref": "#/$defs/expression"
-              },
-              "minItems": 2,
-              "maxItems": 2
-            }
-          }
-        },
-        {
-          "type": "object",
-          "additionalProperties": false,
-          "required": ["op", "args"],
-          "properties": {
-            "op": {
-              "enum": ["neg", "exp", "log", "log10", "sqrt", "abs"]
+              "enum": [
+                "+",
+                "-",
+                "*",
+                "/",
+                "^",
+                "neg",
+                "exp",
+                "log",
+                "log10",
+                "sqrt",
+                "abs"
+              ]
             },
             "args": {
               "type": "array",
@@ -855,7 +855,7 @@
                 "$ref": "#/$defs/expression"
               },
               "minItems": 1,
-              "maxItems": 1
+              "maxItems": 2
             }
           }
         }

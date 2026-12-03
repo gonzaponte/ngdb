@@ -83,5 +83,19 @@
     "unit": "fraction",
     "category": "electrical",
     "description": "Permittivity of the medium relative to that of free space."
+  },
+  {
+    "id": "group-slowness",
+    "name": "Optical group slowness",
+    "unit": "ns/m",
+    "category": "optical",
+    "description": "Time per unit distance traveled by the optical signal envelope, equal to the inverse group velocity."
+  },
+  {
+    "id": "rayleigh-scattering-length",
+    "name": "Rayleigh scattering length",
+    "unit": "m",
+    "category": "optical",
+    "description": "Mean free path for Rayleigh scattering of photons."
   }
 ]

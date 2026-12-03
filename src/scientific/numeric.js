@@ -1,5 +1,6 @@
 import { parse } from "csv-parse/browser/esm/sync";
 import { NetCDFReader } from "netcdfjs";
+import { assertUnit, convert } from "./units.js";
 
 const numeric = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/;
 
@@ -9,11 +10,14 @@ export function parseNumeric(record, input) {
   const uncertainty = (record.uncertainties ?? []).flatMap((item) =>
     [item.column, item.lower, item.upper].filter(Boolean),
   );
+  const limits = (record.uncertainties ?? []).filter(({ representation }) =>
+    representation.endsWith("-limit"),
+  );
   const columns = [...new Set([...axes, dependent, ...uncertainty])];
   const rows =
     record.storage.format === "csv"
       ? readCsv(input, columns)
-      : readNetCDF(input, axes, dependent, uncertainty);
+      : readNetCDF(input, record, axes, dependent, uncertainty);
   if (!rows.length) throw new Error("No numeric rows");
   if (!axes.length && rows.length !== 1)
     throw new Error("A scalar dataset needs exactly one row");
@@ -34,7 +38,7 @@ export function parseNumeric(record, input) {
     !rows.some(
       (row) =>
         row[dependent] !== null ||
-        uncertainty.some((field) => row[field] !== null),
+        limits.some(({ column }) => row[column] !== null),
     )
   ) {
     throw new Error("No values or limits");
@@ -69,8 +73,15 @@ function readCsv(input, columns) {
   );
 }
 
-function readNetCDF(input, axes, dependent, uncertainty) {
+function readNetCDF(input, record, axes, dependent, uncertainty) {
   const reader = new NetCDFReader(input);
+  const expectedUnits = new Map([
+    ...record.variables.map(({ column, unit }) => [column, unit]),
+    ...[dependent, ...uncertainty].map((column) => [
+      column,
+      record.dependent.unit,
+    ]),
+  ]);
   const get = (name) => {
     const variable = reader.variables.find((item) => item.name === name);
     if (!variable) throw new Error(`Missing NetCDF variable ${name}`);
@@ -79,6 +90,26 @@ function readNetCDF(input, axes, dependent, uncertainty) {
     const attributes = Object.fromEntries(
       variable.attributes.map((item) => [item.name, item.value]),
     );
+    const expected = expectedUnits.get(name);
+    if (expected && attributes.units !== undefined) {
+      const actual = attributes.units === "1" ? "fraction" : attributes.units;
+      try {
+        assertUnit(actual);
+        if (
+          [0, 1].some(
+            (value) =>
+              Math.abs(convert(value, actual, expected) - value) > 1e-10,
+          )
+        ) {
+          throw new Error("Different scale or offset");
+        }
+      } catch (error) {
+        throw new Error(
+          `NetCDF variable ${name} has units ${actual}; metadata declares ${expected}`,
+          { cause: error },
+        );
+      }
+    }
     if (
       attributes.scale_factor !== undefined ||
       attributes.add_offset !== undefined

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "argon-liquid-density",
+    "title": "Liquid argon density at 3 and 4 bar",
+    "medium": "argon",
+    "phase": "liquid",
+    "property": "density",
+    "references": ["nist-argon-density-3bar", "nist-argon-density-4bar"],
+    "origin": "derived",
+    "provenance": {
+      "summary": "Density from two isobaric liquid tables evaluated by the NIST WebBook fluid property service.",
+      "software": "NIST Chemistry WebBook fluid property service",
+      "methodology": "Temperature, pressure, and density columns transcribed without resampling."
+    },
+    "variables": [
+      {
+        "id": "T",
+        "quantity": "temperature",
+        "unit": "K",
+        "column": "temperature"
+      },
+      {
+        "id": "P",
+        "quantity": "pressure",
+        "unit": "bar",
+        "column": "pressure"
+      }
+    ],
+    "dependent": {
+      "unit": "kg/m^3",
+      "column": "density"
+    },
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/argon-liquid-density.csv"
+    }
+  }
+]

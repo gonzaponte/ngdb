@@ -1,0 +1,39 @@
+[
+  {
+    "id": "babicz-2020",
+    "title": "A measurement of the group velocity of scintillation light in liquid argon",
+    "authors": ["M. Babicz et al."],
+    "year": 2020,
+    "kind": "article",
+    "doi": "10.1088/1748-0221/15/09/P09009",
+    "url": "https://arxiv.org/abs/2002.09346",
+    "publication": "JINST 15, P09009"
+  },
+  {
+    "id": "icarus-2023",
+    "title": "ICARUS at the Fermilab Short-Baseline Neutrino program: initial operation",
+    "authors": ["ICARUS Collaboration"],
+    "year": 2023,
+    "kind": "article",
+    "doi": "10.1140/epjc/s10052-023-11610-y",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10239613/",
+    "publication": "Eur. Phys. J. C 83, 467"
+  },
+  {
+    "id": "walkowiak-2000",
+    "title": "Drift velocity of free electrons in liquid argon",
+    "authors": ["W. Walkowiak"],
+    "year": 2000,
+    "kind": "article",
+    "doi": "10.1016/S0168-9002(99)01301-7",
+    "publication": "Nucl. Instrum. Meth. A 449, 288–294"
+  },
+  {
+    "id": "he-mcdonald-2009",
+    "title": "Electron Drift Velocity in the μBooNE TPC",
+    "authors": ["Q. He", "K. T. McDonald"],
+    "year": 2009,
+    "kind": "report",
+    "url": "https://kirkmcd.princeton.edu/microBooNE/KTM/DriftV.pdf"
+  }
+]
