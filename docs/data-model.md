@@ -25,6 +25,9 @@ for required fields and allowed values.
   uncertainties or limits. Statistical and systematic errors remain distinct.
   Leave unknown values empty in CSV. A coordinate is required on every row,
   and a scalar dataset has one row.
+  Use `ancillary` columns for per-row context such as run temperatures or
+  field uncertainties. These columns appear in the record's data table
+  and do not become plot axes or dependent-variable uncertainties.
 - CSV is suitable for small tables and irregular grids. NetCDF classic (CDF-1)
   and 64-bit offset (CDF-2) are supported for ordered grids or a single shared
   observation dimension. List grid axes in the dependent variable’s dimension

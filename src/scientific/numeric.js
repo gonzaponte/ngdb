@@ -13,25 +13,30 @@ export function parseNumeric(record, input) {
   const limits = (record.uncertainties ?? []).filter(({ representation }) =>
     representation.endsWith("-limit"),
   );
-  const columns = [...new Set([...axes, dependent, ...uncertainty])];
+  const ancillary = (record.ancillary ?? []).map(({ column }) => column);
+  const fields = [dependent, ...uncertainty, ...ancillary];
+  const columns = [...new Set([...axes, ...fields])];
+  const nonnegative = [
+    ...uncertainty.filter(
+      (column) => !limits.some((item) => item.column === column),
+    ),
+    ...(record.ancillary ?? [])
+      .filter((item) => item.uncertainty)
+      .map(({ column }) => column),
+  ];
   const rows =
     record.storage.format === "csv"
       ? readCsv(input, columns)
-      : readNetCDF(input, record, axes, dependent, uncertainty);
+      : readNetCDF(input, record, axes, fields, uncertainty);
   if (!rows.length) throw new Error("No numeric rows");
   if (!axes.length && rows.length !== 1)
     throw new Error("A scalar dataset needs exactly one row");
   for (const [i, row] of rows.entries()) {
     if (axes.some((axis) => row[axis] === null))
       throw new Error(`Row ${i + 1} has a missing coordinate`);
-    for (const item of record.uncertainties ?? []) {
-      if (item.representation.endsWith("-limit")) continue;
-      for (const field of [item.column, item.lower, item.upper].filter(
-        Boolean,
-      )) {
-        if (row[field] !== null && row[field] < 0)
-          throw new Error(`Row ${i + 1} has negative uncertainty in ${field}`);
-      }
+    for (const field of nonnegative) {
+      if (row[field] !== null && row[field] < 0)
+        throw new Error(`Row ${i + 1} has negative uncertainty in ${field}`);
     }
   }
   if (
@@ -73,14 +78,15 @@ function readCsv(input, columns) {
   );
 }
 
-function readNetCDF(input, record, axes, dependent, uncertainty) {
+function readNetCDF(input, record, axes, names, uncertainty) {
   const reader = new NetCDFReader(input);
   const expectedUnits = new Map([
     ...record.variables.map(({ column, unit }) => [column, unit]),
-    ...[dependent, ...uncertainty].map((column) => [
+    ...[record.dependent.column, ...uncertainty].map((column) => [
       column,
       record.dependent.unit,
     ]),
+    ...(record.ancillary ?? []).map(({ column, unit }) => [column, unit]),
   ]);
   const get = (name) => {
     const variable = reader.variables.find((item) => item.name === name);
@@ -136,10 +142,9 @@ function readNetCDF(input, record, axes, dependent, uncertainty) {
       );
     return { dims: variable.dimensions, values };
   };
-  const names = [dependent, ...uncertainty];
-  const { dims, values } = get(dependent);
   const coords = axes.map(get);
   const fields = names.map(get);
+  const [{ dims, values }] = fields;
   const sameDims = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   if (
     fields.some(
@@ -148,7 +153,7 @@ function readNetCDF(input, record, axes, dependent, uncertainty) {
     )
   ) {
     throw new Error(
-      "NetCDF dependent and uncertainty arrays must share dimensions",
+      "NetCDF dependent, uncertainty and ancillary arrays must share dimensions",
     );
   }
   const sizes = coords.map((axis) => axis.values.length);

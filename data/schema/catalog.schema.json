@@ -529,6 +529,20 @@
             }
           }
         },
+        "ancillary": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["label", "column", "unit"],
+            "properties": {
+              "label": { "type": "string", "minLength": 1 },
+              "column": { "type": "string", "minLength": 1 },
+              "unit": { "type": "string", "minLength": 1 },
+              "uncertainty": { "type": "boolean" }
+            }
+          }
+        },
         "dependent": {
           "type": "object",
           "additionalProperties": false,

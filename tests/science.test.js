@@ -69,20 +69,45 @@ test("original percentages survive mole/mass conversion and a mass-to-mole round
   );
 });
 
-test("CSV preserves missing values and asymmetric uncertainties separately", () => {
+test("CSV preserves ancillary data, missing values and asymmetric uncertainties separately", () => {
   const record = {
     storage: { format: "csv" },
     dependent: { column: "y" },
     variables: [{ column: "T" }, { column: "P" }],
+    ancillary: [
+      { column: "P_err", uncertainty: true },
+      { column: "temperature_c" },
+    ],
     uncertainties: [
       { representation: "asymmetric", lower: "err_low", upper: "err_high" },
     ],
   };
-  const source = 'T,P,"y",err_low,err_high\n200,1,1.3,0.2,0.3\n210,1,,,\n';
+  const source =
+    'T,P,"y",err_low,err_high,P_err,temperature_c\n200,1,1.3,0.2,0.3,0.1,-73\n210,1,,,,,-63\n';
   assert.deepEqual(parseNumeric(record, source), [
-    { T: 200, P: 1, y: 1.3, err_low: 0.2, err_high: 0.3 },
-    { T: 210, P: 1, y: null, err_low: null, err_high: null },
+    {
+      T: 200,
+      P: 1,
+      y: 1.3,
+      err_low: 0.2,
+      err_high: 0.3,
+      P_err: 0.1,
+      temperature_c: -73,
+    },
+    {
+      T: 210,
+      P: 1,
+      y: null,
+      err_low: null,
+      err_high: null,
+      P_err: null,
+      temperature_c: -63,
+    },
   ]);
+  assert.throws(
+    () => parseNumeric(record, source.replace(",0.1,", ",-0.1,")),
+    /negative uncertainty in P_err/,
+  );
   assert.throws(
     () => parseNumeric(record, source.replace("0.3", "-0.3")),
     /negative uncertainty/,

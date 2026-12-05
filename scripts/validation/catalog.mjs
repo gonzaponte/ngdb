@@ -212,6 +212,10 @@ export async function validateCatalog(catalog, sources, readNumbers) {
       ];
       if (columns.some((name) => !name))
         throw new Error("Every dataset variable needs a numeric column");
+      for (const field of record.ancillary ?? []) {
+        checkUnits(field.unit);
+        columns.push(field.column);
+      }
       for (const uncertainty of record.uncertainties ?? []) {
         const { column, lower, upper, representation } = uncertainty;
         if (

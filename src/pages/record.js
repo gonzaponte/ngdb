@@ -100,6 +100,10 @@ export function datasetPage(record, params) {
             { key: item.upper, label: `${prefix} upper (${units})` },
           ];
     }),
+    ...(record.ancillary ?? []).map(({ column, label, unit }) => ({
+      key: column,
+      label: `${label} (${unitLabel(unit)})`,
+    })),
   ];
   loadRows(record)
     .then((rows) => tabulate(body, columns, rows))
