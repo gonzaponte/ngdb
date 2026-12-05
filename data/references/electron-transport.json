@@ -72,5 +72,15 @@
     "doi": "10.1103/PhysRevC.95.025502",
     "url": "https://arxiv.org/abs/1609.04467v2",
     "publication": "Phys. Rev. C 95, 025502"
+  },
+  {
+    "id": "yoo-jaskierny-solid-xenon-2015",
+    "title": "Electron drift in a large scale solid xenon",
+    "authors": ["J. Yoo", "W. F. Jaskierny"],
+    "year": 2015,
+    "kind": "article",
+    "doi": "10.1088/1748-0221/10/08/P08011",
+    "url": "https://arxiv.org/abs/1508.05903v1",
+    "publication": "JINST 10, P08011"
   }
 ]

@@ -264,5 +264,129 @@
       "format": "csv",
       "path": "datasets/files/xenon-electron-transport-exo200.csv"
     }
+  },
+  {
+    "id": "xenon-liquid-electron-drift-yoo-jaskierny",
+    "title": "Liquid xenon electron drift velocity at 163 K (Yoo and Jaskierny)",
+    "medium": "xenon",
+    "phase": "liquid",
+    "property": "drift-velocity",
+    "qualifiers": {
+      "particle": "electron"
+    },
+    "origin": "experimental",
+    "references": ["yoo-jaskierny-solid-xenon-2015"],
+    "conventions": {
+      "method": "Photoelectron time of flight from flash-lamp trigger to anode-signal onset over 8.0 cm"
+    },
+    "variables": [
+      {
+        "id": "E",
+        "quantity": "field",
+        "unit": "V/cm",
+        "column": "field"
+      }
+    ],
+    "conditions": [
+      {
+        "quantity": "temperature",
+        "unit": "K",
+        "value": 163,
+        "approximate": true
+      }
+    ],
+    "dependent": {
+      "unit": "cm/us",
+      "column": "liquid_velocity"
+    },
+    "uncertainties": [
+      {
+        "kind": "unspecified",
+        "representation": "symmetric",
+        "column": "liquid_error",
+        "notes": "The errors come from fits of the anode timing through repeated measurements."
+      }
+    ],
+    "ancillary": [
+      {
+        "label": "Reported solid-to-liquid drift velocity ratio",
+        "unit": "fraction",
+        "column": "solid_to_liquid_ratio"
+      }
+    ],
+    "provenance": {
+      "summary": "Mean electron drift velocities for the liquid phase, transcribed from Table 1.",
+      "dataUrl": "https://arxiv.org/html/1508.05903v1#S3.T1"
+    },
+    "notes": [
+      "The anode-grid to anode field was set to 400 V/cm for the high-field settings, as described in Section 3.",
+      "The ratios compare solid xenon at 157 K and liquid xenon at 163 K."
+    ],
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/xenon-electron-drift-yoo-jaskierny.csv"
+    }
+  },
+  {
+    "id": "xenon-solid-electron-drift-yoo-jaskierny",
+    "title": "Solid xenon electron drift velocity at 157 K (Yoo and Jaskierny)",
+    "medium": "xenon",
+    "phase": "solid",
+    "property": "drift-velocity",
+    "qualifiers": {
+      "particle": "electron"
+    },
+    "origin": "experimental",
+    "references": ["yoo-jaskierny-solid-xenon-2015"],
+    "conventions": {
+      "method": "Photoelectron time of flight from flash-lamp trigger to anode-signal onset over 8.0 cm"
+    },
+    "variables": [
+      {
+        "id": "E",
+        "quantity": "field",
+        "unit": "V/cm",
+        "column": "field"
+      }
+    ],
+    "conditions": [
+      {
+        "quantity": "temperature",
+        "unit": "K",
+        "value": 157,
+        "approximate": true
+      }
+    ],
+    "dependent": {
+      "unit": "cm/us",
+      "column": "solid_velocity"
+    },
+    "uncertainties": [
+      {
+        "kind": "unspecified",
+        "representation": "symmetric",
+        "column": "solid_error",
+        "notes": "The errors come from fits of the anode timing through repeated measurements."
+      }
+    ],
+    "ancillary": [
+      {
+        "label": "Reported solid-to-liquid drift velocity ratio",
+        "unit": "fraction",
+        "column": "solid_to_liquid_ratio"
+      }
+    ],
+    "provenance": {
+      "summary": "Mean electron drift velocities for the solid phase, transcribed from Table 1.",
+      "dataUrl": "https://arxiv.org/html/1508.05903v1#S3.T1"
+    },
+    "notes": [
+      "The anode-grid to anode field was set to 400 V/cm for the high-field settings, as described in Section 3.",
+      "The ratios compare solid xenon at 157 K and liquid xenon at 163 K."
+    ],
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/xenon-electron-drift-yoo-jaskierny.csv"
+    }
   }
 ]
