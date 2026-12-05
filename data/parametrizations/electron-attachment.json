@@ -1,0 +1,752 @@
+[
+  {
+    "id": "argon-electron-attachment-sulfur-hexafluoride-li-fit",
+    "title": "Liquid argon electron attachment to sulfur hexafluoride (SF₆) (Li et al. fit)",
+    "medium": "argon",
+    "phase": "liquid",
+    "property": "electron-attachment-rate-constant",
+    "qualifiers": {
+      "impurity": "sulfur-hexafluoride"
+    },
+    "kind": "empirical",
+    "conventions": {
+      "concentration-basis": "Impurity mole fraction in liquid argon"
+    },
+    "references": ["li-argon-attachment-2022"],
+    "sourceDatasets": ["argon-electron-attachment-sulfur-hexafluoride-bakale"],
+    "variables": [
+      {
+        "id": "E",
+        "quantity": "field",
+        "unit": "kV/cm"
+      }
+    ],
+    "outputUnit": "s^-1",
+    "expression": {
+      "op": "*",
+      "args": [
+        {
+          "op": "^",
+          "args": [10, "p"]
+        },
+        {
+          "op": "/",
+          "args": [
+            {
+              "op": "+",
+              "args": [
+                {
+                  "op": "+",
+                  "args": [
+                    {
+                      "op": "+",
+                      "args": [
+                        {
+                          "op": "/",
+                          "args": ["a1", "b1"]
+                        },
+                        {
+                          "op": "*",
+                          "args": [
+                            "a1",
+                            {
+                              "op": "/",
+                              "args": ["E", "Eunit"]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "op": "*",
+                      "args": [
+                        "a2",
+                        {
+                          "op": "^",
+                          "args": [
+                            {
+                              "op": "/",
+                              "args": ["E", "Eunit"]
+                            },
+                            2
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "*",
+                  "args": [
+                    "a3",
+                    {
+                      "op": "^",
+                      "args": [
+                        {
+                          "op": "/",
+                          "args": ["E", "Eunit"]
+                        },
+                        3
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "+",
+              "args": [
+                {
+                  "op": "+",
+                  "args": [
+                    {
+                      "op": "+",
+                      "args": [
+                        1,
+                        {
+                          "op": "*",
+                          "args": [
+                            "b1",
+                            {
+                              "op": "/",
+                              "args": ["E", "Eunit"]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "op": "*",
+                      "args": [
+                        "b2",
+                        {
+                          "op": "^",
+                          "args": [
+                            {
+                              "op": "/",
+                              "args": ["E", "Eunit"]
+                            },
+                            2
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "*",
+                  "args": [
+                    "b3",
+                    {
+                      "op": "^",
+                      "args": [
+                        {
+                          "op": "/",
+                          "args": ["E", "Eunit"]
+                        },
+                        3
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "parameters": [
+      {
+        "id": "p",
+        "value": 16,
+        "unit": "fraction",
+        "description": "Power of ten used in Equation 2.3"
+      },
+      {
+        "id": "Eunit",
+        "value": 1,
+        "unit": "kV/cm",
+        "description": "Field unit in Equation 2.3"
+      },
+      {
+        "id": "a1",
+        "unit": "fraction",
+        "value": 86.5006
+      },
+      {
+        "id": "a2",
+        "unit": "fraction",
+        "value": 351.26
+      },
+      {
+        "id": "a3",
+        "unit": "fraction",
+        "value": 13.8193
+      },
+      {
+        "id": "b1",
+        "unit": "fraction",
+        "value": 52.8982
+      },
+      {
+        "id": "b2",
+        "unit": "fraction",
+        "value": 547.61
+      },
+      {
+        "id": "b3",
+        "unit": "fraction",
+        "value": 100.67
+      }
+    ],
+    "validity": {
+      "E": {
+        "min": 0.01,
+        "max": 31.0
+      }
+    },
+    "notes": [
+      "Published constrained rational polynomial from Equation 2.3 and Table 3. The field is divided by 1 kV/cm to match the fitted numerical coefficients.",
+      "The displayed validity bounds are the lowest and highest field in the corresponding compiled data series.",
+      "This model represents the fitted central curve. The paper shows uncertainty bands in Figure 1."
+    ]
+  },
+  {
+    "id": "argon-electron-attachment-nitrous-oxide-li-fit",
+    "title": "Liquid argon electron attachment to nitrous oxide (N₂O) (Li et al. fit)",
+    "medium": "argon",
+    "phase": "liquid",
+    "property": "electron-attachment-rate-constant",
+    "qualifiers": {
+      "impurity": "nitrous-oxide"
+    },
+    "kind": "empirical",
+    "conventions": {
+      "concentration-basis": "Impurity mole fraction in liquid argon"
+    },
+    "references": ["li-argon-attachment-2022"],
+    "sourceDatasets": ["argon-electron-attachment-nitrous-oxide-bakale"],
+    "variables": [
+      {
+        "id": "E",
+        "quantity": "field",
+        "unit": "kV/cm"
+      }
+    ],
+    "outputUnit": "s^-1",
+    "expression": {
+      "op": "*",
+      "args": [
+        {
+          "op": "^",
+          "args": [10, "p"]
+        },
+        {
+          "op": "/",
+          "args": [
+            {
+              "op": "+",
+              "args": [
+                {
+                  "op": "+",
+                  "args": [
+                    {
+                      "op": "+",
+                      "args": [
+                        {
+                          "op": "/",
+                          "args": ["a1", "b1"]
+                        },
+                        {
+                          "op": "*",
+                          "args": [
+                            "a1",
+                            {
+                              "op": "/",
+                              "args": ["E", "Eunit"]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "op": "*",
+                      "args": [
+                        "a2",
+                        {
+                          "op": "^",
+                          "args": [
+                            {
+                              "op": "/",
+                              "args": ["E", "Eunit"]
+                            },
+                            2
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "*",
+                  "args": [
+                    "a3",
+                    {
+                      "op": "^",
+                      "args": [
+                        {
+                          "op": "/",
+                          "args": ["E", "Eunit"]
+                        },
+                        3
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "+",
+              "args": [
+                {
+                  "op": "+",
+                  "args": [
+                    1,
+                    {
+                      "op": "*",
+                      "args": [
+                        "b1",
+                        {
+                          "op": "/",
+                          "args": ["E", "Eunit"]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "*",
+                  "args": [
+                    "b2",
+                    {
+                      "op": "^",
+                      "args": [
+                        {
+                          "op": "/",
+                          "args": ["E", "Eunit"]
+                        },
+                        2
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "parameters": [
+      {
+        "id": "p",
+        "value": 14,
+        "unit": "fraction",
+        "description": "Power of ten used in Equation 2.3"
+      },
+      {
+        "id": "Eunit",
+        "value": 1,
+        "unit": "kV/cm",
+        "description": "Field unit in Equation 2.3"
+      },
+      {
+        "id": "a1",
+        "unit": "fraction",
+        "value": 0.0369405
+      },
+      {
+        "id": "a2",
+        "unit": "fraction",
+        "value": 0.585551
+      },
+      {
+        "id": "a3",
+        "unit": "fraction",
+        "value": -0.00183436
+      },
+      {
+        "id": "b1",
+        "unit": "fraction",
+        "value": 1.76938
+      },
+      {
+        "id": "b2",
+        "unit": "fraction",
+        "value": 0.183879
+      }
+    ],
+    "validity": {
+      "E": {
+        "min": 0.07,
+        "max": 104.1
+      }
+    },
+    "notes": [
+      "Published constrained rational polynomial from Equation 2.3 and Table 3. The field is divided by 1 kV/cm to match the fitted numerical coefficients.",
+      "The displayed validity bounds are the lowest and highest field in the corresponding compiled data series.",
+      "This model represents the fitted central curve. The paper shows uncertainty bands in Figure 1."
+    ]
+  },
+  {
+    "id": "argon-electron-attachment-oxygen-li-fit",
+    "title": "Liquid argon electron attachment to oxygen (O₂) (Li et al. fit)",
+    "medium": "argon",
+    "phase": "liquid",
+    "property": "electron-attachment-rate-constant",
+    "qualifiers": {
+      "impurity": "oxygen"
+    },
+    "kind": "empirical",
+    "conventions": {
+      "concentration-basis": "Impurity mole fraction in liquid argon"
+    },
+    "references": ["li-argon-attachment-2022"],
+    "sourceDatasets": [
+      "argon-electron-attachment-oxygen-adams",
+      "argon-electron-attachment-oxygen-bakale",
+      "argon-electron-attachment-oxygen-bettini",
+      "argon-electron-attachment-oxygen-biller",
+      "argon-electron-attachment-oxygen-hofmann"
+    ],
+    "variables": [
+      {
+        "id": "E",
+        "quantity": "field",
+        "unit": "kV/cm"
+      }
+    ],
+    "outputUnit": "s^-1",
+    "expression": {
+      "op": "*",
+      "args": [
+        {
+          "op": "^",
+          "args": [10, "p"]
+        },
+        {
+          "op": "/",
+          "args": [
+            {
+              "op": "+",
+              "args": [
+                {
+                  "op": "+",
+                  "args": [
+                    {
+                      "op": "/",
+                      "args": ["a1", "b1"]
+                    },
+                    {
+                      "op": "*",
+                      "args": [
+                        "a1",
+                        {
+                          "op": "/",
+                          "args": ["E", "Eunit"]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "*",
+                  "args": [
+                    "a2",
+                    {
+                      "op": "^",
+                      "args": [
+                        {
+                          "op": "/",
+                          "args": ["E", "Eunit"]
+                        },
+                        2
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "+",
+              "args": [
+                {
+                  "op": "+",
+                  "args": [
+                    {
+                      "op": "+",
+                      "args": [
+                        {
+                          "op": "+",
+                          "args": [
+                            1,
+                            {
+                              "op": "*",
+                              "args": [
+                                "b1",
+                                {
+                                  "op": "/",
+                                  "args": ["E", "Eunit"]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "op": "*",
+                          "args": [
+                            "b2",
+                            {
+                              "op": "^",
+                              "args": [
+                                {
+                                  "op": "/",
+                                  "args": ["E", "Eunit"]
+                                },
+                                2
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "op": "*",
+                      "args": [
+                        "b3",
+                        {
+                          "op": "^",
+                          "args": [
+                            {
+                              "op": "/",
+                              "args": ["E", "Eunit"]
+                            },
+                            3
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "*",
+                  "args": [
+                    "b4",
+                    {
+                      "op": "^",
+                      "args": [
+                        {
+                          "op": "/",
+                          "args": ["E", "Eunit"]
+                        },
+                        4
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "parameters": [
+      {
+        "id": "p",
+        "value": 11,
+        "unit": "fraction",
+        "description": "Power of ten used in Equation 2.3"
+      },
+      {
+        "id": "Eunit",
+        "value": 1,
+        "unit": "kV/cm",
+        "description": "Field unit in Equation 2.3"
+      },
+      {
+        "id": "a1",
+        "unit": "fraction",
+        "value": 76.2749
+      },
+      {
+        "id": "a2",
+        "unit": "fraction",
+        "value": 4.24596
+      },
+      {
+        "id": "b1",
+        "unit": "fraction",
+        "value": 1.88083
+      },
+      {
+        "id": "b2",
+        "unit": "fraction",
+        "value": 2.62643
+      },
+      {
+        "id": "b3",
+        "unit": "fraction",
+        "value": 0.0632332
+      },
+      {
+        "id": "b4",
+        "unit": "fraction",
+        "value": -0.000211009
+      }
+    ],
+    "validity": {
+      "E": {
+        "min": 0.05,
+        "max": 26.2
+      }
+    },
+    "notes": [
+      "Published constrained rational polynomial from Equation 2.3 and Table 3. The field is divided by 1 kV/cm to match the fitted numerical coefficients.",
+      "The displayed validity bounds are the lowest and highest field in the corresponding compiled data series.",
+      "This model represents the fitted central curve. The paper shows uncertainty bands in Figure 1."
+    ]
+  },
+  {
+    "id": "argon-electron-attachment-carbon-dioxide-li-fit",
+    "title": "Liquid argon electron attachment to carbon dioxide (CO₂) (Li et al. fit)",
+    "medium": "argon",
+    "phase": "liquid",
+    "property": "electron-attachment-rate-constant",
+    "qualifiers": {
+      "impurity": "carbon-dioxide"
+    },
+    "kind": "empirical",
+    "conventions": {
+      "concentration-basis": "Impurity mole fraction in liquid argon"
+    },
+    "references": ["li-argon-attachment-2022"],
+    "sourceDatasets": ["argon-electron-attachment-carbon-dioxide-bettini"],
+    "variables": [
+      {
+        "id": "E",
+        "quantity": "field",
+        "unit": "kV/cm"
+      }
+    ],
+    "outputUnit": "s^-1",
+    "expression": {
+      "op": "*",
+      "args": [
+        {
+          "op": "^",
+          "args": [10, "p"]
+        },
+        {
+          "op": "/",
+          "args": [
+            {
+              "op": "+",
+              "args": [
+                {
+                  "op": "+",
+                  "args": [
+                    {
+                      "op": "/",
+                      "args": ["a1", "b1"]
+                    },
+                    {
+                      "op": "*",
+                      "args": [
+                        "a1",
+                        {
+                          "op": "/",
+                          "args": ["E", "Eunit"]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "*",
+                  "args": [
+                    "a2",
+                    {
+                      "op": "^",
+                      "args": [
+                        {
+                          "op": "/",
+                          "args": ["E", "Eunit"]
+                        },
+                        2
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "+",
+              "args": [
+                1,
+                {
+                  "op": "*",
+                  "args": [
+                    "b1",
+                    {
+                      "op": "/",
+                      "args": ["E", "Eunit"]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "parameters": [
+      {
+        "id": "p",
+        "value": 11,
+        "unit": "fraction",
+        "description": "Power of ten used in Equation 2.3"
+      },
+      {
+        "id": "Eunit",
+        "value": 1,
+        "unit": "kV/cm",
+        "description": "Field unit in Equation 2.3"
+      },
+      {
+        "id": "a1",
+        "unit": "fraction",
+        "value": 2.14817
+      },
+      {
+        "id": "a2",
+        "unit": "fraction",
+        "value": 11.9613
+      },
+      {
+        "id": "b1",
+        "unit": "fraction",
+        "value": 1.22992
+      }
+    ],
+    "validity": {
+      "E": {
+        "min": 0.1,
+        "max": 0.8
+      }
+    },
+    "notes": [
+      "Published constrained rational polynomial from Equation 2.3 and Table 3. The field is divided by 1 kV/cm to match the fitted numerical coefficients.",
+      "The displayed validity bounds are the lowest and highest field in the corresponding compiled data series.",
+      "This model represents the fitted central curve. The paper shows uncertainty bands in Figure 1."
+    ]
+  }
+]
