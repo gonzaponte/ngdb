@@ -592,5 +592,42 @@
       }
     ],
     "notes": ["The authors could only fit the fast component in this run."]
+  },
+  {
+    "id": "argon-nitrogen-scintillation-quenching-acciarri",
+    "title": "Nitrogen quenching rate for liquid argon scintillation (WArP)",
+    "medium": "argon",
+    "phase": "liquid",
+    "property": "scintillation-quenching-rate",
+    "origin": "experimental",
+    "references": ["acciarri-argon-nitrogen-quenching-2010"],
+    "conventions": {
+      "quencher": "Dissolved nitrogen (N₂)",
+      "excitation": "Gamma-induced electronic recoils in the minimum-ionizing range",
+      "fit": "Overall fit to the concentration dependence of three pulse components"
+    },
+    "variables": [],
+    "dependent": {
+      "unit": "us^-1 ppm^-1",
+      "column": "rate"
+    },
+    "uncertainties": [
+      {
+        "kind": "statistical",
+        "representation": "symmetric",
+        "column": "stat"
+      }
+    ],
+    "provenance": {
+      "summary": "Quenching rate constant and statistical fit uncertainty transcribed from Table 2.",
+      "dataUrl": "https://arxiv.org/pdf/0804.1217#page=16"
+    },
+    "notes": [
+      "The overall fit includes an initial nitrogen concentration of 0.40 ± 0.20 ppm."
+    ],
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/argon-nitrogen-quenching-acciarri.csv"
+    }
   }
 ]

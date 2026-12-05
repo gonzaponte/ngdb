@@ -46,5 +46,25 @@
     "doi": "10.1016/j.nima.2005.02.029",
     "url": "https://arxiv.org/abs/physics/0407033",
     "publication": "Nucl. Instrum. Methods A 545, 753–764"
+  },
+  {
+    "id": "jones-argon-nitrogen-absorption-2013",
+    "title": "A measurement of the absorption of liquid argon scintillation light by dissolved nitrogen at the part-per-million level",
+    "authors": ["B. J. P. Jones et al."],
+    "year": 2013,
+    "kind": "article",
+    "doi": "10.1088/1748-0221/8/07/P07011",
+    "url": "https://arxiv.org/abs/1306.4605v2",
+    "publication": "JINST 8, P07011"
+  },
+  {
+    "id": "jones-argon-nitrogen-absorption-erratum-2013",
+    "title": "Erratum: A measurement of the absorption of liquid argon scintillation light by dissolved nitrogen at the part-per-million level",
+    "authors": ["B. J. P. Jones et al."],
+    "year": 2013,
+    "kind": "article",
+    "doi": "10.1088/1748-0221/8/09/E09001",
+    "url": "https://lss.fnal.gov/archive/thesis/2000/fermilab-thesis-2015-17.pdf#page=120",
+    "publication": "JINST 8, E09001"
   }
 ]

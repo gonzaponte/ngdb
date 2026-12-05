@@ -204,5 +204,29 @@
     "category": "optical",
     "description": "Characteristic distance for photon loss by absorption.",
     "conventionFields": ["spectrum", "method"]
+  },
+  {
+    "id": "optical-absorption-strength",
+    "name": "Optical absorption strength per impurity concentration",
+    "unit": "cm^-1 ppm^-1",
+    "category": "optical",
+    "description": "Small-loss fractional absorption per unit path length and per unit impurity concentration.",
+    "conventionFields": ["absorber", "spectrum", "concentration-basis"]
+  },
+  {
+    "id": "optical-absorption-cross-section",
+    "name": "Molecular optical absorption cross section",
+    "unit": "m^2",
+    "category": "optical",
+    "description": "Effective area per molecule for absorption of photons in the stated spectral band.",
+    "conventionFields": ["absorber", "spectrum"]
+  },
+  {
+    "id": "scintillation-quenching-rate",
+    "name": "Scintillation quenching rate constant per impurity concentration",
+    "unit": "us^-1 ppm^-1",
+    "category": "scintillation",
+    "description": "Coefficient of the increase in inverse scintillation decay time per unit impurity concentration in the stated fit.",
+    "conventionFields": ["quencher", "excitation", "fit"]
   }
 ]

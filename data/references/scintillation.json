@@ -68,5 +68,15 @@
     "doi": "10.1140/epjc/s10052-013-2618-0",
     "url": "https://arxiv.org/abs/1511.07721",
     "publication": "Eur. Phys. J. C 73, 2618"
+  },
+  {
+    "id": "acciarri-argon-nitrogen-quenching-2010",
+    "title": "Effects of nitrogen contamination in liquid argon",
+    "authors": ["R. Acciarri et al. (WArP Collaboration)"],
+    "year": 2010,
+    "kind": "article",
+    "doi": "10.1088/1748-0221/5/06/P06003",
+    "url": "https://arxiv.org/abs/0804.1217",
+    "publication": "JINST 5, P06003"
   }
 ]

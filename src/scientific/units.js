@@ -3,6 +3,7 @@ import { createUnit, unit } from "mathjs";
 createUnit("Td", "1e-21 V m^2");
 createUnit("fraction", {});
 createUnit("percentFraction", "0.01 fraction");
+createUnit("ppm", "1e-6 fraction");
 
 export function assertUnit(name) {
   if (!name || unit(name).value !== null) {

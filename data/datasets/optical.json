@@ -234,5 +234,89 @@
       "path": "datasets/files/xenon-absorption-limit-baldini.csv"
     },
     "notes": ["The lower bound is quoted at 90% confidence."]
+  },
+  {
+    "id": "argon-nitrogen-absorption-strength-jones",
+    "title": "Nitrogen absorption strength for liquid argon scintillation (Jones et al.)",
+    "medium": "argon",
+    "phase": "liquid",
+    "property": "optical-absorption-strength",
+    "origin": "experimental",
+    "references": [
+      "jones-argon-nitrogen-absorption-2013",
+      "jones-argon-nitrogen-absorption-erratum-2013"
+    ],
+    "conventions": {
+      "absorber": "Dissolved nitrogen (N₂)",
+      "spectrum": "Polonium-210 alpha-induced argon scintillation band near 128 nm",
+      "concentration-basis": "Nitrogen in the liquid, expressed in ppm by number"
+    },
+    "variables": [],
+    "dependent": {
+      "unit": "cm^-1 ppm^-1",
+      "column": "absorption_strength"
+    },
+    "uncertainties": [
+      {
+        "kind": "unspecified",
+        "representation": "symmetric",
+        "column": "absorption_strength_uncertainty",
+        "notes": "The reported combined uncertainty includes the spread from the two interpolation schemes."
+      }
+    ],
+    "provenance": {
+      "summary": "Final average from Table 1, using the journal erratum’s revised molecular cross section.",
+      "dataUrl": "https://lss.fnal.gov/archive/thesis/2000/fermilab-thesis-2015-17.pdf#page=120"
+    },
+    "notes": [
+      "The nitrogen-addition study covered approximately 0–50 ppm. The two interpolation schemes use the same underlying data.",
+      "The corrected cross section is derived from the absorption strength using the number density of nitrogen per ppm."
+    ],
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/argon-nitrogen-absorption-jones.csv"
+    }
+  },
+  {
+    "id": "argon-nitrogen-cross-section-jones",
+    "title": "Nitrogen molecular absorption cross section for liquid argon scintillation (Jones et al.)",
+    "medium": "argon",
+    "phase": "liquid",
+    "property": "optical-absorption-cross-section",
+    "origin": "derived",
+    "references": [
+      "jones-argon-nitrogen-absorption-2013",
+      "jones-argon-nitrogen-absorption-erratum-2013"
+    ],
+    "conventions": {
+      "absorber": "Dissolved nitrogen (N₂)",
+      "spectrum": "Polonium-210 alpha-induced argon scintillation band near 128 nm",
+      "concentration-basis": "Nitrogen in the liquid, expressed in ppm by number"
+    },
+    "variables": [],
+    "dependent": {
+      "unit": "cm^2",
+      "column": "cross_section"
+    },
+    "uncertainties": [
+      {
+        "kind": "unspecified",
+        "representation": "symmetric",
+        "column": "cross_section_uncertainty",
+        "notes": "The reported combined uncertainty includes the spread from the two interpolation schemes."
+      }
+    ],
+    "provenance": {
+      "summary": "Final average from Table 1, using the journal erratum’s revised molecular cross section.",
+      "dataUrl": "https://lss.fnal.gov/archive/thesis/2000/fermilab-thesis-2015-17.pdf#page=120"
+    },
+    "notes": [
+      "The nitrogen-addition study covered approximately 0–50 ppm. The two interpolation schemes use the same underlying data.",
+      "The corrected cross section is derived from the absorption strength using the number density of nitrogen per ppm."
+    ],
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/argon-nitrogen-absorption-jones.csv"
+    }
   }
 ]
