@@ -164,5 +164,105 @@
       "format": "csv",
       "path": "datasets/files/argon-diffusion-darkside50.csv"
     }
+  },
+  {
+    "id": "xenon-electron-drift-exo200",
+    "title": "Liquid xenon electron drift velocity at 380 V/cm (EXO-200)",
+    "medium": "xenon",
+    "phase": "liquid",
+    "property": "drift-velocity",
+    "qualifiers": {
+      "particle": "electron"
+    },
+    "origin": "experimental",
+    "references": ["albert-exo200-transport-2017"],
+    "conventions": {
+      "detector": "EXO-200 bulk liquid xenon"
+    },
+    "variables": [],
+    "conditions": [
+      {
+        "quantity": "field",
+        "unit": "V/cm",
+        "value": 380
+      },
+      {
+        "quantity": "temperature",
+        "unit": "K",
+        "value": 167.0,
+        "approximate": true
+      }
+    ],
+    "dependent": {
+      "unit": "mm/us",
+      "column": "drift_velocity"
+    },
+    "uncertainties": [
+      {
+        "kind": "unspecified",
+        "representation": "asymmetric",
+        "lower": "drift_error_low",
+        "upper": "drift_error_high"
+      }
+    ],
+    "provenance": {
+      "summary": "Operating-field benchmark and uncertainty transcribed from the journal abstract.",
+      "dataUrl": "https://arxiv.org/abs/1609.04467v2"
+    },
+    "notes": ["The reported run temperature is 167.0 ± 0.2 K."],
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/xenon-electron-transport-exo200.csv"
+    }
+  },
+  {
+    "id": "xenon-electron-transverse-diffusion-exo200",
+    "title": "Liquid xenon electron transverse diffusion at 380 V/cm (EXO-200)",
+    "medium": "xenon",
+    "phase": "liquid",
+    "property": "diffusion-coefficient",
+    "qualifiers": {
+      "particle": "electron",
+      "direction": "transverse"
+    },
+    "origin": "experimental",
+    "references": ["albert-exo200-transport-2017"],
+    "conventions": {
+      "detector": "EXO-200 bulk liquid xenon"
+    },
+    "variables": [],
+    "conditions": [
+      {
+        "quantity": "field",
+        "unit": "V/cm",
+        "value": 380
+      },
+      {
+        "quantity": "temperature",
+        "unit": "K",
+        "value": 167.0,
+        "approximate": true
+      }
+    ],
+    "dependent": {
+      "unit": "cm^2/s",
+      "column": "transverse_diffusion"
+    },
+    "uncertainties": [
+      {
+        "kind": "unspecified",
+        "representation": "symmetric",
+        "column": "diffusion_error"
+      }
+    ],
+    "provenance": {
+      "summary": "Operating-field benchmark and uncertainty transcribed from the journal abstract.",
+      "dataUrl": "https://arxiv.org/abs/1609.04467v2"
+    },
+    "notes": ["The reported run temperature is 167.0 ± 0.2 K."],
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/xenon-electron-transport-exo200.csv"
+    }
   }
 ]

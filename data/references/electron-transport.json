@@ -62,5 +62,15 @@
     "url": "https://arxiv.org/html/1902.05544v4",
     "dataUrl": "https://arxiv.org/src/1902.05544v4",
     "publication": "JINST 14, P08009"
+  },
+  {
+    "id": "albert-exo200-transport-2017",
+    "title": "Measurement of the drift velocity and transverse diffusion of electrons in liquid xenon with the EXO-200 detector",
+    "authors": ["J. B. Albert et al. (EXO-200 Collaboration)"],
+    "year": 2017,
+    "kind": "article",
+    "doi": "10.1103/PhysRevC.95.025502",
+    "url": "https://arxiv.org/abs/1609.04467v2",
+    "publication": "Phys. Rev. C 95, 025502"
   }
 ]
