@@ -190,5 +190,407 @@
       "format": "csv",
       "path": "datasets/files/xenon-nuclear-recoil-scintillation-timing-xmass.csv"
     }
+  },
+  {
+    "id": "argon-vuv-scintillation-singlet-sulfur-hofmann",
+    "title": "Liquid argon singlet decay time under sulfur beam excitation (Hofmann et al.)",
+    "medium": "argon",
+    "phase": "liquid",
+    "property": "scintillation-decay-time",
+    "origin": "experimental",
+    "references": ["hofmann-argon-ion-beam-scintillation-2013"],
+    "conventions": {
+      "excitation": "120 MeV sulfur ions (S10+ in vacuum)",
+      "fit": "Equation 2 with singlet and triplet exponentials and an inverse-square recombination term",
+      "spectrum": "Argon second excimer continuum"
+    },
+    "variables": [
+      {
+        "id": "lambda",
+        "quantity": "wavelength",
+        "unit": "nm",
+        "column": "wavelength"
+      }
+    ],
+    "dependent": {
+      "unit": "ns",
+      "column": "singlet"
+    },
+    "uncertainties": [
+      {
+        "kind": "unspecified",
+        "representation": "symmetric",
+        "column": "singlet_error",
+        "notes": "Error quoted in Table 2."
+      }
+    ],
+    "provenance": {
+      "summary": "Transcribed from the sulfur beam rows in Table 2 of the journal article.",
+      "dataUrl": "https://link.springer.com/article/10.1140/epjc/s10052-013-2618-0/tables/2"
+    },
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/argon-vuv-scintillation-sulfur-hofmann.csv"
+    },
+    "qualifiers": {
+      "component": "singlet"
+    }
+  },
+  {
+    "id": "argon-vuv-scintillation-triplet-sulfur-hofmann",
+    "title": "Liquid argon triplet decay time under sulfur beam excitation (Hofmann et al.)",
+    "medium": "argon",
+    "phase": "liquid",
+    "property": "scintillation-decay-time",
+    "origin": "experimental",
+    "references": ["hofmann-argon-ion-beam-scintillation-2013"],
+    "conventions": {
+      "excitation": "120 MeV sulfur ions (S10+ in vacuum)",
+      "fit": "Equation 2 with singlet and triplet exponentials and an inverse-square recombination term",
+      "spectrum": "Argon second excimer continuum"
+    },
+    "variables": [
+      {
+        "id": "lambda",
+        "quantity": "wavelength",
+        "unit": "nm",
+        "column": "wavelength"
+      }
+    ],
+    "dependent": {
+      "unit": "ns",
+      "column": "triplet"
+    },
+    "uncertainties": [
+      {
+        "kind": "unspecified",
+        "representation": "symmetric",
+        "column": "triplet_error",
+        "notes": "Error quoted in Table 2."
+      }
+    ],
+    "provenance": {
+      "summary": "Transcribed from the sulfur beam rows in Table 2 of the journal article.",
+      "dataUrl": "https://link.springer.com/article/10.1140/epjc/s10052-013-2618-0/tables/2"
+    },
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/argon-vuv-scintillation-sulfur-hofmann.csv"
+    },
+    "qualifiers": {
+      "component": "triplet"
+    }
+  },
+  {
+    "id": "argon-vuv-scintillation-recombination-sulfur-hofmann",
+    "title": "Liquid argon recombination time parameter under sulfur beam excitation (Hofmann et al.)",
+    "medium": "argon",
+    "phase": "liquid",
+    "property": "scintillation-recombination-time",
+    "origin": "experimental",
+    "references": ["hofmann-argon-ion-beam-scintillation-2013"],
+    "conventions": {
+      "excitation": "120 MeV sulfur ions (S10+ in vacuum)",
+      "fit": "Equation 2 with singlet and triplet exponentials and an inverse-square recombination term",
+      "spectrum": "Argon second excimer continuum"
+    },
+    "variables": [
+      {
+        "id": "lambda",
+        "quantity": "wavelength",
+        "unit": "nm",
+        "column": "wavelength"
+      }
+    ],
+    "dependent": {
+      "unit": "ns",
+      "column": "recombination"
+    },
+    "uncertainties": [
+      {
+        "kind": "unspecified",
+        "representation": "symmetric",
+        "column": "recombination_error",
+        "notes": "Error quoted in Table 2."
+      }
+    ],
+    "provenance": {
+      "summary": "Transcribed from the sulfur beam rows in Table 2 of the journal article.",
+      "dataUrl": "https://link.springer.com/article/10.1140/epjc/s10052-013-2618-0/tables/2"
+    },
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/argon-vuv-scintillation-sulfur-hofmann.csv"
+    },
+    "notes": [
+      "The reported parameter sets the time scale of the term proportional to (1 + t/τrec)⁻²."
+    ]
+  },
+  {
+    "id": "argon-vuv-scintillation-ratio-sulfur-hofmann",
+    "title": "Liquid argon singlet-to-triplet light ratio under sulfur beam excitation (Hofmann et al.)",
+    "medium": "argon",
+    "phase": "liquid",
+    "property": "scintillation-singlet-to-triplet-ratio",
+    "origin": "experimental",
+    "references": ["hofmann-argon-ion-beam-scintillation-2013"],
+    "conventions": {
+      "excitation": "120 MeV sulfur ions (S10+ in vacuum)",
+      "fit": "Equation 2 with singlet and triplet exponentials and an inverse-square recombination term",
+      "spectrum": "Argon second excimer continuum",
+      "recombination-treatment": "Integral of each exponential component only, as in Equation 3"
+    },
+    "variables": [
+      {
+        "id": "lambda",
+        "quantity": "wavelength",
+        "unit": "nm",
+        "column": "wavelength"
+      }
+    ],
+    "dependent": {
+      "unit": "fraction",
+      "column": "ratio"
+    },
+    "uncertainties": [
+      {
+        "kind": "unspecified",
+        "representation": "symmetric",
+        "column": "ratio_error",
+        "notes": "Error quoted in Table 2."
+      }
+    ],
+    "provenance": {
+      "summary": "Transcribed from the sulfur beam rows in Table 2 of the journal article.",
+      "dataUrl": "https://link.springer.com/article/10.1140/epjc/s10052-013-2618-0/tables/2"
+    },
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/argon-vuv-scintillation-sulfur-hofmann.csv"
+    }
+  },
+  {
+    "id": "argon-vuv-scintillation-singlet-proton-hofmann",
+    "title": "Liquid argon singlet decay time under proton beam excitation (Hofmann et al.)",
+    "medium": "argon",
+    "phase": "liquid",
+    "property": "scintillation-decay-time",
+    "origin": "experimental",
+    "references": ["hofmann-argon-ion-beam-scintillation-2013"],
+    "conventions": {
+      "excitation": "10 MeV protons",
+      "fit": "Equation 2 with singlet and triplet exponentials and an inverse-square recombination term",
+      "spectrum": "Argon second excimer continuum"
+    },
+    "variables": [
+      {
+        "id": "lambda",
+        "quantity": "wavelength",
+        "unit": "nm",
+        "column": "wavelength"
+      }
+    ],
+    "dependent": {
+      "unit": "ns",
+      "column": "singlet"
+    },
+    "uncertainties": [
+      {
+        "kind": "unspecified",
+        "representation": "symmetric",
+        "column": "singlet_error",
+        "notes": "Error quoted in Table 2."
+      }
+    ],
+    "provenance": {
+      "summary": "Transcribed from the proton beam rows in Table 2 of the journal article.",
+      "dataUrl": "https://link.springer.com/article/10.1140/epjc/s10052-013-2618-0/tables/2"
+    },
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/argon-vuv-scintillation-proton-hofmann.csv"
+    },
+    "qualifiers": {
+      "component": "singlet"
+    }
+  },
+  {
+    "id": "argon-vuv-scintillation-triplet-proton-hofmann",
+    "title": "Liquid argon triplet decay time under proton beam excitation (Hofmann et al.)",
+    "medium": "argon",
+    "phase": "liquid",
+    "property": "scintillation-decay-time",
+    "origin": "experimental",
+    "references": ["hofmann-argon-ion-beam-scintillation-2013"],
+    "conventions": {
+      "excitation": "10 MeV protons",
+      "fit": "Equation 2 with singlet and triplet exponentials and an inverse-square recombination term",
+      "spectrum": "Argon second excimer continuum"
+    },
+    "variables": [
+      {
+        "id": "lambda",
+        "quantity": "wavelength",
+        "unit": "nm",
+        "column": "wavelength"
+      }
+    ],
+    "dependent": {
+      "unit": "ns",
+      "column": "triplet"
+    },
+    "uncertainties": [
+      {
+        "kind": "unspecified",
+        "representation": "symmetric",
+        "column": "triplet_error",
+        "notes": "Error quoted in Table 2."
+      }
+    ],
+    "provenance": {
+      "summary": "Transcribed from the proton beam rows in Table 2 of the journal article.",
+      "dataUrl": "https://link.springer.com/article/10.1140/epjc/s10052-013-2618-0/tables/2"
+    },
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/argon-vuv-scintillation-proton-hofmann.csv"
+    },
+    "qualifiers": {
+      "component": "triplet"
+    }
+  },
+  {
+    "id": "argon-vuv-scintillation-recombination-proton-hofmann",
+    "title": "Liquid argon recombination time parameter under proton beam excitation (Hofmann et al.)",
+    "medium": "argon",
+    "phase": "liquid",
+    "property": "scintillation-recombination-time",
+    "origin": "experimental",
+    "references": ["hofmann-argon-ion-beam-scintillation-2013"],
+    "conventions": {
+      "excitation": "10 MeV protons",
+      "fit": "Equation 2 with singlet and triplet exponentials and an inverse-square recombination term",
+      "spectrum": "Argon second excimer continuum"
+    },
+    "variables": [
+      {
+        "id": "lambda",
+        "quantity": "wavelength",
+        "unit": "nm",
+        "column": "wavelength"
+      }
+    ],
+    "dependent": {
+      "unit": "ns",
+      "column": "recombination"
+    },
+    "uncertainties": [
+      {
+        "kind": "unspecified",
+        "representation": "symmetric",
+        "column": "recombination_error",
+        "notes": "Error quoted in Table 2."
+      }
+    ],
+    "provenance": {
+      "summary": "Transcribed from the proton beam rows in Table 2 of the journal article.",
+      "dataUrl": "https://link.springer.com/article/10.1140/epjc/s10052-013-2618-0/tables/2"
+    },
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/argon-vuv-scintillation-proton-hofmann.csv"
+    },
+    "notes": [
+      "The reported parameter sets the time scale of the term proportional to (1 + t/τrec)⁻²."
+    ]
+  },
+  {
+    "id": "argon-vuv-scintillation-ratio-proton-hofmann",
+    "title": "Liquid argon singlet-to-triplet light ratio under proton beam excitation (Hofmann et al.)",
+    "medium": "argon",
+    "phase": "liquid",
+    "property": "scintillation-singlet-to-triplet-ratio",
+    "origin": "experimental",
+    "references": ["hofmann-argon-ion-beam-scintillation-2013"],
+    "conventions": {
+      "excitation": "10 MeV protons",
+      "fit": "Equation 2 with singlet and triplet exponentials and an inverse-square recombination term",
+      "spectrum": "Argon second excimer continuum",
+      "recombination-treatment": "Integral of each exponential component only, as in Equation 3"
+    },
+    "variables": [
+      {
+        "id": "lambda",
+        "quantity": "wavelength",
+        "unit": "nm",
+        "column": "wavelength"
+      }
+    ],
+    "dependent": {
+      "unit": "fraction",
+      "column": "ratio"
+    },
+    "uncertainties": [
+      {
+        "kind": "unspecified",
+        "representation": "symmetric",
+        "column": "ratio_error",
+        "notes": "Error quoted in Table 2."
+      }
+    ],
+    "provenance": {
+      "summary": "Transcribed from the proton beam rows in Table 2 of the journal article.",
+      "dataUrl": "https://link.springer.com/article/10.1140/epjc/s10052-013-2618-0/tables/2"
+    },
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/argon-vuv-scintillation-proton-hofmann.csv"
+    }
+  },
+  {
+    "id": "argon-vuv-scintillation-singlet-gold-hofmann",
+    "title": "Liquid argon singlet decay time under gold beam excitation (Hofmann et al.)",
+    "medium": "argon",
+    "phase": "liquid",
+    "property": "scintillation-decay-time",
+    "origin": "experimental",
+    "references": ["hofmann-argon-ion-beam-scintillation-2013"],
+    "conventions": {
+      "excitation": "195 MeV gold ions (Au14+ in vacuum)",
+      "fit": "Reported fast-component fit for the gold beam",
+      "spectrum": "Argon second excimer continuum"
+    },
+    "variables": [],
+    "dependent": {
+      "unit": "ns",
+      "column": "singlet"
+    },
+    "uncertainties": [
+      {
+        "kind": "unspecified",
+        "representation": "symmetric",
+        "column": "singlet_error",
+        "notes": "Error quoted in Table 2."
+      }
+    ],
+    "provenance": {
+      "summary": "Transcribed from the gold beam rows in Table 2 of the journal article.",
+      "dataUrl": "https://link.springer.com/article/10.1140/epjc/s10052-013-2618-0/tables/2"
+    },
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/argon-vuv-scintillation-gold-hofmann.csv"
+    },
+    "qualifiers": {
+      "component": "singlet"
+    },
+    "conditions": [
+      {
+        "quantity": "wavelength",
+        "unit": "nm",
+        "value": 129.1
+      }
+    ],
+    "notes": ["The authors could only fit the fast component in this run."]
   }
 ]

@@ -180,5 +180,21 @@
     "category": "scintillation",
     "description": "Fraction of scintillation photons assigned to the singlet component in the stated pulse model.",
     "conventionFields": ["excitation", "fit"]
+  },
+  {
+    "id": "scintillation-recombination-time",
+    "name": "Scintillation recombination time parameter",
+    "unit": "ns",
+    "category": "scintillation",
+    "description": "Characteristic time parameter of the recombination contribution to the scintillation pulse under the stated fit model.",
+    "conventionFields": ["excitation", "fit"]
+  },
+  {
+    "id": "scintillation-singlet-to-triplet-ratio",
+    "name": "Scintillation singlet-to-triplet ratio",
+    "unit": "fraction",
+    "category": "scintillation",
+    "description": "Ratio of time-integrated singlet light to triplet light under the stated fit model.",
+    "conventionFields": ["excitation", "fit", "recombination-treatment"]
   }
 ]

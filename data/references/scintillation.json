@@ -58,5 +58,15 @@
     "doi": "10.1088/1748-0221/13/12/P12032",
     "url": "https://arxiv.org/abs/1809.05988",
     "publication": "JINST 13, P12032"
+  },
+  {
+    "id": "hofmann-argon-ion-beam-scintillation-2013",
+    "title": "Ion-beam excitation of liquid argon",
+    "authors": ["M. Hofmann et al."],
+    "year": 2013,
+    "kind": "article",
+    "doi": "10.1140/epjc/s10052-013-2618-0",
+    "url": "https://arxiv.org/abs/1511.07721",
+    "publication": "Eur. Phys. J. C 73, 2618"
   }
 ]

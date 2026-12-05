@@ -1,0 +1,5 @@
+wavelength,singlet,singlet_error,triplet,triplet_error,recombination,recombination_error,ratio,ratio_error
+121.6,3.40,0.14,1269.0,92.6,8.2,0.1,0.43,0.03
+123.6,2.90,0.05,1285.6,10.0,8.0,0.1,0.30,0.01
+128.6,3.20,0.02,1355.8,5.8,7.7,0.1,0.28,0.01
+133.6,3.20,0.08,1314.9,18.7,8.6,0.1,0.16,0.01
