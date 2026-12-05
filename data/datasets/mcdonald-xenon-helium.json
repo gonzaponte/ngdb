@@ -280,5 +280,375 @@
       "format": "csv",
       "path": "datasets/files/xenon-helium-15-mcdonald-diffusion.csv"
     }
+  },
+  {
+    "id": "xenon-mcdonald-velocity",
+    "title": "Pure xenon electron drift velocity (McDonald et al.)",
+    "medium": "xenon",
+    "phase": "gas",
+    "property": "drift-velocity",
+    "qualifiers": {
+      "particle": "electron"
+    },
+    "references": ["mcdonald-xenon-helium-2019"],
+    "variables": [
+      {
+        "id": "EoverP",
+        "quantity": "pressure-reduced-drift-field",
+        "unit": "V cm^-1 bar^-1",
+        "column": "field_over_pressure"
+      },
+      {
+        "id": "P",
+        "quantity": "nominal-run-pressure",
+        "unit": "bar",
+        "column": "nominal_pressure"
+      }
+    ],
+    "conditions": [
+      {
+        "quantity": "temperature",
+        "value": 21,
+        "unit": "degC",
+        "approximate": true
+      }
+    ],
+    "dependent": {
+      "unit": "mm/us",
+      "column": "velocity"
+    },
+    "origin": "digitized",
+    "provenance": {
+      "summary": "This paper’s measurements from the upper panel of Figure 7.",
+      "dataUrl": "https://arxiv.org/html/1902.05544v4#S2.F7",
+      "extractionMethod": "Vector marker centers and error bars from 100XE00HE-VEL.pdf in the arXiv v4 source archive, calibrated to labeled grid lines with scripts/import/mcdonald-figures7-and9.py.",
+      "software": "PyMuPDF",
+      "version": "1.26.7"
+    },
+    "uncertainties": [
+      {
+        "kind": "unspecified",
+        "representation": "symmetric",
+        "column": "reported_error",
+        "notes": "Vertical error bar as plotted by the authors."
+      }
+    ],
+    "ancillary": [
+      {
+        "label": "Reported field-over-pressure error",
+        "unit": "V cm^-1 bar^-1",
+        "column": "field_error",
+        "uncertainty": true
+      }
+    ],
+    "notes": [
+      "Pressure values are group labels read from marker shapes. The 21 °C condition is the reported room temperature monitored during the study.",
+      "Uncertainties reproduce the plotted bars after rounding. No separate extraction uncertainty is reported.",
+      "Magboltz curves and earlier work are excluded."
+    ],
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/xenon-mcdonald-velocity.csv"
+    }
+  },
+  {
+    "id": "xenon-mcdonald-diffusion",
+    "title": "Pure xenon pressure-weighted longitudinal electron diffusion (McDonald et al.)",
+    "medium": "xenon",
+    "phase": "gas",
+    "property": "pressure-weighted-diffusion-coefficient",
+    "qualifiers": {
+      "particle": "electron",
+      "direction": "longitudinal"
+    },
+    "references": ["mcdonald-xenon-helium-2019"],
+    "variables": [
+      {
+        "id": "EoverP",
+        "quantity": "pressure-reduced-drift-field",
+        "unit": "V cm^-1 bar^-1",
+        "column": "field_over_pressure"
+      },
+      {
+        "id": "P",
+        "quantity": "nominal-run-pressure",
+        "unit": "bar",
+        "column": "nominal_pressure"
+      }
+    ],
+    "conditions": [
+      {
+        "quantity": "temperature",
+        "value": 21,
+        "unit": "degC",
+        "approximate": true
+      }
+    ],
+    "dependent": {
+      "unit": "bar cm^2 s^-1",
+      "column": "diffusion"
+    },
+    "origin": "digitized",
+    "provenance": {
+      "summary": "This paper’s measurements from the lower-left panel of Figure 7.",
+      "dataUrl": "https://arxiv.org/html/1902.05544v4#S2.F7",
+      "extractionMethod": "Vector marker centers and error bars from 100XE00HE-DIFL.pdf in the arXiv v4 source archive, calibrated to labeled grid lines with scripts/import/mcdonald-figures7-and9.py.",
+      "software": "PyMuPDF",
+      "version": "1.26.7"
+    },
+    "uncertainties": [
+      {
+        "kind": "unspecified",
+        "representation": "symmetric",
+        "column": "reported_error",
+        "notes": "Vertical error bar as plotted by the authors."
+      }
+    ],
+    "ancillary": [
+      {
+        "label": "Reported field-over-pressure error",
+        "unit": "V cm^-1 bar^-1",
+        "column": "field_error",
+        "uncertainty": true
+      }
+    ],
+    "notes": [
+      "Pressure values are group labels read from marker shapes. The 21 °C condition is the reported room temperature monitored during the study.",
+      "Uncertainties reproduce the plotted bars after rounding. No separate extraction uncertainty is reported.",
+      "The lower-right panel repeats the low-field region and is excluded.",
+      "Magboltz curves and earlier work are excluded."
+    ],
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/xenon-mcdonald-diffusion.csv"
+    }
+  },
+  {
+    "id": "xenon-mcdonald-spread",
+    "title": "Pure xenon pressure-scaled longitudinal electron spread (McDonald et al.)",
+    "medium": "xenon",
+    "phase": "gas",
+    "property": "pressure-scaled-diffusion-spread",
+    "qualifiers": {
+      "particle": "electron",
+      "direction": "longitudinal"
+    },
+    "references": ["mcdonald-xenon-helium-2019"],
+    "variables": [
+      {
+        "id": "EoverP",
+        "quantity": "mcdonald-figure9-reduced-field",
+        "unit": "V cm^-1 bar^-1",
+        "column": "field_over_pressure"
+      },
+      {
+        "id": "P",
+        "quantity": "nominal-run-pressure",
+        "unit": "bar",
+        "column": "nominal_pressure"
+      }
+    ],
+    "conditions": [
+      {
+        "quantity": "temperature",
+        "value": 21,
+        "unit": "degC",
+        "approximate": true
+      }
+    ],
+    "dependent": {
+      "unit": "um bar^0.5 cm^-0.5",
+      "column": "spread"
+    },
+    "origin": "digitized",
+    "provenance": {
+      "summary": "This paper’s derived spatial spread results from the left panel of Figure 9.",
+      "dataUrl": "https://arxiv.org/html/1902.05544v4#S3.F9",
+      "extractionMethod": "Vector marker centers and error bars from XEHE-DIFL-STAR-2.pdf in the arXiv v4 source archive, calibrated to labeled grid lines with scripts/import/mcdonald-figures7-and9.py.",
+      "software": "PyMuPDF",
+      "version": "1.26.7"
+    },
+    "uncertainties": [
+      {
+        "kind": "unspecified",
+        "representation": "symmetric",
+        "column": "reported_error",
+        "notes": "Vertical error bar as plotted by the authors."
+      }
+    ],
+    "ancillary": [
+      {
+        "label": "Reported field-over-pressure error",
+        "unit": "V cm^-1 bar^-1",
+        "column": "field_error",
+        "uncertainty": true
+      }
+    ],
+    "notes": [
+      "Pressure values are group labels read from marker shapes. The 21 °C condition is the reported room temperature monitored during the study.",
+      "Uncertainties reproduce the plotted bars after rounding. No separate extraction uncertainty is reported.",
+      "The published spread is derived from drift velocity and the longitudinal diffusion coefficient. The source normalizes the spread to a reference temperature of 293.15 K.",
+      "The Figure 9 field coordinates are preserved as printed. Some mixture coordinates differ from the corresponding series in Figure 8, so points are not joined across figures.",
+      "Only the measurements from McDonald et al. are included. The duplicate pure-xenon series and literature points are excluded."
+    ],
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/xenon-mcdonald-spread.csv"
+    },
+    "conventions": {
+      "normalization": "McDonald et al. equation 3.1, temperature normalized to 293.15 K"
+    }
+  },
+  {
+    "id": "xenon-helium-10-mcdonald-spread",
+    "title": "Pressure-scaled longitudinal electron spread in xenon with 10 vol% helium (McDonald et al.)",
+    "medium": "xenon-helium-10",
+    "phase": "gas",
+    "property": "pressure-scaled-diffusion-spread",
+    "qualifiers": {
+      "particle": "electron",
+      "direction": "longitudinal"
+    },
+    "references": ["mcdonald-xenon-helium-2019"],
+    "variables": [
+      {
+        "id": "EoverP",
+        "quantity": "mcdonald-figure9-reduced-field",
+        "unit": "V cm^-1 bar^-1",
+        "column": "field_over_pressure"
+      },
+      {
+        "id": "P",
+        "quantity": "nominal-run-pressure",
+        "unit": "bar",
+        "column": "nominal_pressure"
+      }
+    ],
+    "conditions": [
+      {
+        "quantity": "temperature",
+        "value": 21,
+        "unit": "degC",
+        "approximate": true
+      }
+    ],
+    "dependent": {
+      "unit": "um bar^0.5 cm^-0.5",
+      "column": "spread"
+    },
+    "origin": "digitized",
+    "provenance": {
+      "summary": "This paper’s derived spatial spread results from the right panel of Figure 9.",
+      "dataUrl": "https://arxiv.org/html/1902.05544v4#S3.F9",
+      "extractionMethod": "Vector marker centers and error bars from XEHE-DIFL-STAR-2.pdf in the arXiv v4 source archive, calibrated to labeled grid lines with scripts/import/mcdonald-figures7-and9.py.",
+      "software": "PyMuPDF",
+      "version": "1.26.7"
+    },
+    "uncertainties": [
+      {
+        "kind": "unspecified",
+        "representation": "symmetric",
+        "column": "reported_error",
+        "notes": "Vertical error bar as plotted by the authors."
+      }
+    ],
+    "ancillary": [
+      {
+        "label": "Reported field-over-pressure error",
+        "unit": "V cm^-1 bar^-1",
+        "column": "field_error",
+        "uncertainty": true
+      }
+    ],
+    "notes": [
+      "Pressure values are group labels read from marker shapes. The 21 °C condition is the reported room temperature monitored during the study.",
+      "Uncertainties reproduce the plotted bars after rounding. No separate extraction uncertainty is reported.",
+      "The published spread is derived from drift velocity and the longitudinal diffusion coefficient. The source normalizes the spread to a reference temperature of 293.15 K.",
+      "The Figure 9 field coordinates are preserved as printed. Some mixture coordinates differ from the corresponding series in Figure 8, so points are not joined across figures.",
+      "Only the measurements from McDonald et al. are included. The duplicate pure-xenon series and literature points are excluded."
+    ],
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/xenon-helium-10-mcdonald-spread.csv"
+    },
+    "conventions": {
+      "normalization": "McDonald et al. equation 3.1, temperature normalized to 293.15 K"
+    }
+  },
+  {
+    "id": "xenon-helium-15-mcdonald-spread",
+    "title": "Pressure-scaled longitudinal electron spread in xenon with 15 vol% helium (McDonald et al.)",
+    "medium": "xenon-helium-15",
+    "phase": "gas",
+    "property": "pressure-scaled-diffusion-spread",
+    "qualifiers": {
+      "particle": "electron",
+      "direction": "longitudinal"
+    },
+    "references": ["mcdonald-xenon-helium-2019"],
+    "variables": [
+      {
+        "id": "EoverP",
+        "quantity": "mcdonald-figure9-reduced-field",
+        "unit": "V cm^-1 bar^-1",
+        "column": "field_over_pressure"
+      },
+      {
+        "id": "P",
+        "quantity": "nominal-run-pressure",
+        "unit": "bar",
+        "column": "nominal_pressure"
+      }
+    ],
+    "conditions": [
+      {
+        "quantity": "temperature",
+        "value": 21,
+        "unit": "degC",
+        "approximate": true
+      }
+    ],
+    "dependent": {
+      "unit": "um bar^0.5 cm^-0.5",
+      "column": "spread"
+    },
+    "origin": "digitized",
+    "provenance": {
+      "summary": "This paper’s derived spatial spread results from the right panel of Figure 9.",
+      "dataUrl": "https://arxiv.org/html/1902.05544v4#S3.F9",
+      "extractionMethod": "Vector marker centers and error bars from XEHE-DIFL-STAR-2.pdf in the arXiv v4 source archive, calibrated to labeled grid lines with scripts/import/mcdonald-figures7-and9.py.",
+      "software": "PyMuPDF",
+      "version": "1.26.7"
+    },
+    "uncertainties": [
+      {
+        "kind": "unspecified",
+        "representation": "symmetric",
+        "column": "reported_error",
+        "notes": "Vertical error bar as plotted by the authors."
+      }
+    ],
+    "ancillary": [
+      {
+        "label": "Reported field-over-pressure error",
+        "unit": "V cm^-1 bar^-1",
+        "column": "field_error",
+        "uncertainty": true
+      }
+    ],
+    "notes": [
+      "Pressure values are group labels read from marker shapes. The 21 °C condition is the reported room temperature monitored during the study.",
+      "Uncertainties reproduce the plotted bars after rounding. No separate extraction uncertainty is reported.",
+      "The published spread is derived from drift velocity and the longitudinal diffusion coefficient. The source normalizes the spread to a reference temperature of 293.15 K.",
+      "The Figure 9 field coordinates are preserved as printed. Some mixture coordinates differ from the corresponding series in Figure 8, so points are not joined across figures.",
+      "Only the measurements from McDonald et al. are included. The duplicate pure-xenon series and literature points are excluded."
+    ],
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/xenon-helium-15-mcdonald-spread.csv"
+    },
+    "conventions": {
+      "normalization": "McDonald et al. equation 3.1, temperature normalized to 293.15 K"
+    }
   }
 ]

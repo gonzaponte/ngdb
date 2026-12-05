@@ -70,5 +70,12 @@
     "name": "Nominal run pressure",
     "unit": "bar",
     "description": "Reported pressure group label for a set of measurements. Individual run pressures may differ from the label."
+  },
+  {
+    "id": "mcdonald-figure9-reduced-field",
+    "name": "Reduced drift field (McDonald Figure 9)",
+    "symbol": "E/P",
+    "unit": "V cm^-1 bar^-1",
+    "description": "Reported horizontal coordinate in McDonald et al. Figure 9. The mixture series use coordinates that differ from Figure 8, so the two axes are not treated as interchangeable."
   }
 ]

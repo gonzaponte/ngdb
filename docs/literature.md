@@ -15,7 +15,7 @@ data files, paper tables, or figures to start from.
 | Liquid Xe, drift velocity and transverse diffusion at 20–615 V/cm           | The 380 V/cm benchmark is stated numerically. Use the paper's figures to locate the other measurements and keep the two drift velocity methods distinct.                                                                  | [EXO-200 (2017)](https://doi.org/10.1103/PhysRevC.95.025502), [full text](https://arxiv.org/html/1609.04467)                              |
 | Liquid Ar, longitudinal diffusion at 100–2,000 V/cm                         | Use the photocathode measurements. The same paper includes gaseous argon drift velocity and longitudinal diffusion, which belong in separate gas records.                                                                 | [Li et al. (2016)](https://arxiv.org/abs/1508.07059)                                                                                      |
 | Gas Xe, drift velocity and both diffusion directions at 7.2 and 9.1 bar     | Tables 2 and 3 imported as both analyses in each pressure group. Each run keeps its reported field uncertainty and conditions. Drift velocity and transverse diffusion remain candidates for collection from the figures. | [NEXT-White (2018), full text](https://arxiv.org/html/1804.01680)                                                                         |
-| Gas Xe and Xe–He, drift velocity and longitudinal diffusion                 | The four mixture panels in Figure 8 are imported from the vector PDF, with plotted errors and nominal pressure labels. Figures 7 and 9 remain leads for pure xenon and spatial spread measurements.                       | [McDonald et al. (2019)](https://arxiv.org/abs/1902.05544)                                                                                |
+| Gas Xe and Xe–He, drift velocity and longitudinal diffusion                 | Figures 7 and 8 give the pure gas and mixture transport curves. Figure 9 gives the temperature-normalized spatial spread. All are digitized with plotted errors and nominal pressure labels.                              | [McDonald et al. (2019)](https://arxiv.org/abs/1902.05544)                                                                                |
 | Gas He, Ne, Ar, Kr, and Xe, swarm transport                                 | Use LXCat to locate gas-specific swarm measurements and their contributors. Cite the individual dataset and underlying paper. Identify computed swarm curves separately.                                                  | [LXCat project](https://us.lxcat.net/home/), [data types](https://nl.lxcat.net/data/set_type.php)                                         |
 
 ## Scintillation
@@ -49,8 +49,8 @@ data files, paper tables, or figures to start from.
 
 ## Priorities for the next imports
 
-1. **Gas transport.** Look for author data for pure xenon and the Xe–He spatial
-   spread in Figure 9. Keep plain `E/P`
+1. **Gas transport.** Seek author tables to replace the figure digitizations.
+   Keep plain `E/P`
    distinct from NEXT-White's `E*/P`, which corrects for temperature and gas
    compressibility, and from density-reduced field `E/N`. Keep spatial spread
    per square root of drift distance distinct from diffusion in area per time.
@@ -70,13 +70,17 @@ underlying numbers before digitizing. Record the figure, series, extraction
 method, and any uncertainty introduced by digitization. See the [contribution
 guide](contributing.md) for catalog requirements.
 
-### Reproducing the Xe–He digitization
+### Reproducing the McDonald figure digitization
 
 The extraction script uses the Figure 8 asset `HeliumPlots.pdf` from the
 [versioned arXiv source archive](https://arxiv.org/src/1902.05544v4).
 It calibrates to the visible grid, identifies data markers by color and
 shape, checks both error bars at each marker, and excludes the dashed
-Magboltz curves. It only accepts the matching source file checksum.
+Magboltz curves. It only accepts the matching source file checksum. The
+Figure 9 script keeps the published field coordinates on a separate axis.
+For example, the 10 vol% helium series at nominal 3 bar starts at about
+19.92 V/(cm·bar) in Figure 8 and 19.46 V/(cm·bar) in Figure 9. The catalog
+retains both values as plotted.
 
 With PyMuPDF 1.26.7 installed in a Python environment, run these commands
 from the repository root.
@@ -86,8 +90,12 @@ curl -fsSL https://arxiv.org/src/1902.05544v4 -o /tmp/mcdonald-source.tar.gz
 tar -xOzf /tmp/mcdonald-source.tar.gz HeliumPlots.pdf > /tmp/HeliumPlots.pdf
 mkdir -p /tmp/ngdb-mcdonald
 python scripts/import/mcdonald-figure8.py /tmp/HeliumPlots.pdf /tmp/ngdb-mcdonald
+mkdir -p /tmp/ngdb-mcdonald-figures
+tar -xzf /tmp/mcdonald-source.tar.gz -C /tmp/ngdb-mcdonald-figures \
+  100XE00HE-VEL.pdf 100XE00HE-DIFL.pdf XEHE-DIFL-STAR-2.pdf
+python scripts/import/mcdonald-figures7-and9.py /tmp/ngdb-mcdonald-figures /tmp/ngdb-mcdonald
 ```
 
-The generated files can be compared with the four corresponding CSVs in
-`data/datasets/files/`. The catalog records classify them as digitized
-measurements and include the paper's unit conventions.
+The generated files can be compared with the corresponding CSVs in
+`data/datasets/files/`. The catalog distinguishes the digitized measurements
+in Figures 7 and 8 from the digitized derived spatial spreads in Figure 9.
