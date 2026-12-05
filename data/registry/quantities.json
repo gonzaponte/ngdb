@@ -50,5 +50,12 @@
     "name": "Nuclear recoil energy",
     "unit": "keV",
     "description": "Kinetic energy deposited by a recoiling nucleus. This axis uses the nuclear recoil energy scale."
+  },
+  {
+    "id": "next-white-normalized-drift-field",
+    "name": "NEXT-White normalized drift field",
+    "unit": "V cm^-1 bar^-1",
+    "symbol": "E*/P",
+    "description": "Reduced field E/P corrected for temperature and gas compressibility by NEXT-White equation 4.1, with a reference temperature of 293.15 K and a reference compressibility factor of 0.995."
   }
 ]

@@ -40,5 +40,16 @@
     "kind": "article",
     "doi": "10.1016/j.nima.2018.06.077",
     "url": "https://arxiv.org/abs/1802.01427"
+  },
+  {
+    "id": "next-white-electron-drift-2018",
+    "title": "Electron drift properties in high pressure gaseous xenon",
+    "authors": ["A. Simón et al. (NEXT Collaboration)"],
+    "year": 2018,
+    "kind": "article",
+    "doi": "10.1088/1748-0221/13/07/P07013",
+    "url": "https://arxiv.org/html/1804.01680v3",
+    "dataUrl": "https://arxiv.org/html/1804.01680v3#S4.T2",
+    "publication": "JINST 13, P07013"
   }
 ]

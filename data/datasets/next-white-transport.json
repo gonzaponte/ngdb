@@ -1,0 +1,394 @@
+[
+  {
+    "id": "xenon-next-white-longitudinal-7p2bar-mean-waveform",
+    "title": "NEXT-White longitudinal electron diffusion at 7.2 bar (mean waveform)",
+    "medium": "xenon",
+    "phase": "gas",
+    "property": "pressure-scaled-diffusion-spread",
+    "qualifiers": {
+      "particle": "electron",
+      "direction": "longitudinal"
+    },
+    "conventions": {
+      "normalization": "NEXT-White pressure scaling and temperature and compressibility correction to 293.15 K (equation 7.3)"
+    },
+    "conditions": [
+      {
+        "quantity": "pressure",
+        "value": 7.2,
+        "unit": "bar",
+        "approximate": true
+      }
+    ],
+    "references": ["next-white-electron-drift-2018"],
+    "variables": [
+      {
+        "id": "EoverP",
+        "quantity": "next-white-normalized-drift-field",
+        "unit": "V cm^-1 bar^-1",
+        "column": "normalized_field"
+      }
+    ],
+    "origin": "experimental",
+    "provenance": {
+      "summary": "Experimental results from NEXT-White Table 3, paired with the measured run conditions from Table 2 by reported normalized field.",
+      "dataUrl": "https://arxiv.org/html/1804.01680v3#S7.T3",
+      "methodology": "Mean waveform analysis of krypton-83m calibration events."
+    },
+    "dependent": {
+      "unit": "um bar^0.5 cm^-0.5",
+      "column": "mean_waveform"
+    },
+    "uncertainties": [
+      {
+        "kind": "statistical",
+        "representation": "symmetric",
+        "column": "mean_stat"
+      },
+      {
+        "kind": "systematic",
+        "representation": "symmetric",
+        "column": "mean_syst"
+      }
+    ],
+    "ancillary": [
+      {
+        "label": "Normalized drift field reported uncertainty",
+        "column": "field_uncertainty",
+        "unit": "V cm^-1 bar^-1",
+        "uncertainty": true
+      },
+      {
+        "label": "Run pressure",
+        "column": "run_pressure",
+        "unit": "bar"
+      },
+      {
+        "label": "Run pressure half-range",
+        "column": "pressure_half_range",
+        "unit": "bar",
+        "uncertainty": true
+      },
+      {
+        "label": "Run temperature",
+        "column": "run_temperature",
+        "unit": "degC"
+      },
+      {
+        "label": "Run temperature half-range",
+        "column": "temperature_half_range",
+        "unit": "K",
+        "uncertainty": true
+      },
+      {
+        "label": "Cathode voltage setting",
+        "column": "cathode_voltage",
+        "unit": "kV"
+      }
+    ],
+    "notes": [
+      "The reported reduced field uses the temperature and compressibility correction in equation 4.1.",
+      "The pressure in the record title identifies the nominal run group. Actual run pressures and temperatures are preserved in the table.",
+      "The temperature half-range is stored in kelvin as a difference. Its numeric value is unchanged from the half-range in degrees Celsius.",
+      "The mean waveform and event-by-event results analyze the same runs and are not independent samples."
+    ],
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/xenon-next-white-7p2bar.csv"
+    }
+  },
+  {
+    "id": "xenon-next-white-longitudinal-7p2bar-event-by-event",
+    "title": "NEXT-White longitudinal electron diffusion at 7.2 bar (event-by-event)",
+    "medium": "xenon",
+    "phase": "gas",
+    "property": "pressure-scaled-diffusion-spread",
+    "qualifiers": {
+      "particle": "electron",
+      "direction": "longitudinal"
+    },
+    "conventions": {
+      "normalization": "NEXT-White pressure scaling and temperature and compressibility correction to 293.15 K (equation 7.3)"
+    },
+    "conditions": [
+      {
+        "quantity": "pressure",
+        "value": 7.2,
+        "unit": "bar",
+        "approximate": true
+      }
+    ],
+    "references": ["next-white-electron-drift-2018"],
+    "variables": [
+      {
+        "id": "EoverP",
+        "quantity": "next-white-normalized-drift-field",
+        "unit": "V cm^-1 bar^-1",
+        "column": "normalized_field"
+      }
+    ],
+    "origin": "experimental",
+    "provenance": {
+      "summary": "Experimental results from NEXT-White Table 3, paired with the measured run conditions from Table 2 by reported normalized field.",
+      "dataUrl": "https://arxiv.org/html/1804.01680v3#S7.T3",
+      "methodology": "Event-by-event analysis of krypton-83m calibration events."
+    },
+    "dependent": {
+      "unit": "um bar^0.5 cm^-0.5",
+      "column": "event_by_event"
+    },
+    "uncertainties": [
+      {
+        "kind": "statistical",
+        "representation": "symmetric",
+        "column": "event_stat"
+      },
+      {
+        "kind": "systematic",
+        "representation": "symmetric",
+        "column": "event_syst"
+      }
+    ],
+    "ancillary": [
+      {
+        "label": "Normalized drift field reported uncertainty",
+        "column": "field_uncertainty",
+        "unit": "V cm^-1 bar^-1",
+        "uncertainty": true
+      },
+      {
+        "label": "Run pressure",
+        "column": "run_pressure",
+        "unit": "bar"
+      },
+      {
+        "label": "Run pressure half-range",
+        "column": "pressure_half_range",
+        "unit": "bar",
+        "uncertainty": true
+      },
+      {
+        "label": "Run temperature",
+        "column": "run_temperature",
+        "unit": "degC"
+      },
+      {
+        "label": "Run temperature half-range",
+        "column": "temperature_half_range",
+        "unit": "K",
+        "uncertainty": true
+      },
+      {
+        "label": "Cathode voltage setting",
+        "column": "cathode_voltage",
+        "unit": "kV"
+      }
+    ],
+    "notes": [
+      "The reported reduced field uses the temperature and compressibility correction in equation 4.1.",
+      "The pressure in the record title identifies the nominal run group. Actual run pressures and temperatures are preserved in the table.",
+      "The temperature half-range is stored in kelvin as a difference. Its numeric value is unchanged from the half-range in degrees Celsius.",
+      "The mean waveform and event-by-event results analyze the same runs and are not independent samples."
+    ],
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/xenon-next-white-7p2bar.csv"
+    }
+  },
+  {
+    "id": "xenon-next-white-longitudinal-9p1bar-mean-waveform",
+    "title": "NEXT-White longitudinal electron diffusion at 9.1 bar (mean waveform)",
+    "medium": "xenon",
+    "phase": "gas",
+    "property": "pressure-scaled-diffusion-spread",
+    "qualifiers": {
+      "particle": "electron",
+      "direction": "longitudinal"
+    },
+    "conventions": {
+      "normalization": "NEXT-White pressure scaling and temperature and compressibility correction to 293.15 K (equation 7.3)"
+    },
+    "conditions": [
+      {
+        "quantity": "pressure",
+        "value": 9.1,
+        "unit": "bar",
+        "approximate": true
+      }
+    ],
+    "references": ["next-white-electron-drift-2018"],
+    "variables": [
+      {
+        "id": "EoverP",
+        "quantity": "next-white-normalized-drift-field",
+        "unit": "V cm^-1 bar^-1",
+        "column": "normalized_field"
+      }
+    ],
+    "origin": "experimental",
+    "provenance": {
+      "summary": "Experimental results from NEXT-White Table 3, paired with the measured run conditions from Table 2 by reported normalized field.",
+      "dataUrl": "https://arxiv.org/html/1804.01680v3#S7.T3",
+      "methodology": "Mean waveform analysis of krypton-83m calibration events."
+    },
+    "dependent": {
+      "unit": "um bar^0.5 cm^-0.5",
+      "column": "mean_waveform"
+    },
+    "uncertainties": [
+      {
+        "kind": "statistical",
+        "representation": "symmetric",
+        "column": "mean_stat"
+      },
+      {
+        "kind": "systematic",
+        "representation": "symmetric",
+        "column": "mean_syst"
+      }
+    ],
+    "ancillary": [
+      {
+        "label": "Normalized drift field reported uncertainty",
+        "column": "field_uncertainty",
+        "unit": "V cm^-1 bar^-1",
+        "uncertainty": true
+      },
+      {
+        "label": "Run pressure",
+        "column": "run_pressure",
+        "unit": "bar"
+      },
+      {
+        "label": "Run pressure half-range",
+        "column": "pressure_half_range",
+        "unit": "bar",
+        "uncertainty": true
+      },
+      {
+        "label": "Run temperature",
+        "column": "run_temperature",
+        "unit": "degC"
+      },
+      {
+        "label": "Run temperature half-range",
+        "column": "temperature_half_range",
+        "unit": "K",
+        "uncertainty": true
+      },
+      {
+        "label": "Cathode voltage setting",
+        "column": "cathode_voltage",
+        "unit": "kV"
+      }
+    ],
+    "notes": [
+      "The reported reduced field uses the temperature and compressibility correction in equation 4.1.",
+      "The pressure in the record title identifies the nominal run group. Actual run pressures and temperatures are preserved in the table.",
+      "The temperature half-range is stored in kelvin as a difference. Its numeric value is unchanged from the half-range in degrees Celsius.",
+      "The mean waveform and event-by-event results analyze the same runs and are not independent samples."
+    ],
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/xenon-next-white-9p1bar.csv"
+    }
+  },
+  {
+    "id": "xenon-next-white-longitudinal-9p1bar-event-by-event",
+    "title": "NEXT-White longitudinal electron diffusion at 9.1 bar (event-by-event)",
+    "medium": "xenon",
+    "phase": "gas",
+    "property": "pressure-scaled-diffusion-spread",
+    "qualifiers": {
+      "particle": "electron",
+      "direction": "longitudinal"
+    },
+    "conventions": {
+      "normalization": "NEXT-White pressure scaling and temperature and compressibility correction to 293.15 K (equation 7.3)"
+    },
+    "conditions": [
+      {
+        "quantity": "pressure",
+        "value": 9.1,
+        "unit": "bar",
+        "approximate": true
+      }
+    ],
+    "references": ["next-white-electron-drift-2018"],
+    "variables": [
+      {
+        "id": "EoverP",
+        "quantity": "next-white-normalized-drift-field",
+        "unit": "V cm^-1 bar^-1",
+        "column": "normalized_field"
+      }
+    ],
+    "origin": "experimental",
+    "provenance": {
+      "summary": "Experimental results from NEXT-White Table 3, paired with the measured run conditions from Table 2 by reported normalized field.",
+      "dataUrl": "https://arxiv.org/html/1804.01680v3#S7.T3",
+      "methodology": "Event-by-event analysis of krypton-83m calibration events."
+    },
+    "dependent": {
+      "unit": "um bar^0.5 cm^-0.5",
+      "column": "event_by_event"
+    },
+    "uncertainties": [
+      {
+        "kind": "statistical",
+        "representation": "symmetric",
+        "column": "event_stat"
+      },
+      {
+        "kind": "systematic",
+        "representation": "symmetric",
+        "column": "event_syst"
+      }
+    ],
+    "ancillary": [
+      {
+        "label": "Normalized drift field reported uncertainty",
+        "column": "field_uncertainty",
+        "unit": "V cm^-1 bar^-1",
+        "uncertainty": true
+      },
+      {
+        "label": "Run pressure",
+        "column": "run_pressure",
+        "unit": "bar"
+      },
+      {
+        "label": "Run pressure half-range",
+        "column": "pressure_half_range",
+        "unit": "bar",
+        "uncertainty": true
+      },
+      {
+        "label": "Run temperature",
+        "column": "run_temperature",
+        "unit": "degC"
+      },
+      {
+        "label": "Run temperature half-range",
+        "column": "temperature_half_range",
+        "unit": "K",
+        "uncertainty": true
+      },
+      {
+        "label": "Cathode voltage setting",
+        "column": "cathode_voltage",
+        "unit": "kV"
+      }
+    ],
+    "notes": [
+      "The reported reduced field uses the temperature and compressibility correction in equation 4.1.",
+      "The pressure in the record title identifies the nominal run group. Actual run pressures and temperatures are preserved in the table.",
+      "The temperature half-range is stored in kelvin as a difference. Its numeric value is unchanged from the half-range in degrees Celsius.",
+      "The mean waveform and event-by-event results analyze the same runs and are not independent samples."
+    ],
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/xenon-next-white-9p1bar.csv"
+    }
+  }
+]

@@ -121,5 +121,17 @@
     "description": "Nuclear recoil scintillation yield per deposited energy relative to a specified electronic recoil reference.",
     "symbol": "ℒₑff",
     "conventionFields": ["reference-recoil"]
+  },
+  {
+    "id": "pressure-scaled-diffusion-spread",
+    "name": "Pressure-scaled diffusion spread",
+    "unit": "um bar^0.5 cm^-0.5",
+    "category": "transport",
+    "description": "Spatial diffusion spread per square root of drift distance, scaled by the square root of the gas pressure.",
+    "qualifiers": {
+      "particle": ["electron", "positive ion", "negative ion"],
+      "direction": ["longitudinal", "transverse"]
+    },
+    "conventionFields": ["normalization"]
   }
 ]
