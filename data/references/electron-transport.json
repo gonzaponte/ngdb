@@ -82,5 +82,69 @@
     "doi": "10.1088/1748-0221/10/08/P08011",
     "url": "https://arxiv.org/abs/1508.05903v1",
     "publication": "JINST 10, P08011"
+  },
+  {
+    "id": "li-argon-attachment-2022",
+    "title": "Parameterization of electron attachment rate constants for impurities in LArTPC detectors",
+    "authors": ["Y. Li et al."],
+    "year": 2022,
+    "kind": "article",
+    "doi": "10.1088/1748-0221/17/11/T11007",
+    "url": "https://arxiv.org/html/2205.06888v3",
+    "publication": "JINST 17, T11007"
+  },
+  {
+    "id": "adams-argon-purity-2005",
+    "title": "A purity monitoring system for liquid argon calorimeters",
+    "authors": ["M. Adams et al."],
+    "year": 2005,
+    "kind": "article",
+    "doi": "10.1016/j.nima.2005.03.117",
+    "publication": "Nucl. Instrum. Methods A 545, 613–623"
+  },
+  {
+    "id": "bakale-electron-attachment-1976",
+    "title": "Effect of an electric field on electron attachment to sulfur hexafluoride, nitrous oxide, and molecular oxygen in liquid argon and xenon",
+    "authors": ["G. Bakale, U. Sowada, and W. F. Schmidt"],
+    "year": 1976,
+    "kind": "article",
+    "doi": "10.1021/j100564a006",
+    "publication": "J. Phys. Chem. 80, 2556–2559"
+  },
+  {
+    "id": "biller-argon-electron-attenuation-1989",
+    "title": "Effects of oxygen and nitrogen on drifting electrons in a liquid argon TPC",
+    "authors": ["S. D. Biller et al."],
+    "year": 1989,
+    "kind": "article",
+    "doi": "10.1016/0168-9002(89)90627-X",
+    "publication": "Nucl. Instrum. Methods A 276, 144–150"
+  },
+  {
+    "id": "bettini-argon-electron-lifetime-1991",
+    "title": "A study of the factors affecting the electron lifetime in ultra-pure liquid argon",
+    "authors": ["A. Bettini et al."],
+    "year": 1991,
+    "kind": "article",
+    "doi": "10.1016/0168-9002(91)90532-U",
+    "publication": "Nucl. Instrum. Methods A 305, 177–186"
+  },
+  {
+    "id": "microboone-electron-lifetime-note-1003",
+    "title": "Measurement of the electronegative contaminants and drift electron lifetime in the MicroBooNE experiment",
+    "authors": ["MicroBooNE Collaboration"],
+    "year": 2016,
+    "kind": "report",
+    "doi": "10.2172/1573040",
+    "publication": "MICROBOONE-NOTE-1003-PUB"
+  },
+  {
+    "id": "hofmann-argon-electron-transport-1976",
+    "title": "Production and transport of conduction electrons in a liquid argon ionization chamber",
+    "authors": ["W. Hofmann et al."],
+    "year": 1976,
+    "kind": "article",
+    "doi": "10.1016/0029-554X(76)90839-9",
+    "publication": "Nucl. Instrum. Methods 135, 151–156"
   }
 ]

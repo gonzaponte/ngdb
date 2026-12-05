@@ -244,5 +244,23 @@
     "category": "scintillation",
     "description": "Mean detected photoelectrons per event under the stated excitation, detector and measurement definition.",
     "conventionFields": ["detector", "excitation", "method"]
+  },
+  {
+    "id": "electron-attachment-rate-constant",
+    "name": "Electron attachment rate constant per impurity mole fraction",
+    "unit": "s^-1",
+    "category": "transport",
+    "description": "First-order electron loss rate divided by the dimensionless mole fraction of the specified impurity.",
+    "symbol": "kₐ",
+    "qualifiers": {
+      "impurity": [
+        "oxygen",
+        "nitrous-oxide",
+        "sulfur-hexafluoride",
+        "carbon-dioxide",
+        "water"
+      ]
+    },
+    "conventionFields": ["concentration-basis"]
   }
 ]

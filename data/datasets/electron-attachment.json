@@ -1,0 +1,456 @@
+[
+  {
+    "id": "argon-electron-attachment-oxygen-adams",
+    "title": "Liquid argon electron attachment to oxygen (O₂) (Adams et al., compiled by Li et al.)",
+    "medium": "argon",
+    "phase": "liquid",
+    "property": "electron-attachment-rate-constant",
+    "origin": "compiled",
+    "references": ["li-argon-attachment-2022", "adams-argon-purity-2005"],
+    "conventions": {
+      "concentration-basis": "Impurity mole fraction in liquid argon",
+      "source-observable": "Reported attachment rate constants"
+    },
+    "variables": [
+      {
+        "id": "E",
+        "quantity": "field",
+        "unit": "kV/cm",
+        "column": "drift_field"
+      }
+    ],
+    "dependent": {
+      "unit": "s^-1",
+      "column": "attachment_rate"
+    },
+    "provenance": {
+      "summary": "Transcribed from the Adams et al. series in the appendix of Li et al. (2022).",
+      "dataUrl": "https://arxiv.org/html/2205.06888v3#Sx1.m2"
+    },
+    "notes": [
+      "Li et al. extrapolated the source measurements at 88.6–91.9 K to 87.3 K."
+    ],
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/argon-electron-attachment-oxygen-adams.csv"
+    },
+    "qualifiers": {
+      "impurity": "oxygen"
+    },
+    "conditions": [
+      {
+        "quantity": "temperature",
+        "unit": "K",
+        "value": 87.3,
+        "approximate": true
+      }
+    ],
+    "uncertainties": [
+      {
+        "kind": "unspecified",
+        "representation": "symmetric",
+        "notes": "The compilation quotes one-standard-deviation errors.",
+        "column": "uncertainty"
+      }
+    ]
+  },
+  {
+    "id": "argon-electron-attachment-oxygen-biller",
+    "title": "Liquid argon electron attachment to oxygen (O₂) (Biller et al., compiled by Li et al.)",
+    "medium": "argon",
+    "phase": "liquid",
+    "property": "electron-attachment-rate-constant",
+    "origin": "compiled",
+    "references": [
+      "li-argon-attachment-2022",
+      "biller-argon-electron-attenuation-1989"
+    ],
+    "conventions": {
+      "concentration-basis": "Impurity mole fraction in liquid argon",
+      "source-observable": "Inverse attenuation length versus impurity concentration"
+    },
+    "variables": [
+      {
+        "id": "E",
+        "quantity": "field",
+        "unit": "kV/cm",
+        "column": "drift_field"
+      }
+    ],
+    "dependent": {
+      "unit": "s^-1",
+      "column": "attachment_rate"
+    },
+    "provenance": {
+      "summary": "Transcribed from the Biller et al. series in the appendix of Li et al. (2022).",
+      "dataUrl": "https://arxiv.org/html/2205.06888v3#Sx1.m6"
+    },
+    "notes": [
+      "Li et al. fitted the concentration dependence and used the electron drift velocity to obtain the rate constant."
+    ],
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/argon-electron-attachment-oxygen-biller.csv"
+    },
+    "qualifiers": {
+      "impurity": "oxygen"
+    },
+    "uncertainties": [
+      {
+        "kind": "unspecified",
+        "representation": "symmetric",
+        "notes": "The compilation quotes one-standard-deviation errors.",
+        "column": "uncertainty"
+      }
+    ]
+  },
+  {
+    "id": "argon-electron-attachment-nitrous-oxide-bakale",
+    "title": "Liquid argon electron attachment to nitrous oxide (N₂O) (Bakale et al., compiled by Li et al.)",
+    "medium": "argon",
+    "phase": "liquid",
+    "property": "electron-attachment-rate-constant",
+    "origin": "compiled",
+    "references": [
+      "li-argon-attachment-2022",
+      "bakale-electron-attachment-1976"
+    ],
+    "conventions": {
+      "concentration-basis": "Impurity mole fraction in liquid argon",
+      "source-observable": "Reported attachment rate constants"
+    },
+    "variables": [
+      {
+        "id": "E",
+        "quantity": "field",
+        "unit": "kV/cm",
+        "column": "drift_field"
+      }
+    ],
+    "dependent": {
+      "unit": "s^-1",
+      "column": "attachment_rate"
+    },
+    "provenance": {
+      "summary": "Transcribed from the Bakale et al. series in the appendix of Li et al. (2022).",
+      "dataUrl": "https://arxiv.org/html/2205.06888v3#Sx1.m9"
+    },
+    "notes": [
+      "Li et al. assigned 20.2% relative errors for their fit. The original figure provides no per-point errors.",
+      "The original experiment reported liquid-cell pressures of 800–1000 Torr."
+    ],
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/argon-electron-attachment-nitrous-oxide-bakale.csv"
+    },
+    "qualifiers": {
+      "impurity": "nitrous-oxide"
+    }
+  },
+  {
+    "id": "argon-electron-attachment-oxygen-bakale",
+    "title": "Liquid argon electron attachment to oxygen (O₂) (Bakale et al., compiled by Li et al.)",
+    "medium": "argon",
+    "phase": "liquid",
+    "property": "electron-attachment-rate-constant",
+    "origin": "compiled",
+    "references": [
+      "li-argon-attachment-2022",
+      "bakale-electron-attachment-1976"
+    ],
+    "conventions": {
+      "concentration-basis": "Impurity mole fraction in liquid argon",
+      "source-observable": "Reported attachment rate constants"
+    },
+    "variables": [
+      {
+        "id": "E",
+        "quantity": "field",
+        "unit": "kV/cm",
+        "column": "drift_field"
+      }
+    ],
+    "dependent": {
+      "unit": "s^-1",
+      "column": "attachment_rate"
+    },
+    "provenance": {
+      "summary": "Transcribed from the Bakale et al. series in the appendix of Li et al. (2022).",
+      "dataUrl": "https://arxiv.org/html/2205.06888v3#Sx1.m12"
+    },
+    "notes": [
+      "Li et al. assigned 6.9% relative errors for their fit. The original figure provides no per-point errors.",
+      "The original experiment reported liquid-cell pressures of 800–1000 Torr."
+    ],
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/argon-electron-attachment-oxygen-bakale.csv"
+    },
+    "qualifiers": {
+      "impurity": "oxygen"
+    }
+  },
+  {
+    "id": "argon-electron-attachment-sulfur-hexafluoride-bakale",
+    "title": "Liquid argon electron attachment to sulfur hexafluoride (SF₆) (Bakale et al., compiled by Li et al.)",
+    "medium": "argon",
+    "phase": "liquid",
+    "property": "electron-attachment-rate-constant",
+    "origin": "compiled",
+    "references": [
+      "li-argon-attachment-2022",
+      "bakale-electron-attachment-1976"
+    ],
+    "conventions": {
+      "concentration-basis": "Impurity mole fraction in liquid argon",
+      "source-observable": "Reported attachment rate constants"
+    },
+    "variables": [
+      {
+        "id": "E",
+        "quantity": "field",
+        "unit": "kV/cm",
+        "column": "drift_field"
+      }
+    ],
+    "dependent": {
+      "unit": "s^-1",
+      "column": "attachment_rate"
+    },
+    "provenance": {
+      "summary": "Transcribed from the Bakale et al. series in the appendix of Li et al. (2022).",
+      "dataUrl": "https://arxiv.org/html/2205.06888v3#Sx1.m15"
+    },
+    "notes": [
+      "Li et al. assigned 6.2% relative errors for their fit. The original figure provides no per-point errors.",
+      "The original experiment reported liquid-cell pressures of 800–1000 Torr."
+    ],
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/argon-electron-attachment-sulfur-hexafluoride-bakale.csv"
+    },
+    "qualifiers": {
+      "impurity": "sulfur-hexafluoride"
+    }
+  },
+  {
+    "id": "argon-electron-attachment-oxygen-bettini",
+    "title": "Liquid argon electron attachment to oxygen (O₂) (Bettini et al., compiled by Li et al.)",
+    "medium": "argon",
+    "phase": "liquid",
+    "property": "electron-attachment-rate-constant",
+    "origin": "compiled",
+    "references": [
+      "li-argon-attachment-2022",
+      "bettini-argon-electron-lifetime-1991"
+    ],
+    "conventions": {
+      "concentration-basis": "Impurity mole fraction in liquid argon",
+      "source-observable": "Electron lifetimes as a function of field"
+    },
+    "variables": [
+      {
+        "id": "E",
+        "quantity": "field",
+        "unit": "kV/cm",
+        "column": "drift_field"
+      }
+    ],
+    "dependent": {
+      "unit": "s^-1",
+      "column": "attachment_rate"
+    },
+    "provenance": {
+      "summary": "Transcribed from the Bettini et al. series in the appendix of Li et al. (2022).",
+      "dataUrl": "https://arxiv.org/html/2205.06888v3#Sx1.m17"
+    },
+    "notes": [
+      "Li et al. inferred the rate constant from lifetime and concentration."
+    ],
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/argon-electron-attachment-oxygen-bettini.csv"
+    },
+    "qualifiers": {
+      "impurity": "oxygen"
+    },
+    "conditions": [
+      {
+        "quantity": "temperature",
+        "unit": "K",
+        "value": 87.3,
+        "approximate": true
+      }
+    ],
+    "uncertainties": [
+      {
+        "kind": "unspecified",
+        "representation": "symmetric",
+        "notes": "The compilation quotes one-standard-deviation errors.",
+        "column": "uncertainty"
+      }
+    ]
+  },
+  {
+    "id": "argon-electron-attachment-carbon-dioxide-bettini",
+    "title": "Liquid argon electron attachment to carbon dioxide (CO₂) (Bettini et al., compiled by Li et al.)",
+    "medium": "argon",
+    "phase": "liquid",
+    "property": "electron-attachment-rate-constant",
+    "origin": "compiled",
+    "references": [
+      "li-argon-attachment-2022",
+      "bettini-argon-electron-lifetime-1991"
+    ],
+    "conventions": {
+      "concentration-basis": "Impurity mole fraction in liquid argon",
+      "source-observable": "Electron lifetimes as a function of field"
+    },
+    "variables": [
+      {
+        "id": "E",
+        "quantity": "field",
+        "unit": "kV/cm",
+        "column": "drift_field"
+      }
+    ],
+    "dependent": {
+      "unit": "s^-1",
+      "column": "attachment_rate"
+    },
+    "provenance": {
+      "summary": "Transcribed from the Bettini et al. series in the appendix of Li et al. (2022).",
+      "dataUrl": "https://arxiv.org/html/2205.06888v3#Sx1.m19"
+    },
+    "notes": [
+      "Li et al. inferred the rate constant from lifetime and concentration."
+    ],
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/argon-electron-attachment-carbon-dioxide-bettini.csv"
+    },
+    "qualifiers": {
+      "impurity": "carbon-dioxide"
+    },
+    "conditions": [
+      {
+        "quantity": "temperature",
+        "unit": "K",
+        "value": 87.3,
+        "approximate": true
+      }
+    ],
+    "uncertainties": [
+      {
+        "kind": "unspecified",
+        "representation": "symmetric",
+        "notes": "The compilation quotes one-standard-deviation errors.",
+        "column": "uncertainty"
+      }
+    ]
+  },
+  {
+    "id": "argon-electron-attachment-water-carls",
+    "title": "Liquid argon electron attachment to water (H₂O) (MicroBooNE, compiled by Li et al.)",
+    "medium": "argon",
+    "phase": "liquid",
+    "property": "electron-attachment-rate-constant",
+    "origin": "compiled",
+    "references": [
+      "li-argon-attachment-2022",
+      "microboone-electron-lifetime-note-1003"
+    ],
+    "conventions": {
+      "concentration-basis": "Impurity mole fraction in liquid argon",
+      "source-observable": "Purity-monitor lifetime and evaporated liquid samples"
+    },
+    "variables": [],
+    "dependent": {
+      "unit": "s^-1",
+      "column": "attachment_rate"
+    },
+    "provenance": {
+      "summary": "Transcribed from the MicroBooNE series in the appendix of Li et al. (2022).",
+      "dataUrl": "https://arxiv.org/html/2205.06888v3#Sx1.m21"
+    },
+    "notes": [
+      "This is the appendix value. Section 2.1 gives a mean of 7.80 ± 1.5 × 10¹⁰ s⁻¹ before discussing sampling and residual oxygen.",
+      "The estimate depends on how the sampled liquid evaporated. The authors discuss a substantially lower value for evaporation near equilibrium."
+    ],
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/argon-electron-attachment-water-carls.csv"
+    },
+    "qualifiers": {
+      "impurity": "water"
+    },
+    "conditions": [
+      {
+        "quantity": "field",
+        "unit": "kV/cm",
+        "value": 0.03,
+        "approximate": true
+      }
+    ],
+    "uncertainties": [
+      {
+        "kind": "unspecified",
+        "representation": "asymmetric",
+        "notes": "The compilation quotes one-standard-deviation errors.",
+        "lower": "error_low",
+        "upper": "error_high"
+      }
+    ]
+  },
+  {
+    "id": "argon-electron-attachment-oxygen-hofmann",
+    "title": "Liquid argon electron attachment to oxygen (O₂) (Hofmann et al., compiled by Li et al.)",
+    "medium": "argon",
+    "phase": "liquid",
+    "property": "electron-attachment-rate-constant",
+    "origin": "compiled",
+    "references": [
+      "li-argon-attachment-2022",
+      "hofmann-argon-electron-transport-1976"
+    ],
+    "conventions": {
+      "concentration-basis": "Impurity mole fraction in liquid argon",
+      "source-observable": "Electron attenuation length and gas-sample impurity concentration"
+    },
+    "variables": [
+      {
+        "id": "E",
+        "quantity": "field",
+        "unit": "kV/cm",
+        "column": "drift_field"
+      }
+    ],
+    "dependent": {
+      "unit": "s^-1",
+      "column": "attachment_rate"
+    },
+    "provenance": {
+      "summary": "Transcribed from the Hofmann et al. series in the appendix of Li et al. (2022).",
+      "dataUrl": "https://arxiv.org/html/2205.06888v3#Sx1.m23"
+    },
+    "notes": [
+      "Li et al. inferred the liquid concentration using Henry’s coefficient.",
+      "The two entries at 3.01 kV/cm are kept as separate reported points."
+    ],
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/argon-electron-attachment-oxygen-hofmann.csv"
+    },
+    "qualifiers": {
+      "impurity": "oxygen"
+    },
+    "uncertainties": [
+      {
+        "kind": "unspecified",
+        "representation": "symmetric",
+        "notes": "The compilation quotes one-standard-deviation errors.",
+        "column": "uncertainty"
+      }
+    ]
+  }
+]
