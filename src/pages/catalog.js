@@ -332,10 +332,12 @@ function composition(content) {
           {},
           el("strong", {}, species.symbol),
           species.name,
-          item.variable ??
-            (content.unit === "fraction"
-              ? numeric(item.value)
-              : `${numeric(item.value)} ${unitLabel(content.unit)}`),
+          item.balance
+            ? "Balance"
+            : (item.variable ??
+                (content.unit === "fraction"
+                  ? numeric(item.value)
+                  : `${numeric(item.value)} ${unitLabel(content.unit)}`)),
         );
       }),
     ),

@@ -87,3 +87,10 @@ test("a missing digitization method is a review warning", async () => {
   assert.deepEqual(errors, []);
   assert.match(warnings[0], /Digitization method is unreported/);
 });
+
+test("a balance constituent cannot also specify a fraction", async () => {
+  const { errors } = await validate((files) => {
+    files["media/example.json"][0].composition.constituents[0].balance = true;
+  });
+  assert.match(errors[0], /exactly one of value, variable, or balance/);
+});

@@ -69,6 +69,23 @@ test("original percentages survive mole/mass conversion and a mass-to-mole round
   );
 });
 
+test("a balance constituent resolves from the fraction left by a scanned dopant", () => {
+  const mixture = {
+    basis: "mass-fraction",
+    unit: "ppm",
+    constituents: [
+      { species: "ar", balance: true },
+      { species: "xe", variable: "f" },
+    ],
+  };
+  const { constituents } = resolveComposition(mixture, { f: 300 });
+  assert.equal(constituents[0].species, "ar");
+  near(constituents[0].value, 0.9997);
+  near(constituents[1].value, 0.0003);
+  assert.throws(() => resolveComposition(mixture), /missing composition value/);
+  assert.throws(() => resolveComposition(mixture, { f: 1.1e6 }), /sum to one/);
+});
+
 test("CSV preserves ancillary data, missing values and asymmetric uncertainties separately", () => {
   const record = {
     storage: { format: "csv" },

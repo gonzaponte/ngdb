@@ -81,22 +81,34 @@ export async function validateCatalog(catalog, sources, readNumbers) {
     if (composition.basis === "other" && !composition.convention)
       throw new Error("A custom composition needs its convention");
     const species = new Set();
+    const fractionBasis = composition.basis.endsWith("-fraction");
     let sum = 0;
     let variable = false;
+    let balance = false;
     for (const constituent of composition.constituents) {
       requireRecord("species", constituent.species);
       if (species.has(constituent.species))
         throw new Error(`Repeated constituent ${constituent.species}`);
       species.add(constituent.species);
-      if (
-        (constituent.value === undefined) ===
-        (constituent.variable === undefined)
-      ) {
-        throw new Error("Every constituent needs a value or variable");
+      const assignments = [
+        constituent.value,
+        constituent.variable,
+        constituent.balance,
+      ];
+      if (assignments.filter((entry) => entry !== undefined).length !== 1) {
+        throw new Error(
+          "Every constituent needs exactly one of value, variable, or balance",
+        );
+      }
+      if (constituent.balance && (!fractionBasis || balance)) {
+        throw new Error(
+          "Only one balance is allowed in a fraction composition",
+        );
       }
       if (constituent.value < 0)
         throw new Error("Composition values must be nonnegative");
       variable ||= constituent.variable !== undefined;
+      balance ||= constituent.balance === true;
       sum += constituent.value ?? 0;
     }
     if (
@@ -106,11 +118,11 @@ export async function validateCatalog(catalog, sources, readNumbers) {
     ) {
       throw new Error("Composition does not match the mixture family");
     }
-    if (composition.basis.endsWith("-fraction")) {
+    if (fractionBasis) {
       const fraction = convert(sum, composition.unit, "fraction");
       if (
         fraction > 1 + fractionTolerance ||
-        (!variable && Math.abs(fraction - 1) > fractionTolerance)
+        (!variable && !balance && Math.abs(fraction - 1) > fractionTolerance)
       ) {
         throw new Error("Composition fractions must sum to one");
       }

@@ -4,32 +4,38 @@ const convertible = new Set(["mass-fraction", "mole-fraction"]);
 export const fractionTolerance = 1e-6;
 
 export function resolveComposition(composition, values = {}) {
+  const fraction = composition.basis.endsWith("-fraction");
   const proportions = composition.constituents.map(
-    ({ species, value, variable }) => {
-      const magnitude = variable ? values[variable] : value;
+    ({ species, value, variable, balance }) => {
+      const magnitude = balance ? 0 : variable ? values[variable] : value;
       if (!Number.isFinite(magnitude) || magnitude < 0) {
         throw new Error(`Invalid or missing composition value for ${species}`);
       }
       return {
         species,
-        value: composition.basis.endsWith("-fraction")
+        value: fraction
           ? convert(magnitude, composition.unit, "fraction")
           : magnitude,
       };
     },
   );
   const sum = proportions.reduce((total, item) => total + item.value, 0);
-  if (
-    composition.basis.endsWith("-fraction") &&
-    Math.abs(sum - 1) > fractionTolerance
-  ) {
-    throw new Error("Composition fractions must sum to one");
+  if (fraction) {
+    const balanceIndex = composition.constituents.findIndex(
+      (item) => item.balance,
+    );
+    if (
+      (balanceIndex < 0 && Math.abs(sum - 1) > fractionTolerance) ||
+      sum - 1 > fractionTolerance
+    ) {
+      throw new Error("Composition fractions must sum to one");
+    }
+    if (balanceIndex >= 0)
+      proportions[balanceIndex].value = Math.max(0, 1 - sum);
   }
   return {
     basis: composition.basis,
-    unit: composition.basis.endsWith("-fraction")
-      ? "fraction"
-      : composition.unit,
+    unit: fraction ? "fraction" : composition.unit,
     constituents: proportions,
   };
 }

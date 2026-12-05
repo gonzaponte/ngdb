@@ -10,8 +10,10 @@ for required fields and allowed values.
 - Media have a composition and permitted phases. A phase-specific composition
   overrides the general composition. Reported compositions preserve their
   original basis and units. For a varying composition, a constituent can refer
-  to a named independent variable. Complete fraction compositions must sum to
-  one. The browser can convert mass and mole fractions using cited molar masses
+  to a named independent variable. One constituent in a fraction composition
+  may specify `"balance": true` to represent the remainder after the reported
+  fractions are applied. Complete fraction compositions must sum to one.
+  The browser can convert mass and mole fractions using cited molar masses
   when a single source is available per constituent.
 - A dataset or model refers to a medium and property and supplies a phase
   when applicable. Use `null` for a phase-independent result or a result
