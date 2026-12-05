@@ -143,5 +143,173 @@
       "format": "csv",
       "path": "datasets/files/argon-vuv-scintillation-yield-neumeier.csv"
     }
+  },
+  {
+    "id": "neon-nuclear-recoil-efficiency-lippincott",
+    "title": "Liquid neon relative nuclear recoil scintillation efficiency (MicroCLEAN)",
+    "medium": "neon",
+    "phase": "liquid",
+    "property": "relative-nuclear-recoil-scintillation-efficiency",
+    "origin": "experimental",
+    "references": ["lippincott-liquid-neon-scintillation-2012"],
+    "conventions": {
+      "reference-recoil": "Electronic recoil response from sodium-22 calibration, assumed linear at the corresponding energy",
+      "excitation": "Tagged neutron scattering"
+    },
+    "variables": [
+      {
+        "id": "E",
+        "quantity": "nuclear-recoil-energy",
+        "unit": "keV",
+        "column": "recoil_energy"
+      }
+    ],
+    "dependent": {
+      "unit": "fraction",
+      "column": "leff"
+    },
+    "uncertainties": [
+      {
+        "kind": "statistical",
+        "representation": "symmetric",
+        "column": "stat"
+      },
+      {
+        "kind": "systematic",
+        "representation": "symmetric",
+        "column": "syst"
+      }
+    ],
+    "ancillary": [
+      {
+        "label": "Reported recoil energy uncertainty",
+        "column": "energy_error",
+        "unit": "keV",
+        "uncertainty": true
+      },
+      {
+        "label": "Energy calibration",
+        "column": "calibration",
+        "unit": "fraction",
+        "uncertainty": true
+      },
+      {
+        "label": "Fit range",
+        "column": "fit_range",
+        "unit": "fraction",
+        "uncertainty": true
+      },
+      {
+        "label": "Relative trigger",
+        "column": "relative_trigger",
+        "unit": "fraction",
+        "uncertainty": true
+      },
+      {
+        "label": "Absolute trigger",
+        "column": "absolute_trigger",
+        "unit": "fraction",
+        "uncertainty": true
+      },
+      {
+        "label": "Hardware threshold",
+        "column": "hardware_threshold",
+        "unit": "fraction",
+        "uncertainty": true
+      },
+      {
+        "label": "Organic scintillator cut",
+        "column": "organic_cut",
+        "unit": "fraction",
+        "uncertainty": true
+      },
+      {
+        "label": "Asymmetry cut",
+        "column": "asymmetry",
+        "unit": "fraction",
+        "uncertainty": true
+      },
+      {
+        "label": "Prompt fraction cut",
+        "column": "prompt_cut",
+        "unit": "fraction",
+        "uncertainty": true
+      },
+      {
+        "label": "Time-of-flight window",
+        "column": "tof_window",
+        "unit": "fraction",
+        "uncertainty": true
+      },
+      {
+        "label": "Temperature setting variation",
+        "column": "temperature_spread",
+        "unit": "fraction",
+        "uncertainty": true
+      },
+      {
+        "label": "Reported total uncertainty",
+        "column": "total",
+        "unit": "fraction",
+        "uncertainty": true
+      }
+    ],
+    "provenance": {
+      "summary": "Table I transcribed with its reported energy uncertainties, breakdown of systematics, and total errors.",
+      "dataUrl": "https://arxiv.org/html/1111.3260v2#S4.T1"
+    },
+    "notes": [
+      "The authors combined data from the available settings at 26.7, 27.8, and 28.7 K.",
+      "Blank hardware-threshold cells denote N/A in the source. Reported zeros can represent contributions below the table precision."
+    ],
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/neon-nuclear-recoil-efficiency-lippincott.csv"
+    }
+  },
+  {
+    "id": "neon-detected-photoelectron-yield-lippincott",
+    "title": "Liquid neon detected calibration light yield by operating temperature (MicroCLEAN)",
+    "medium": "neon",
+    "phase": "liquid",
+    "property": "detected-photoelectron-yield-per-energy",
+    "origin": "experimental",
+    "references": ["lippincott-liquid-neon-scintillation-2012"],
+    "conventions": {
+      "detector": "MicroCLEAN with TPB wavelength shifting and two immersed PMTs",
+      "excitation": "Sodium-22 Compton calibration on the electronic recoil energy scale",
+      "method": "Calibration-run average at each operating temperature"
+    },
+    "variables": [
+      {
+        "id": "T",
+        "quantity": "temperature",
+        "unit": "K",
+        "column": "temperature"
+      }
+    ],
+    "dependent": {
+      "unit": "photoelectron/keV",
+      "column": "yield"
+    },
+    "uncertainties": [
+      {
+        "kind": "unspecified",
+        "representation": "symmetric",
+        "column": "rms",
+        "notes": "The errors are the root-mean-square values over calibration runs at each temperature."
+      }
+    ],
+    "provenance": {
+      "summary": "Numerical stability results from Section II F at the three recoil-analysis operating temperatures.",
+      "dataUrl": "https://arxiv.org/html/1111.3260v2#S2.SS6"
+    },
+    "notes": [
+      "The highest light yield reported elsewhere in the paper is a separate peak observed during circulation."
+    ],
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/neon-detected-photoelectron-yield-lippincott.csv"
+    }
   }
 ]

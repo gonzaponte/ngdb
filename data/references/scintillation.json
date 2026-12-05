@@ -78,5 +78,15 @@
     "doi": "10.1088/1748-0221/5/06/P06003",
     "url": "https://arxiv.org/abs/0804.1217",
     "publication": "JINST 5, P06003"
+  },
+  {
+    "id": "lippincott-liquid-neon-scintillation-2012",
+    "title": "Scintillation yield and time dependence from electronic and nuclear recoils in liquid neon",
+    "authors": ["W. H. Lippincott et al."],
+    "year": 2012,
+    "kind": "article",
+    "doi": "10.1103/PhysRevC.86.015807",
+    "url": "https://arxiv.org/abs/1111.3260v2",
+    "publication": "Phys. Rev. C 86, 015807"
   }
 ]

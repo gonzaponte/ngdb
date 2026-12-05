@@ -270,5 +270,13 @@
     "category": "transport",
     "description": "Reported electron loss rate divided by nitrogen mole fraction in a doping study. Other impurities and mixture-dependent processes may contribute to the observed loss.",
     "conventionFields": ["concentration-basis"]
+  },
+  {
+    "id": "detected-photoelectron-yield-per-energy",
+    "name": "Detected photoelectron yield per deposited energy",
+    "unit": "photoelectron/keV",
+    "category": "scintillation",
+    "description": "Detector photoelectron signal normalized by energy on the reported recoil scale.",
+    "conventionFields": ["detector", "excitation", "method"]
   }
 ]
