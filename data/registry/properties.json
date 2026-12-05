@@ -262,5 +262,13 @@
       ]
     },
     "conventionFields": ["concentration-basis"]
+  },
+  {
+    "id": "apparent-nitrogen-electron-attachment-rate-constant",
+    "name": "Apparent electron attachment rate constant during nitrogen addition",
+    "unit": "s^-1",
+    "category": "transport",
+    "description": "Reported electron loss rate divided by nitrogen mole fraction in a doping study. Other impurities and mixture-dependent processes may contribute to the observed loss.",
+    "conventionFields": ["concentration-basis"]
   }
 ]

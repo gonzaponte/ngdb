@@ -452,5 +452,206 @@
         "column": "uncertainty"
       }
     ]
+  },
+  {
+    "id": "argon-electron-attachment-nitrogen-biller",
+    "title": "Liquid argon electron apparent attachment during nitrogen addition (Biller et al., compiled by Li et al.)",
+    "medium": "argon",
+    "phase": "liquid",
+    "property": "apparent-nitrogen-electron-attachment-rate-constant",
+    "origin": "compiled",
+    "references": [
+      "li-argon-attachment-2022",
+      "biller-argon-electron-attenuation-1989"
+    ],
+    "conventions": {
+      "concentration-basis": "Impurity mole fraction in liquid argon",
+      "source-observable": "Inverse attenuation length versus added nitrogen concentration"
+    },
+    "variables": [
+      {
+        "id": "E",
+        "quantity": "field",
+        "unit": "kV/cm",
+        "column": "drift_field"
+      }
+    ],
+    "dependent": {
+      "unit": "s^-1",
+      "column": "attachment_rate"
+    },
+    "provenance": {
+      "summary": "Transcribed from the Biller et al. series in the appendix of Li et al. (2022).",
+      "dataUrl": "https://arxiv.org/html/2205.06888v3#Sx1.m4"
+    },
+    "notes": [
+      "Li et al. fitted the concentration dependence and used the electron drift velocity to obtain the rate constant.",
+      "Li et al. discuss residual oxygen as a possible cause. The reported rate is an apparent coefficient associated with nitrogen addition."
+    ],
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/argon-electron-attachment-nitrogen-biller.csv"
+    },
+    "uncertainties": [
+      {
+        "kind": "unspecified",
+        "representation": "symmetric",
+        "notes": "The compilation quotes one-standard-deviation errors.",
+        "column": "uncertainty"
+      }
+    ]
+  },
+  {
+    "id": "argon-electron-attachment-nitrogen-hofmann",
+    "title": "Liquid argon electron apparent attachment during nitrogen addition (Hofmann et al., compiled by Li et al.)",
+    "medium": "argon",
+    "phase": "liquid",
+    "property": "apparent-nitrogen-electron-attachment-rate-constant",
+    "origin": "compiled",
+    "references": [
+      "li-argon-attachment-2022",
+      "hofmann-argon-electron-transport-1976"
+    ],
+    "conventions": {
+      "concentration-basis": "Impurity mole fraction in liquid argon",
+      "source-observable": "Electron attenuation length from charge collection"
+    },
+    "variables": [
+      {
+        "id": "E",
+        "quantity": "field",
+        "unit": "kV/cm",
+        "column": "drift_field"
+      }
+    ],
+    "dependent": {
+      "unit": "s^-1",
+      "column": "attachment_rate"
+    },
+    "provenance": {
+      "summary": "Transcribed from the Hofmann et al. series in the appendix of Li et al. (2022).",
+      "dataUrl": "https://arxiv.org/html/2205.06888v3#Sx1.m25"
+    },
+    "notes": [
+      "Li et al. inferred the rate constant from the reported attenuation data.",
+      "Li et al. discuss residual oxygen as a possible cause. The reported rate is an apparent coefficient associated with nitrogen addition."
+    ],
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/argon-electron-attachment-nitrogen-hofmann.csv"
+    },
+    "uncertainties": [
+      {
+        "kind": "unspecified",
+        "representation": "symmetric",
+        "notes": "The compilation quotes one-standard-deviation errors.",
+        "column": "uncertainty"
+      }
+    ]
+  },
+  {
+    "id": "argon-electron-attachment-nitrogen-barabash",
+    "title": "Liquid argon electron apparent attachment during nitrogen addition (Barabash et al., compiled by Li et al.)",
+    "medium": "argon",
+    "phase": "liquid",
+    "property": "apparent-nitrogen-electron-attachment-rate-constant",
+    "origin": "compiled",
+    "references": [
+      "li-argon-attachment-2022",
+      "barabash-liquid-argon-nitrogen-1985"
+    ],
+    "conventions": {
+      "concentration-basis": "Impurity mole fraction in liquid argon",
+      "source-observable": "Charge attenuation and drift velocity at several mixture concentrations"
+    },
+    "variables": [
+      {
+        "id": "E",
+        "quantity": "field",
+        "unit": "kV/cm",
+        "column": "drift_field"
+      }
+    ],
+    "dependent": {
+      "unit": "s^-1",
+      "column": "attachment_rate"
+    },
+    "provenance": {
+      "summary": "Transcribed from the Barabash et al. series in the appendix of Li et al. (2022).",
+      "dataUrl": "https://arxiv.org/html/2205.06888v3#Sx1.m27"
+    },
+    "notes": [
+      "Li et al. used the reported drift velocities for the original 7%, 16%, and 25% nitrogen mixtures.",
+      "The 0.88 kV/cm row is read as (5.7 ± 3.3) × 10⁵ s⁻¹, consistent with the neighboring rows. The closing parenthesis is missing in the source.",
+      "Li et al. discuss residual oxygen as a possible cause. The reported rate is an apparent coefficient associated with nitrogen addition."
+    ],
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/argon-electron-attachment-nitrogen-barabash.csv"
+    },
+    "conditions": [
+      {
+        "quantity": "pressure",
+        "unit": "bar",
+        "value": 6.9
+      }
+    ],
+    "uncertainties": [
+      {
+        "kind": "unspecified",
+        "representation": "symmetric",
+        "notes": "The compilation quotes one-standard-deviation errors.",
+        "column": "uncertainty"
+      }
+    ]
+  },
+  {
+    "id": "argon-electron-attachment-nitrogen-sakai",
+    "title": "Liquid argon electron apparent attachment during nitrogen addition (Sakai et al., compiled by Li et al.)",
+    "medium": "argon",
+    "phase": "liquid",
+    "property": "apparent-nitrogen-electron-attachment-rate-constant",
+    "origin": "compiled",
+    "references": [
+      "li-argon-attachment-2022",
+      "sakai-liquid-argon-nitrogen-1993"
+    ],
+    "conventions": {
+      "concentration-basis": "Impurity mole fraction in liquid argon",
+      "source-observable": "Electron lifetime from several concentrations and temperatures"
+    },
+    "variables": [
+      {
+        "id": "E",
+        "quantity": "field",
+        "unit": "kV/cm",
+        "column": "drift_field"
+      }
+    ],
+    "dependent": {
+      "unit": "s^-1",
+      "column": "attachment_rate"
+    },
+    "provenance": {
+      "summary": "Transcribed from the Sakai et al. series in the appendix of Li et al. (2022).",
+      "dataUrl": "https://arxiv.org/html/2205.06888v3#Sx1.m30"
+    },
+    "notes": [
+      "Li et al. pooled the source measurements and assigned a 37.2% relative fit error. The appendix’s rounded fit errors are retained in a separate column.",
+      "Repeated field coordinates are preserved as reported.",
+      "Li et al. discuss residual oxygen as a possible cause. The reported rate is an apparent coefficient associated with nitrogen addition."
+    ],
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/argon-electron-attachment-nitrogen-sakai.csv"
+    },
+    "ancillary": [
+      {
+        "label": "Assigned fit error",
+        "unit": "s^-1",
+        "column": "assigned_fit_error",
+        "uncertainty": true
+      }
+    ]
   }
 ]

@@ -146,5 +146,23 @@
     "kind": "article",
     "doi": "10.1016/0029-554X(76)90839-9",
     "publication": "Nucl. Instrum. Methods 135, 151–156"
+  },
+  {
+    "id": "barabash-liquid-argon-nitrogen-1985",
+    "title": "Investigation of electronic conductivity of liquid argon-nitrogen mixtures",
+    "authors": ["A. S. Barabash et al."],
+    "year": 1985,
+    "kind": "article",
+    "doi": "10.1016/0168-9002(85)90990-8",
+    "publication": "Nucl. Instrum. Methods A 234, 451–454"
+  },
+  {
+    "id": "sakai-liquid-argon-nitrogen-1993",
+    "title": "Excess electrons in N₂/Ar liquid mixtures",
+    "authors": ["Y. Sakai et al."],
+    "year": 1993,
+    "kind": "article",
+    "doi": "10.1016/0168-9002(93)91418-M",
+    "publication": "Nucl. Instrum. Methods A 327, 92–94"
   }
 ]
