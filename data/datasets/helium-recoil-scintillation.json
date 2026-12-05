@@ -1,0 +1,312 @@
+[
+  {
+    "id": "helium-electronic-light-yield-biekert",
+    "title": "Superfluid helium-4 detected photoelectron yield for electronic recoils (SPICE/HeRALD)",
+    "medium": "helium",
+    "phase": "liquid",
+    "property": "detected-photoelectron-yield-per-energy",
+    "origin": "experimental",
+    "references": ["biekert-superfluid-helium-scintillation-2022"],
+    "conditions": [
+      {
+        "quantity": "temperature",
+        "unit": "K",
+        "value": 1.75
+      }
+    ],
+    "conventions": {
+      "detector": "SPICE/HeRALD 16 cm³ superfluid helium-4 cell with TPB and immersed PMTs",
+      "method": "Total signal fit with the 31.7 µs post-trigger acquisition window",
+      "excitation": "Tagged Compton scattering of 661.7 keV cesium-137 gamma rays"
+    },
+    "variables": [
+      {
+        "id": "E",
+        "quantity": "electronic-recoil-energy",
+        "unit": "keV",
+        "column": "recoil_energy"
+      }
+    ],
+    "dependent": {
+      "unit": "photoelectron/keV",
+      "column": "yield"
+    },
+    "uncertainties": [
+      {
+        "kind": "statistical",
+        "representation": "asymmetric",
+        "lower": "stat_low",
+        "upper": "stat_high"
+      },
+      {
+        "kind": "systematic",
+        "representation": "asymmetric",
+        "lower": "syst_low",
+        "upper": "syst_high"
+      }
+    ],
+    "ancillary": [
+      {
+        "label": "Reported recoil energy uncertainty",
+        "column": "recoil_energy_error",
+        "unit": "keV",
+        "uncertainty": true
+      },
+      {
+        "label": "Scattering angle",
+        "column": "angle",
+        "unit": "deg"
+      },
+      {
+        "label": "Scattering angle uncertainty",
+        "column": "angle_error",
+        "unit": "deg",
+        "uncertainty": true
+      },
+      {
+        "label": "Fitted resolution parameter A",
+        "column": "resolution",
+        "unit": "photoelectron^0.5"
+      },
+      {
+        "label": "Combined lower resolution uncertainty",
+        "column": "resolution_low",
+        "unit": "photoelectron^0.5",
+        "uncertainty": true
+      },
+      {
+        "label": "Combined upper resolution uncertainty",
+        "column": "resolution_high",
+        "unit": "photoelectron^0.5",
+        "uncertainty": true
+      },
+      {
+        "label": "Minimum chi-squared",
+        "column": "chi_squared",
+        "unit": "fraction"
+      },
+      {
+        "label": "Degrees of freedom",
+        "column": "degrees_of_freedom",
+        "unit": "fraction"
+      }
+    ],
+    "provenance": {
+      "summary": "Table I’s electronic recoil total-signal fit results and uncertainties.",
+      "dataUrl": "https://arxiv.org/html/2108.02176v2#S4.T1"
+    },
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/helium-electronic-light-yield-biekert.csv"
+    }
+  },
+  {
+    "id": "helium-nuclear-light-yield-biekert",
+    "title": "Superfluid helium-4 detected photoelectron yield for nuclear recoils (SPICE/HeRALD)",
+    "medium": "helium",
+    "phase": "liquid",
+    "property": "detected-photoelectron-yield-per-energy",
+    "origin": "experimental",
+    "references": ["biekert-superfluid-helium-scintillation-2022"],
+    "conditions": [
+      {
+        "quantity": "temperature",
+        "unit": "K",
+        "value": 1.75
+      }
+    ],
+    "conventions": {
+      "detector": "SPICE/HeRALD 16 cm³ superfluid helium-4 cell with TPB and immersed PMTs",
+      "method": "Total signal fit with the 31.7 µs post-trigger acquisition window",
+      "excitation": "Tagged elastic scattering of 2.8 MeV neutrons from a deuterium–deuterium source"
+    },
+    "variables": [
+      {
+        "id": "E",
+        "quantity": "nuclear-recoil-energy",
+        "unit": "keV",
+        "column": "recoil_energy"
+      }
+    ],
+    "dependent": {
+      "unit": "photoelectron/keV",
+      "column": "yield"
+    },
+    "uncertainties": [
+      {
+        "kind": "statistical",
+        "representation": "asymmetric",
+        "lower": "stat_low",
+        "upper": "stat_high"
+      },
+      {
+        "kind": "systematic",
+        "representation": "asymmetric",
+        "lower": "syst_low",
+        "upper": "syst_high"
+      }
+    ],
+    "ancillary": [
+      {
+        "label": "Reported recoil energy uncertainty",
+        "column": "recoil_energy_error",
+        "unit": "keV",
+        "uncertainty": true
+      },
+      {
+        "label": "Scattering angle",
+        "column": "angle",
+        "unit": "deg"
+      },
+      {
+        "label": "Scattering angle uncertainty",
+        "column": "angle_error",
+        "unit": "deg",
+        "uncertainty": true
+      },
+      {
+        "label": "Fitted resolution parameter A",
+        "column": "resolution",
+        "unit": "photoelectron^0.5"
+      },
+      {
+        "label": "Combined lower resolution uncertainty",
+        "column": "resolution_low",
+        "unit": "photoelectron^0.5",
+        "uncertainty": true
+      },
+      {
+        "label": "Combined upper resolution uncertainty",
+        "column": "resolution_high",
+        "unit": "photoelectron^0.5",
+        "uncertainty": true
+      },
+      {
+        "label": "Minimum chi-squared",
+        "column": "chi_squared",
+        "unit": "fraction"
+      },
+      {
+        "label": "Degrees of freedom",
+        "column": "degrees_of_freedom",
+        "unit": "fraction"
+      }
+    ],
+    "provenance": {
+      "summary": "Table I’s nuclear recoil total-signal fit results and uncertainties.",
+      "dataUrl": "https://arxiv.org/html/2108.02176v2#S4.T1"
+    },
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/helium-nuclear-light-yield-biekert.csv"
+    }
+  },
+  {
+    "id": "helium-electronic-mean-light-yield-biekert",
+    "title": "Superfluid helium-4 mean electronic recoil light yield (SPICE/HeRALD)",
+    "medium": "helium",
+    "phase": "liquid",
+    "property": "detected-photoelectron-yield-per-energy",
+    "origin": "experimental",
+    "references": ["biekert-superfluid-helium-scintillation-2022"],
+    "conditions": [
+      {
+        "quantity": "temperature",
+        "unit": "K",
+        "value": 1.75
+      }
+    ],
+    "conventions": {
+      "detector": "SPICE/HeRALD 16 cm³ superfluid helium-4 cell with TPB and immersed PMTs",
+      "method": "Total signal fit with the 31.7 µs post-trigger acquisition window",
+      "excitation": "Tagged Compton scattering of 661.7 keV cesium-137 gamma rays"
+    },
+    "variables": [],
+    "dependent": {
+      "unit": "photoelectron/keV",
+      "column": "yield"
+    },
+    "uncertainties": [
+      {
+        "kind": "unspecified",
+        "representation": "symmetric",
+        "column": "uncertainty"
+      }
+    ],
+    "provenance": {
+      "summary": "The paper’s weighted mean across 36.3–185 keV electronic recoil data.",
+      "dataUrl": "https://arxiv.org/html/2108.02176v2#S5.SS2"
+    },
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/helium-electronic-mean-light-yield-biekert.csv"
+    }
+  },
+  {
+    "id": "helium-nuclear-recoil-efficiency-biekert",
+    "title": "Superfluid helium-4 relative nuclear recoil scintillation efficiency (SPICE/HeRALD)",
+    "medium": "helium",
+    "phase": "liquid",
+    "property": "relative-nuclear-recoil-scintillation-efficiency",
+    "origin": "derived",
+    "references": ["biekert-superfluid-helium-scintillation-2022"],
+    "conditions": [
+      {
+        "quantity": "temperature",
+        "unit": "K",
+        "value": 1.75
+      }
+    ],
+    "conventions": {
+      "reference-recoil": "Weighted mean cesium-137 electronic recoil yield of 1.25 photoelectrons/keV over 36.3–185 keV",
+      "excitation": "Tagged elastic scattering of 2.8 MeV neutrons from a deuterium–deuterium source",
+      "method": "Total signal fit with the 31.7 µs post-trigger acquisition window"
+    },
+    "variables": [
+      {
+        "id": "E",
+        "quantity": "nuclear-recoil-energy",
+        "unit": "keV",
+        "column": "recoil_energy"
+      }
+    ],
+    "dependent": {
+      "unit": "fraction",
+      "column": "relative_yield"
+    },
+    "uncertainties": [
+      {
+        "kind": "statistical",
+        "representation": "asymmetric",
+        "lower": "stat_low",
+        "upper": "stat_high"
+      },
+      {
+        "kind": "systematic",
+        "representation": "asymmetric",
+        "lower": "syst_low",
+        "upper": "syst_high"
+      }
+    ],
+    "ancillary": [
+      {
+        "label": "Reported recoil energy uncertainty",
+        "unit": "keV",
+        "column": "recoil_energy_error",
+        "uncertainty": true
+      }
+    ],
+    "provenance": {
+      "summary": "Figure 17 normalization reproduced by dividing the rounded Table I nuclear recoil yields and each reported point error by the quoted mean electronic recoil yield of 1.25 photoelectrons/keV.",
+      "dataUrl": "https://arxiv.org/html/2108.02176v2#S5.F17"
+    },
+    "notes": [
+      "The reference uncertainty of ±0.03 photoelectrons/keV is common to the normalization. The point errors describe the nuclear recoil yields at the stated reference value.",
+      "The numerical values use the rounded entries in Table I."
+    ],
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/helium-nuclear-recoil-efficiency-biekert.csv"
+    }
+  }
+]

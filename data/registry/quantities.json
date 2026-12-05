@@ -84,5 +84,11 @@
     "unit": "ppm",
     "symbol": "cₓₑ",
     "description": "Nominal xenon mass divided by total mixture mass, based on the run’s doping target."
+  },
+  {
+    "id": "electronic-recoil-energy",
+    "name": "Electronic recoil energy",
+    "unit": "keV",
+    "description": "Deposited energy on the electronic recoil energy scale."
   }
 ]

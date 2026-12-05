@@ -88,5 +88,15 @@
     "doi": "10.1103/PhysRevC.86.015807",
     "url": "https://arxiv.org/abs/1111.3260v2",
     "publication": "Phys. Rev. C 86, 015807"
+  },
+  {
+    "id": "biekert-superfluid-helium-scintillation-2022",
+    "title": "Scintillation yield from electronic and nuclear recoils in superfluid ⁴He",
+    "authors": ["A. Biekert et al. (SPICE/HeRALD Collaboration)"],
+    "year": 2022,
+    "kind": "article",
+    "doi": "10.1103/PhysRevD.105.092005",
+    "url": "https://arxiv.org/abs/2108.02176v2",
+    "publication": "Phys. Rev. D 105, 092005"
   }
 ]
