@@ -166,5 +166,28 @@
         }
       ]
     }
+  },
+  {
+    "id": "liquid-argon-xenon-target-series",
+    "name": "Liquid argon–xenon doping series",
+    "symbol": "Ar–Xe",
+    "family": "argon-xenon",
+    "phases": ["liquid"],
+    "description": "Liquid mixtures identified by the target xenon mass fraction for each run.",
+    "composition": {
+      "basis": "mass-fraction",
+      "unit": "ppm",
+      "convention": "Target liquid composition in parts per million by mass",
+      "constituents": [
+        {
+          "species": "argon",
+          "balance": true
+        },
+        {
+          "species": "xenon",
+          "variable": "cXe"
+        }
+      ]
+    }
   }
 ]

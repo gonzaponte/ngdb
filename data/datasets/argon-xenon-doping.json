@@ -1,0 +1,173 @@
+[
+  {
+    "id": "argon-xenon-doping-effective-attenuation-vogl",
+    "title": "Liquid argon–xenon effective attenuation length (Vogl et al.)",
+    "medium": "liquid-argon-xenon-target-series",
+    "phase": "liquid",
+    "property": "effective-optical-attenuation-length",
+    "references": ["vogl-xenon-doped-argon-2022"],
+    "origin": "experimental",
+    "conventions": {
+      "detector": "LLAMA with Hamamatsu VUV4 SiPMs in SCARF",
+      "excitation": "60 keV gamma rays from americium-241",
+      "method": "Peripheral SiPMs 15–75 cm from the source"
+    },
+    "variables": [
+      {
+        "id": "cXe",
+        "quantity": "target-xenon-mass-fraction",
+        "unit": "ppm",
+        "column": "target_xenon_ppm_mass"
+      }
+    ],
+    "dependent": {
+      "unit": "cm",
+      "column": "effective_attenuation"
+    },
+    "ancillary": [
+      {
+        "label": "Measured xenon mass fraction",
+        "column": "measured_xenon_ppm_mass",
+        "unit": "ppm"
+      },
+      {
+        "label": "Reported measured xenon mass-fraction uncertainty",
+        "column": "measured_xenon_uncertainty",
+        "unit": "ppm",
+        "uncertainty": true
+      }
+    ],
+    "provenance": {
+      "summary": "Stable-run results transcribed from Table 2 and joined to Table 1’s liquid-phase measurements by the reported target concentration.",
+      "dataUrl": "https://par.nsf.gov/servlets/purl/10447788#page=8"
+    },
+    "notes": [
+      "The horizontal axis is the target xenon mass fraction. Table 1 only gives liquid-phase measurements for the 50, 100, and 300 ppm targets.",
+      "The effective length describes the detector’s response to the scintillation band across propagation distances."
+    ],
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/argon-xenon-doping-vogl.csv"
+    },
+    "uncertainties": [
+      {
+        "kind": "statistical",
+        "representation": "symmetric",
+        "column": "effective_attenuation_stat"
+      }
+    ]
+  },
+  {
+    "id": "argon-xenon-doping-effective-triplet-vogl",
+    "title": "Liquid argon–xenon effective triplet decay time (Vogl et al.)",
+    "medium": "liquid-argon-xenon-target-series",
+    "phase": "liquid",
+    "property": "scintillation-decay-time",
+    "references": ["vogl-xenon-doped-argon-2022"],
+    "origin": "experimental",
+    "conventions": {
+      "detector": "LLAMA with Hamamatsu VUV4 SiPMs in SCARF",
+      "excitation": "60 keV gamma rays from americium-241",
+      "method": "Timing from the first peripheral SiPM",
+      "fit": "Reported effective triplet component of the mixture scintillation pulse"
+    },
+    "variables": [
+      {
+        "id": "cXe",
+        "quantity": "target-xenon-mass-fraction",
+        "unit": "ppm",
+        "column": "target_xenon_ppm_mass"
+      }
+    ],
+    "dependent": {
+      "unit": "ns",
+      "column": "effective_triplet"
+    },
+    "ancillary": [
+      {
+        "label": "Measured xenon mass fraction",
+        "column": "measured_xenon_ppm_mass",
+        "unit": "ppm"
+      },
+      {
+        "label": "Reported measured xenon mass-fraction uncertainty",
+        "column": "measured_xenon_uncertainty",
+        "unit": "ppm",
+        "uncertainty": true
+      }
+    ],
+    "provenance": {
+      "summary": "Stable-run results transcribed from Table 2 and joined to Table 1’s liquid-phase measurements by the reported target concentration.",
+      "dataUrl": "https://par.nsf.gov/servlets/purl/10447788#page=8"
+    },
+    "notes": [
+      "The horizontal axis is the target xenon mass fraction. Table 1 only gives liquid-phase measurements for the 50, 100, and 300 ppm targets.",
+      "Table 2 gives no uncertainties for the effective triplet times. The 0 ppm target run had residual impurities."
+    ],
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/argon-xenon-doping-vogl.csv"
+    },
+    "qualifiers": {
+      "component": "triplet"
+    }
+  },
+  {
+    "id": "argon-xenon-doping-photoelectron-yield-vogl",
+    "title": "Liquid argon–xenon detected photoelectron yield (Vogl et al.)",
+    "medium": "liquid-argon-xenon-target-series",
+    "phase": "liquid",
+    "property": "detected-photoelectron-yield",
+    "references": ["vogl-xenon-doped-argon-2022"],
+    "origin": "experimental",
+    "conventions": {
+      "detector": "LLAMA with Hamamatsu VUV4 SiPMs in SCARF",
+      "excitation": "60 keV gamma rays from americium-241",
+      "method": "Three SiPMs about 1 cm from the source"
+    },
+    "variables": [
+      {
+        "id": "cXe",
+        "quantity": "target-xenon-mass-fraction",
+        "unit": "ppm",
+        "column": "target_xenon_ppm_mass"
+      }
+    ],
+    "dependent": {
+      "unit": "photoelectron",
+      "column": "photoelectrons"
+    },
+    "ancillary": [
+      {
+        "label": "Measured xenon mass fraction",
+        "column": "measured_xenon_ppm_mass",
+        "unit": "ppm"
+      },
+      {
+        "label": "Reported measured xenon mass-fraction uncertainty",
+        "column": "measured_xenon_uncertainty",
+        "unit": "ppm",
+        "uncertainty": true
+      }
+    ],
+    "provenance": {
+      "summary": "Stable-run results transcribed from Table 2 and joined to Table 1’s liquid-phase measurements by the reported target concentration.",
+      "dataUrl": "https://par.nsf.gov/servlets/purl/10447788#page=8"
+    },
+    "notes": [
+      "The horizontal axis is the target xenon mass fraction. Table 1 only gives liquid-phase measurements for the 50, 100, and 300 ppm targets.",
+      "The reported yield includes the wavelength dependence of the photon detection efficiency."
+    ],
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/argon-xenon-doping-vogl.csv"
+    },
+    "uncertainties": [
+      {
+        "kind": "statistical",
+        "representation": "symmetric",
+        "column": "photoelectrons_stat"
+      }
+    ]
+  }
+]

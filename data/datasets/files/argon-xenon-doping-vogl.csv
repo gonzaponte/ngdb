@@ -1,0 +1,7 @@
+target_xenon_ppm_mass,measured_xenon_ppm_mass,measured_xenon_uncertainty,photoelectrons,photoelectrons_stat,effective_triplet,effective_attenuation,effective_attenuation_stat
+0,,,33.63,0.05,941,41.6,0.9
+3,,,31.10,0.03,1395,64,1
+10,,,39.15,0.03,883,139,2
+50,37.9,7.9,54.51,0.05,300,288,8
+100,87.8,8.9,59.33,0.06,159,498,26
+300,360,59,64.99,0.04,89,653,22

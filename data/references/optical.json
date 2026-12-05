@@ -66,5 +66,15 @@
     "doi": "10.1088/1748-0221/8/09/E09001",
     "url": "https://lss.fnal.gov/archive/thesis/2000/fermilab-thesis-2015-17.pdf#page=120",
     "publication": "JINST 8, E09001"
+  },
+  {
+    "id": "vogl-xenon-doped-argon-2022",
+    "title": "Scintillation and optical properties of xenon-doped liquid argon",
+    "authors": ["C. Vogl et al."],
+    "year": 2022,
+    "kind": "article",
+    "doi": "10.1088/1748-0221/17/01/C01031",
+    "url": "https://arxiv.org/abs/2112.07427",
+    "publication": "JINST 17, C01031"
   }
 ]

@@ -4,6 +4,7 @@ createUnit("Td", "1e-21 V m^2");
 createUnit("fraction", {});
 createUnit("percentFraction", "0.01 fraction");
 createUnit("ppm", "1e-6 fraction");
+createUnit("photoelectron", {});
 
 export function assertUnit(name) {
   if (!name || unit(name).value !== null) {
@@ -29,7 +30,12 @@ export function convertDifference(value, from, to) {
 
 export function unitLabel(name) {
   return (
-    { fraction: "1", percentFraction: "%", degC: "°C", degF: "°F" }[name] ??
-    name
+    {
+      fraction: "1",
+      percentFraction: "%",
+      photoelectron: "p.e.",
+      degC: "°C",
+      degF: "°F",
+    }[name] ?? name
   );
 }

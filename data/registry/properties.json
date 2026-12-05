@@ -228,5 +228,21 @@
     "category": "scintillation",
     "description": "Coefficient of the increase in inverse scintillation decay time per unit impurity concentration in the stated fit.",
     "conventionFields": ["quencher", "excitation", "fit"]
+  },
+  {
+    "id": "effective-optical-attenuation-length",
+    "name": "Effective optical attenuation length",
+    "unit": "m",
+    "category": "optical",
+    "description": "Characteristic length inferred from the observed light signal across distances in the stated detector and spectral response.",
+    "conventionFields": ["detector", "excitation", "method"]
+  },
+  {
+    "id": "detected-photoelectron-yield",
+    "name": "Detected photoelectron yield",
+    "unit": "photoelectron",
+    "category": "scintillation",
+    "description": "Mean detected photoelectrons per event under the stated excitation, detector and measurement definition.",
+    "conventionFields": ["detector", "excitation", "method"]
   }
 ]
