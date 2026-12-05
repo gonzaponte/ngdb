@@ -169,7 +169,7 @@
     "category": "scintillation",
     "description": "Time constant for a specified component of the scintillation pulse.",
     "qualifiers": {
-      "component": ["fast", "slow", "singlet", "triplet"]
+      "component": ["fast", "slow", "singlet", "triplet", "intermediate"]
     },
     "conventionFields": ["excitation", "fit"]
   },

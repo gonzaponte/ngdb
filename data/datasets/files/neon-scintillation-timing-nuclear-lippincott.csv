@@ -1,0 +1,3 @@
+temperature,pressure,tau1,tau1_error,tau2,tau2_error,tau3,tau3_error,tau4,tau4_error,weight1,weight1_error,weight2,weight2_error,weight3,weight3_error,weight4,weight4_error
+27.7,1160,13.80,0.75,18.38,0.88,2.29,0.34,0.31,0.05,0.43,0.01,0.35,0.01,0.142,0.005,0.08,0.01
+28.3,1380,10.99,0.51,17.49,1.02,1.26,0.31,0.175,0.04,0.52,0.02,0.32,0.01,0.105,0.004,0.05,0.01

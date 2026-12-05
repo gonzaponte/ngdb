@@ -1,0 +1,524 @@
+[
+  {
+    "id": "neon-scintillation-tau1-electronic-lippincott",
+    "title": "Liquid neon long scintillation decay for electronic recoils (MicroCLEAN)",
+    "medium": "neon",
+    "phase": "liquid",
+    "property": "scintillation-decay-time",
+    "qualifiers": {
+      "component": "slow"
+    },
+    "origin": "experimental",
+    "references": ["lippincott-liquid-neon-scintillation-2012"],
+    "conventions": {
+      "excitation": "Tagged sodium-22 electronic recoils at 300–400 keV electron-equivalent",
+      "fit": "Four-exponential pulse fit, component τ1 (long)"
+    },
+    "variables": [
+      {
+        "id": "T",
+        "quantity": "temperature",
+        "unit": "K",
+        "column": "temperature"
+      }
+    ],
+    "dependent": {
+      "unit": "us",
+      "column": "tau1"
+    },
+    "uncertainties": [
+      {
+        "kind": "unspecified",
+        "representation": "symmetric",
+        "column": "tau1_error",
+        "notes": "The reported errors combine statistical and systematic contributions."
+      }
+    ],
+    "ancillary": [
+      {
+        "label": "Pressure at this temperature",
+        "unit": "mbar",
+        "column": "pressure"
+      },
+      {
+        "label": "Relative weight of the fitted component",
+        "unit": "fraction",
+        "column": "weight1"
+      },
+      {
+        "label": "Reported component weight uncertainty",
+        "unit": "fraction",
+        "column": "weight1_error",
+        "uncertainty": true
+      }
+    ],
+    "provenance": {
+      "summary": "Table II’s reported time constant and relative weight for component τ1 in the electronic recoil sample.",
+      "dataUrl": "https://arxiv.org/html/1111.3260v2#S5.T2"
+    },
+    "notes": [
+      "The temperature and pressure changed together. Each row represents one paired operating condition."
+    ],
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/neon-scintillation-timing-electronic-lippincott.csv"
+    }
+  },
+  {
+    "id": "neon-scintillation-tau2-electronic-lippincott",
+    "title": "Liquid neon short scintillation decay for electronic recoils (MicroCLEAN)",
+    "medium": "neon",
+    "phase": "liquid",
+    "property": "scintillation-decay-time",
+    "qualifiers": {
+      "component": "fast"
+    },
+    "origin": "experimental",
+    "references": ["lippincott-liquid-neon-scintillation-2012"],
+    "conventions": {
+      "excitation": "Tagged sodium-22 electronic recoils at 300–400 keV electron-equivalent",
+      "fit": "Four-exponential pulse fit, component τ2 (short)"
+    },
+    "variables": [
+      {
+        "id": "T",
+        "quantity": "temperature",
+        "unit": "K",
+        "column": "temperature"
+      }
+    ],
+    "dependent": {
+      "unit": "ns",
+      "column": "tau2"
+    },
+    "uncertainties": [
+      {
+        "kind": "unspecified",
+        "representation": "symmetric",
+        "column": "tau2_error",
+        "notes": "The reported errors combine statistical and systematic contributions."
+      }
+    ],
+    "ancillary": [
+      {
+        "label": "Pressure at this temperature",
+        "unit": "mbar",
+        "column": "pressure"
+      },
+      {
+        "label": "Relative weight of the fitted component",
+        "unit": "fraction",
+        "column": "weight2"
+      },
+      {
+        "label": "Reported component weight uncertainty",
+        "unit": "fraction",
+        "column": "weight2_error",
+        "uncertainty": true
+      }
+    ],
+    "provenance": {
+      "summary": "Table II’s reported time constant and relative weight for component τ2 in the electronic recoil sample.",
+      "dataUrl": "https://arxiv.org/html/1111.3260v2#S5.T2"
+    },
+    "notes": [
+      "The temperature and pressure changed together. Each row represents one paired operating condition.",
+      "The short time constant is affected by the timing response of the TPB wavelength shifter and photomultiplier tubes."
+    ],
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/neon-scintillation-timing-electronic-lippincott.csv"
+    }
+  },
+  {
+    "id": "neon-scintillation-tau3-electronic-lippincott",
+    "title": "Liquid neon first intermediate scintillation decay for electronic recoils (MicroCLEAN)",
+    "medium": "neon",
+    "phase": "liquid",
+    "property": "scintillation-decay-time",
+    "qualifiers": {
+      "component": "intermediate"
+    },
+    "origin": "experimental",
+    "references": ["lippincott-liquid-neon-scintillation-2012"],
+    "conventions": {
+      "excitation": "Tagged sodium-22 electronic recoils at 300–400 keV electron-equivalent",
+      "fit": "Four-exponential pulse fit, component τ3 (first intermediate)"
+    },
+    "variables": [
+      {
+        "id": "T",
+        "quantity": "temperature",
+        "unit": "K",
+        "column": "temperature"
+      }
+    ],
+    "dependent": {
+      "unit": "us",
+      "column": "tau3"
+    },
+    "uncertainties": [
+      {
+        "kind": "unspecified",
+        "representation": "symmetric",
+        "column": "tau3_error",
+        "notes": "The reported errors combine statistical and systematic contributions."
+      }
+    ],
+    "ancillary": [
+      {
+        "label": "Pressure at this temperature",
+        "unit": "mbar",
+        "column": "pressure"
+      },
+      {
+        "label": "Relative weight of the fitted component",
+        "unit": "fraction",
+        "column": "weight3"
+      },
+      {
+        "label": "Reported component weight uncertainty",
+        "unit": "fraction",
+        "column": "weight3_error",
+        "uncertainty": true
+      }
+    ],
+    "provenance": {
+      "summary": "Table II’s reported time constant and relative weight for component τ3 in the electronic recoil sample.",
+      "dataUrl": "https://arxiv.org/html/1111.3260v2#S5.T2"
+    },
+    "notes": [
+      "The temperature and pressure changed together. Each row represents one paired operating condition."
+    ],
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/neon-scintillation-timing-electronic-lippincott.csv"
+    }
+  },
+  {
+    "id": "neon-scintillation-tau4-electronic-lippincott",
+    "title": "Liquid neon second intermediate scintillation decay for electronic recoils (MicroCLEAN)",
+    "medium": "neon",
+    "phase": "liquid",
+    "property": "scintillation-decay-time",
+    "qualifiers": {
+      "component": "intermediate"
+    },
+    "origin": "experimental",
+    "references": ["lippincott-liquid-neon-scintillation-2012"],
+    "conventions": {
+      "excitation": "Tagged sodium-22 electronic recoils at 300–400 keV electron-equivalent",
+      "fit": "Four-exponential pulse fit, component τ4 (second intermediate)"
+    },
+    "variables": [
+      {
+        "id": "T",
+        "quantity": "temperature",
+        "unit": "K",
+        "column": "temperature"
+      }
+    ],
+    "dependent": {
+      "unit": "us",
+      "column": "tau4"
+    },
+    "uncertainties": [
+      {
+        "kind": "unspecified",
+        "representation": "symmetric",
+        "column": "tau4_error",
+        "notes": "The reported errors combine statistical and systematic contributions."
+      }
+    ],
+    "ancillary": [
+      {
+        "label": "Pressure at this temperature",
+        "unit": "mbar",
+        "column": "pressure"
+      },
+      {
+        "label": "Relative weight of the fitted component",
+        "unit": "fraction",
+        "column": "weight4"
+      },
+      {
+        "label": "Reported component weight uncertainty",
+        "unit": "fraction",
+        "column": "weight4_error",
+        "uncertainty": true
+      }
+    ],
+    "provenance": {
+      "summary": "Table II’s reported time constant and relative weight for component τ4 in the electronic recoil sample.",
+      "dataUrl": "https://arxiv.org/html/1111.3260v2#S5.T2"
+    },
+    "notes": [
+      "The temperature and pressure changed together. Each row represents one paired operating condition."
+    ],
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/neon-scintillation-timing-electronic-lippincott.csv"
+    }
+  },
+  {
+    "id": "neon-scintillation-tau1-nuclear-lippincott",
+    "title": "Liquid neon long scintillation decay for nuclear recoils (MicroCLEAN)",
+    "medium": "neon",
+    "phase": "liquid",
+    "property": "scintillation-decay-time",
+    "qualifiers": {
+      "component": "slow"
+    },
+    "origin": "experimental",
+    "references": ["lippincott-liquid-neon-scintillation-2012"],
+    "conventions": {
+      "excitation": "Untagged nuclear recoils",
+      "fit": "Four-exponential pulse fit, component τ1 (long)"
+    },
+    "variables": [
+      {
+        "id": "T",
+        "quantity": "temperature",
+        "unit": "K",
+        "column": "temperature"
+      }
+    ],
+    "dependent": {
+      "unit": "us",
+      "column": "tau1"
+    },
+    "uncertainties": [
+      {
+        "kind": "unspecified",
+        "representation": "symmetric",
+        "column": "tau1_error",
+        "notes": "The reported errors combine statistical and systematic contributions."
+      }
+    ],
+    "ancillary": [
+      {
+        "label": "Pressure at this temperature",
+        "unit": "mbar",
+        "column": "pressure"
+      },
+      {
+        "label": "Relative weight of the fitted component",
+        "unit": "fraction",
+        "column": "weight1"
+      },
+      {
+        "label": "Reported component weight uncertainty",
+        "unit": "fraction",
+        "column": "weight1_error",
+        "uncertainty": true
+      }
+    ],
+    "provenance": {
+      "summary": "Table II’s reported time constant and relative weight for component τ1 in the nuclear recoil sample.",
+      "dataUrl": "https://arxiv.org/html/1111.3260v2#S5.T2"
+    },
+    "notes": [
+      "The temperature and pressure changed together. Each row represents one paired operating condition."
+    ],
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/neon-scintillation-timing-nuclear-lippincott.csv"
+    }
+  },
+  {
+    "id": "neon-scintillation-tau2-nuclear-lippincott",
+    "title": "Liquid neon short scintillation decay for nuclear recoils (MicroCLEAN)",
+    "medium": "neon",
+    "phase": "liquid",
+    "property": "scintillation-decay-time",
+    "qualifiers": {
+      "component": "fast"
+    },
+    "origin": "experimental",
+    "references": ["lippincott-liquid-neon-scintillation-2012"],
+    "conventions": {
+      "excitation": "Untagged nuclear recoils",
+      "fit": "Four-exponential pulse fit, component τ2 (short)"
+    },
+    "variables": [
+      {
+        "id": "T",
+        "quantity": "temperature",
+        "unit": "K",
+        "column": "temperature"
+      }
+    ],
+    "dependent": {
+      "unit": "ns",
+      "column": "tau2"
+    },
+    "uncertainties": [
+      {
+        "kind": "unspecified",
+        "representation": "symmetric",
+        "column": "tau2_error",
+        "notes": "The reported errors combine statistical and systematic contributions."
+      }
+    ],
+    "ancillary": [
+      {
+        "label": "Pressure at this temperature",
+        "unit": "mbar",
+        "column": "pressure"
+      },
+      {
+        "label": "Relative weight of the fitted component",
+        "unit": "fraction",
+        "column": "weight2"
+      },
+      {
+        "label": "Reported component weight uncertainty",
+        "unit": "fraction",
+        "column": "weight2_error",
+        "uncertainty": true
+      }
+    ],
+    "provenance": {
+      "summary": "Table II’s reported time constant and relative weight for component τ2 in the nuclear recoil sample.",
+      "dataUrl": "https://arxiv.org/html/1111.3260v2#S5.T2"
+    },
+    "notes": [
+      "The temperature and pressure changed together. Each row represents one paired operating condition.",
+      "The short time constant is affected by the timing response of the TPB wavelength shifter and photomultiplier tubes."
+    ],
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/neon-scintillation-timing-nuclear-lippincott.csv"
+    }
+  },
+  {
+    "id": "neon-scintillation-tau3-nuclear-lippincott",
+    "title": "Liquid neon first intermediate scintillation decay for nuclear recoils (MicroCLEAN)",
+    "medium": "neon",
+    "phase": "liquid",
+    "property": "scintillation-decay-time",
+    "qualifiers": {
+      "component": "intermediate"
+    },
+    "origin": "experimental",
+    "references": ["lippincott-liquid-neon-scintillation-2012"],
+    "conventions": {
+      "excitation": "Untagged nuclear recoils",
+      "fit": "Four-exponential pulse fit, component τ3 (first intermediate)"
+    },
+    "variables": [
+      {
+        "id": "T",
+        "quantity": "temperature",
+        "unit": "K",
+        "column": "temperature"
+      }
+    ],
+    "dependent": {
+      "unit": "us",
+      "column": "tau3"
+    },
+    "uncertainties": [
+      {
+        "kind": "unspecified",
+        "representation": "symmetric",
+        "column": "tau3_error",
+        "notes": "The reported errors combine statistical and systematic contributions."
+      }
+    ],
+    "ancillary": [
+      {
+        "label": "Pressure at this temperature",
+        "unit": "mbar",
+        "column": "pressure"
+      },
+      {
+        "label": "Relative weight of the fitted component",
+        "unit": "fraction",
+        "column": "weight3"
+      },
+      {
+        "label": "Reported component weight uncertainty",
+        "unit": "fraction",
+        "column": "weight3_error",
+        "uncertainty": true
+      }
+    ],
+    "provenance": {
+      "summary": "Table II’s reported time constant and relative weight for component τ3 in the nuclear recoil sample.",
+      "dataUrl": "https://arxiv.org/html/1111.3260v2#S5.T2"
+    },
+    "notes": [
+      "The temperature and pressure changed together. Each row represents one paired operating condition."
+    ],
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/neon-scintillation-timing-nuclear-lippincott.csv"
+    }
+  },
+  {
+    "id": "neon-scintillation-tau4-nuclear-lippincott",
+    "title": "Liquid neon second intermediate scintillation decay for nuclear recoils (MicroCLEAN)",
+    "medium": "neon",
+    "phase": "liquid",
+    "property": "scintillation-decay-time",
+    "qualifiers": {
+      "component": "intermediate"
+    },
+    "origin": "experimental",
+    "references": ["lippincott-liquid-neon-scintillation-2012"],
+    "conventions": {
+      "excitation": "Untagged nuclear recoils",
+      "fit": "Four-exponential pulse fit, component τ4 (second intermediate)"
+    },
+    "variables": [
+      {
+        "id": "T",
+        "quantity": "temperature",
+        "unit": "K",
+        "column": "temperature"
+      }
+    ],
+    "dependent": {
+      "unit": "us",
+      "column": "tau4"
+    },
+    "uncertainties": [
+      {
+        "kind": "unspecified",
+        "representation": "symmetric",
+        "column": "tau4_error",
+        "notes": "The reported errors combine statistical and systematic contributions."
+      }
+    ],
+    "ancillary": [
+      {
+        "label": "Pressure at this temperature",
+        "unit": "mbar",
+        "column": "pressure"
+      },
+      {
+        "label": "Relative weight of the fitted component",
+        "unit": "fraction",
+        "column": "weight4"
+      },
+      {
+        "label": "Reported component weight uncertainty",
+        "unit": "fraction",
+        "column": "weight4_error",
+        "uncertainty": true
+      }
+    ],
+    "provenance": {
+      "summary": "Table II’s reported time constant and relative weight for component τ4 in the nuclear recoil sample.",
+      "dataUrl": "https://arxiv.org/html/1111.3260v2#S5.T2"
+    },
+    "notes": [
+      "The temperature and pressure changed together. Each row represents one paired operating condition."
+    ],
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/neon-scintillation-timing-nuclear-lippincott.csv"
+    }
+  }
+]
