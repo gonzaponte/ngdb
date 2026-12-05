@@ -1,0 +1,194 @@
+[
+  {
+    "id": "argon-vuv-scintillation-decay-fast-heindl",
+    "title": "Liquid argon fast VUV scintillation decay limit (Heindl et al.)",
+    "medium": "argon",
+    "phase": "liquid",
+    "property": "scintillation-decay-time",
+    "origin": "experimental",
+    "references": ["heindl-argon-scintillation-2010"],
+    "qualifiers": {
+      "component": "fast"
+    },
+    "conventions": {
+      "excitation": "Pulsed 12 keV incident electron beam through the cell entrance membrane",
+      "fit": "Fast and slow decay following the end of a 200 ns excitation pulse",
+      "spectrum": "0.5 nm bandwidth at the argon second continuum peak"
+    },
+    "conditions": [
+      {
+        "quantity": "wavelength",
+        "unit": "nm",
+        "value": 126.8
+      }
+    ],
+    "variables": [],
+    "dependent": {
+      "unit": "ns",
+      "column": "fast_decay"
+    },
+    "uncertainties": [
+      {
+        "kind": "unspecified",
+        "representation": "upper-limit",
+        "column": "fast_upper_limit",
+        "notes": "The reported strict upper bound is set by the instrument time resolution."
+      }
+    ],
+    "provenance": {
+      "summary": "Numerical timing result quoted in the text accompanying Figure 3.",
+      "dataUrl": "https://arxiv.org/pdf/1511.07718v1#page=3"
+    },
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/argon-vuv-scintillation-decay-heindl.csv"
+    }
+  },
+  {
+    "id": "argon-vuv-scintillation-decay-slow-heindl",
+    "title": "Liquid argon slow VUV scintillation decay time (Heindl et al.)",
+    "medium": "argon",
+    "phase": "liquid",
+    "property": "scintillation-decay-time",
+    "origin": "experimental",
+    "references": ["heindl-argon-scintillation-2010"],
+    "qualifiers": {
+      "component": "slow"
+    },
+    "conventions": {
+      "excitation": "Pulsed 12 keV incident electron beam through the cell entrance membrane",
+      "fit": "Fast and slow decay following the end of a 200 ns excitation pulse",
+      "spectrum": "0.5 nm bandwidth at the argon second continuum peak"
+    },
+    "conditions": [
+      {
+        "quantity": "wavelength",
+        "unit": "nm",
+        "value": 126.8
+      }
+    ],
+    "variables": [],
+    "dependent": {
+      "unit": "ns",
+      "column": "slow_decay"
+    },
+    "uncertainties": [
+      {
+        "kind": "unspecified",
+        "representation": "symmetric",
+        "column": "slow_uncertainty"
+      }
+    ],
+    "provenance": {
+      "summary": "Numerical timing result quoted in the text accompanying Figure 3.",
+      "dataUrl": "https://arxiv.org/pdf/1511.07718v1#page=3"
+    },
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/argon-vuv-scintillation-decay-heindl.csv"
+    }
+  },
+  {
+    "id": "xenon-nuclear-recoil-scintillation-triplet-xmass",
+    "title": "Liquid xenon nuclear recoil triplet decay time (XMASS-I)",
+    "medium": "xenon",
+    "phase": "liquid",
+    "property": "scintillation-decay-time",
+    "origin": "experimental",
+    "references": ["xmass-xenon-nuclear-recoil-timing-2018"],
+    "conventions": {
+      "excitation": "Californium-252 neutron-induced nuclear recoils",
+      "fit": "Two-component photon timing simulation with 4.3 ns singlet decay time fixed in the central fit",
+      "event-selection": "10–100 photoelectrons, corresponding to 1.5–8.3 keV electron-equivalent or 6.3–40 keV nuclear recoil energy"
+    },
+    "conditions": [
+      {
+        "quantity": "field",
+        "unit": "V/cm",
+        "value": 0
+      }
+    ],
+    "variables": [],
+    "dependent": {
+      "unit": "ns",
+      "column": "triplet"
+    },
+    "uncertainties": [
+      {
+        "kind": "statistical",
+        "representation": "symmetric",
+        "column": "triplet_stat"
+      },
+      {
+        "kind": "systematic",
+        "representation": "asymmetric",
+        "lower": "triplet_syst_low",
+        "upper": "triplet_syst_high"
+      }
+    ],
+    "provenance": {
+      "summary": "Best-fit result in Section 4.1 with the reported total systematic uncertainties from Table 2.",
+      "dataUrl": "https://arxiv.org/html/1809.05988v2#S4.SS1"
+    },
+    "notes": [
+      "The singlet decay time comes from prior work. Its variation contributes to the reported systematic errors."
+    ],
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/xenon-nuclear-recoil-scintillation-timing-xmass.csv"
+    },
+    "qualifiers": {
+      "component": "triplet"
+    }
+  },
+  {
+    "id": "xenon-nuclear-recoil-scintillation-singlet-fraction-xmass",
+    "title": "Liquid xenon nuclear recoil singlet light fraction (XMASS-I)",
+    "medium": "xenon",
+    "phase": "liquid",
+    "property": "scintillation-singlet-fraction",
+    "origin": "experimental",
+    "references": ["xmass-xenon-nuclear-recoil-timing-2018"],
+    "conventions": {
+      "excitation": "Californium-252 neutron-induced nuclear recoils",
+      "fit": "Two-component photon timing simulation with 4.3 ns singlet decay time fixed in the central fit",
+      "event-selection": "10–100 photoelectrons, corresponding to 1.5–8.3 keV electron-equivalent or 6.3–40 keV nuclear recoil energy"
+    },
+    "conditions": [
+      {
+        "quantity": "field",
+        "unit": "V/cm",
+        "value": 0
+      }
+    ],
+    "variables": [],
+    "dependent": {
+      "unit": "fraction",
+      "column": "singlet_fraction"
+    },
+    "uncertainties": [
+      {
+        "kind": "statistical",
+        "representation": "symmetric",
+        "column": "singlet_fraction_stat"
+      },
+      {
+        "kind": "systematic",
+        "representation": "asymmetric",
+        "lower": "singlet_fraction_syst_low",
+        "upper": "singlet_fraction_syst_high"
+      }
+    ],
+    "provenance": {
+      "summary": "Best-fit result in Section 4.1 with the reported total systematic uncertainties from Table 2.",
+      "dataUrl": "https://arxiv.org/html/1809.05988v2#S4.SS1"
+    },
+    "notes": [
+      "The singlet decay time comes from prior work. Its variation contributes to the reported systematic errors."
+    ],
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/xenon-nuclear-recoil-scintillation-timing-xmass.csv"
+    }
+  }
+]

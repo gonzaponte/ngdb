@@ -48,5 +48,15 @@
     "doi": "10.1016/j.nima.2015.05.065",
     "url": "https://www.sciencedirect.com/science/article/pii/S016890021500724X",
     "publication": "Nucl. Instrum. Methods A 795, 293–297"
+  },
+  {
+    "id": "xmass-xenon-nuclear-recoil-timing-2018",
+    "title": "A measurement of the scintillation decay time constant of nuclear recoils in liquid xenon with the XMASS-I detector",
+    "authors": ["K. Abe et al. (XMASS Collaboration)"],
+    "year": 2018,
+    "kind": "article",
+    "doi": "10.1088/1748-0221/13/12/P12032",
+    "url": "https://arxiv.org/abs/1809.05988",
+    "publication": "JINST 13, P12032"
   }
 ]

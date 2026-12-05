@@ -161,5 +161,24 @@
     "category": "scintillation",
     "description": "Full width at half maximum of the stated scintillation band, expressed as a wavelength interval.",
     "conventionFields": ["excitation", "spectrum", "spectral-estimator"]
+  },
+  {
+    "id": "scintillation-decay-time",
+    "name": "Scintillation decay time",
+    "unit": "ns",
+    "category": "scintillation",
+    "description": "Time constant for a specified component of the scintillation pulse.",
+    "qualifiers": {
+      "component": ["fast", "slow", "singlet", "triplet"]
+    },
+    "conventionFields": ["excitation", "fit"]
+  },
+  {
+    "id": "scintillation-singlet-fraction",
+    "name": "Scintillation singlet fraction",
+    "unit": "fraction",
+    "category": "scintillation",
+    "description": "Fraction of scintillation photons assigned to the singlet component in the stated pulse model.",
+    "conventionFields": ["excitation", "fit"]
   }
 ]
