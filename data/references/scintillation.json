@@ -98,5 +98,25 @@
     "doi": "10.1103/PhysRevD.105.092005",
     "url": "https://arxiv.org/abs/2108.02176v2",
     "publication": "Phys. Rev. D 105, 092005"
+  },
+  {
+    "id": "mano-krypton-electroluminescence-2022",
+    "title": "Secondary scintillation yield in pure krypton",
+    "authors": ["R. D. P. Mano et al."],
+    "year": 2022,
+    "kind": "article",
+    "doi": "10.1016/j.physletb.2021.136782",
+    "url": "https://repo.scoap3.org/records/66082",
+    "publication": "Phys. Lett. B 824, 136782"
+  },
+  {
+    "id": "monteiro-xenon-electroluminescence-2007",
+    "title": "Secondary scintillation yield in pure xenon",
+    "authors": ["C. M. B. Monteiro et al."],
+    "year": 2007,
+    "kind": "article",
+    "doi": "10.1088/1748-0221/2/05/P05001",
+    "url": "https://arxiv.org/abs/physics/0702142",
+    "publication": "JINST 2, P05001"
   }
 ]

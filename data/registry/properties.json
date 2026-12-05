@@ -278,5 +278,30 @@
     "category": "scintillation",
     "description": "Detector photoelectron signal normalized by energy on the reported recoil scale.",
     "conventionFields": ["detector", "excitation", "method"]
+  },
+  {
+    "id": "number-density-reduced-electroluminescence-yield",
+    "name": "Number-density-reduced electroluminescence yield",
+    "unit": "reducedPhotonYield",
+    "symbol": "Y/N",
+    "category": "scintillation",
+    "description": "Electroluminescence photons produced per primary drifting electron per unit path length, divided by the gas number density.",
+    "conventionFields": ["normalization"]
+  },
+  {
+    "id": "electroluminescence-amplification-parameter",
+    "name": "Electroluminescence amplification parameter",
+    "unit": "kV^-1",
+    "category": "scintillation",
+    "description": "Slope of the linear electroluminescence yield, expressed as photons per primary drifting electron per unit potential difference.",
+    "conventionFields": ["normalization"]
+  },
+  {
+    "id": "electroluminescence-threshold",
+    "name": "Electroluminescence threshold",
+    "unit": "Td",
+    "category": "scintillation",
+    "description": "Number-density-reduced field at the zero-yield intercept of the stated electroluminescence fit.",
+    "conventionFields": ["threshold-method"]
   }
 ]

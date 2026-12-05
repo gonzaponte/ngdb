@@ -1,0 +1,108 @@
+[
+  {
+    "id": "krypton-electroluminescence-amplification-mano",
+    "title": "Gaseous krypton electroluminescence amplification parameter (Mano et al.)",
+    "medium": "krypton",
+    "phase": "gas",
+    "property": "electroluminescence-amplification-parameter",
+    "origin": "derived",
+    "references": ["mano-krypton-electroluminescence-2022"],
+    "conventions": {
+      "normalization": "Photons per primary drifting electron and per kilovolt"
+    },
+    "conditions": [
+      {
+        "quantity": "pressure",
+        "unit": "bar",
+        "value": 1.1
+      }
+    ],
+    "variables": [],
+    "dependent": {
+      "unit": "kV^-1",
+      "column": "value"
+    },
+    "provenance": {
+      "summary": "Reported slope of the linear secondary scintillation fit.",
+      "dataUrl": "https://scoap3-prod-backend.s3.cern.ch/media/files/66082/10.1016/j.physletb.2021.136782.pdf#page=4"
+    },
+    "notes": ["The three runs were conducted at 25–26 °C."],
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/krypton-electroluminescence-amplification-mano.csv"
+    }
+  },
+  {
+    "id": "krypton-electroluminescence-threshold-mano",
+    "title": "Gaseous krypton electroluminescence threshold (Mano et al.)",
+    "medium": "krypton",
+    "phase": "gas",
+    "property": "electroluminescence-threshold",
+    "origin": "derived",
+    "references": ["mano-krypton-electroluminescence-2022"],
+    "conventions": {
+      "threshold-method": "Extrapolation of the linear yield fit to zero scintillation"
+    },
+    "conditions": [
+      {
+        "quantity": "pressure",
+        "unit": "bar",
+        "value": 1.1
+      }
+    ],
+    "variables": [],
+    "dependent": {
+      "unit": "Td",
+      "column": "value"
+    },
+    "provenance": {
+      "summary": "Rounded excitation threshold reported from the intercept of the linear fit.",
+      "dataUrl": "https://scoap3-prod-backend.s3.cern.ch/media/files/66082/10.1016/j.physletb.2021.136782.pdf#page=4"
+    },
+    "notes": [
+      "The paper also quotes 0.7 kV cm⁻¹ bar⁻¹ at the reference temperature of 293 K."
+    ],
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/krypton-electroluminescence-threshold-mano.csv"
+    }
+  },
+  {
+    "id": "xenon-electroluminescence-amplification-monteiro",
+    "title": "Gaseous xenon electroluminescence amplification parameter (Monteiro et al.)",
+    "medium": "xenon",
+    "phase": "gas",
+    "property": "electroluminescence-amplification-parameter",
+    "origin": "derived",
+    "references": ["monteiro-xenon-electroluminescence-2007"],
+    "conventions": {
+      "normalization": "Photons per primary drifting electron and per kilovolt"
+    },
+    "conditions": [
+      {
+        "quantity": "pressure",
+        "unit": "bar",
+        "value": 1.52
+      },
+      {
+        "quantity": "temperature",
+        "unit": "degC",
+        "value": 20
+      }
+    ],
+    "variables": [],
+    "dependent": {
+      "unit": "kV^-1",
+      "column": "value"
+    },
+    "provenance": {
+      "summary": "Reported slope of the present-work linear fit in Table I.",
+      "dataUrl": "https://arxiv.org/pdf/physics/0702142#page=8"
+    },
+    "notes": [],
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/xenon-electroluminescence-amplification-monteiro.csv"
+    }
+  }
+]

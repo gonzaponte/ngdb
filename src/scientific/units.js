@@ -5,6 +5,7 @@ createUnit("fraction", {});
 createUnit("percentFraction", "0.01 fraction");
 createUnit("ppm", "1e-6 fraction");
 createUnit("photoelectron", {});
+createUnit("reducedPhotonYield", "1e-21 m^2");
 
 export function assertUnit(name) {
   if (!name || unit(name).value !== null) {
@@ -34,6 +35,7 @@ export function unitLabel(name) {
       fraction: "1",
       percentFraction: "%",
       photoelectron: "p.e.",
+      reducedPhotonYield: "10⁻¹⁷ cm²",
       degC: "°C",
       degF: "°F",
     }[name] ?? name

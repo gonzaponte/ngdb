@@ -1,0 +1,125 @@
+[
+  {
+    "id": "krypton-reduced-electroluminescence-mano-fit",
+    "title": "Gaseous krypton reduced electroluminescence yield (Mano et al. fit)",
+    "medium": "krypton",
+    "phase": "gas",
+    "property": "number-density-reduced-electroluminescence-yield",
+    "kind": "empirical",
+    "references": ["mano-krypton-electroluminescence-2022"],
+    "conditions": [
+      {
+        "quantity": "pressure",
+        "unit": "bar",
+        "value": 1.1
+      }
+    ],
+    "conventions": {
+      "normalization": "Photons per primary drift electron per unit path length, divided by gas number density"
+    },
+    "notes": [
+      "Equation 4. The three runs were conducted at 25–26 °C.",
+      "The catalog uses the reported excitation threshold of 2.7 Td as the lower bound. The authors report departure from linearity near 14 Td as charge multiplication becomes important."
+    ],
+    "variables": [
+      {
+        "id": "EoverN",
+        "quantity": "reduced-electric-field",
+        "unit": "Td"
+      }
+    ],
+    "outputUnit": "reducedPhotonYield",
+    "expression": {
+      "op": "+",
+      "args": [
+        {
+          "op": "*",
+          "args": ["slope", "EoverN"]
+        },
+        "intercept"
+      ]
+    },
+    "parameters": [
+      {
+        "id": "slope",
+        "unit": "reducedPhotonYield/Td",
+        "value": 0.113
+      },
+      {
+        "id": "intercept",
+        "unit": "reducedPhotonYield",
+        "value": -0.3
+      }
+    ],
+    "validity": {
+      "EoverN": {
+        "min": 2.7,
+        "max": 14
+      }
+    }
+  },
+  {
+    "id": "xenon-reduced-electroluminescence-monteiro-fit",
+    "title": "Gaseous xenon reduced electroluminescence yield (Monteiro et al. fit)",
+    "medium": "xenon",
+    "phase": "gas",
+    "property": "number-density-reduced-electroluminescence-yield",
+    "kind": "empirical",
+    "references": ["monteiro-xenon-electroluminescence-2007"],
+    "conditions": [
+      {
+        "quantity": "pressure",
+        "unit": "bar",
+        "value": 1.52
+      },
+      {
+        "quantity": "temperature",
+        "unit": "degC",
+        "value": 20
+      }
+    ],
+    "conventions": {
+      "normalization": "Photons per primary drift electron per unit path length, divided by gas number density"
+    },
+    "notes": [
+      "Equation 8 of the arXiv article. The bounds are approximate and follow the extent of the authors’ measurements in Figure 3.",
+      "The straight-line expression approximates the overall trend. The highest plotted points rise above the line."
+    ],
+    "variables": [
+      {
+        "id": "EoverN",
+        "quantity": "reduced-electric-field",
+        "unit": "Td"
+      }
+    ],
+    "outputUnit": "reducedPhotonYield",
+    "expression": {
+      "op": "+",
+      "args": [
+        {
+          "op": "*",
+          "args": ["slope", "EoverN"]
+        },
+        "intercept"
+      ]
+    },
+    "parameters": [
+      {
+        "id": "slope",
+        "unit": "reducedPhotonYield/Td",
+        "value": 0.14
+      },
+      {
+        "id": "intercept",
+        "unit": "reducedPhotonYield",
+        "value": -0.474
+      }
+    ],
+    "validity": {
+      "EoverN": {
+        "min": 3.9,
+        "max": 24.6
+      }
+    }
+  }
+]
