@@ -57,5 +57,18 @@
     "unit": "V cm^-1 bar^-1",
     "symbol": "E*/P",
     "description": "Reduced field E/P corrected for temperature and gas compressibility by NEXT-White equation 4.1, with a reference temperature of 293.15 K and a reference compressibility factor of 0.995."
+  },
+  {
+    "id": "pressure-reduced-drift-field",
+    "name": "Pressure-reduced drift field",
+    "symbol": "E/P",
+    "unit": "V cm^-1 bar^-1",
+    "description": "Electric drift field divided by operating gas pressure, with neither a temperature nor a compressibility adjustment."
+  },
+  {
+    "id": "nominal-run-pressure",
+    "name": "Nominal run pressure",
+    "unit": "bar",
+    "description": "Reported pressure group label for a set of measurements. Individual run pressures may differ from the label."
   }
 ]

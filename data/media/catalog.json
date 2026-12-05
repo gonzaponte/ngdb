@@ -122,5 +122,49 @@
         }
       ]
     }
+  },
+  {
+    "id": "xenon-helium-10",
+    "name": "Xenon–helium (10 vol% He)",
+    "symbol": "Xe–He",
+    "family": "xenon-helium",
+    "phases": ["gas"],
+    "description": "Nominal gas volume composition as reported by McDonald et al.",
+    "composition": {
+      "basis": "volume-fraction",
+      "unit": "percentFraction",
+      "constituents": [
+        {
+          "species": "xenon",
+          "value": 90
+        },
+        {
+          "species": "helium",
+          "value": 10
+        }
+      ]
+    }
+  },
+  {
+    "id": "xenon-helium-15",
+    "name": "Xenon–helium (15 vol% He)",
+    "symbol": "Xe–He",
+    "family": "xenon-helium",
+    "phases": ["gas"],
+    "description": "Nominal gas volume composition as reported by McDonald et al.",
+    "composition": {
+      "basis": "volume-fraction",
+      "unit": "percentFraction",
+      "constituents": [
+        {
+          "species": "xenon",
+          "value": 85
+        },
+        {
+          "species": "helium",
+          "value": 15
+        }
+      ]
+    }
   }
 ]

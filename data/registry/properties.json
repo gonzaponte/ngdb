@@ -133,5 +133,17 @@
       "direction": ["longitudinal", "transverse"]
     },
     "conventionFields": ["normalization"]
+  },
+  {
+    "id": "pressure-weighted-diffusion-coefficient",
+    "name": "Pressure-weighted diffusion coefficient",
+    "category": "transport",
+    "symbol": "PD",
+    "unit": "bar cm^2 s^-1",
+    "description": "Diffusion coefficient in area per time multiplied by the operating gas pressure.",
+    "qualifiers": {
+      "particle": ["electron", "positive ion", "negative ion"],
+      "direction": ["longitudinal", "transverse"]
+    }
   }
 ]

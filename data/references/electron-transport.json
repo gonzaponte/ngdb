@@ -51,5 +51,16 @@
     "url": "https://arxiv.org/html/1804.01680v3",
     "dataUrl": "https://arxiv.org/html/1804.01680v3#S4.T2",
     "publication": "JINST 13, P07013"
+  },
+  {
+    "id": "mcdonald-xenon-helium-2019",
+    "title": "Electron drift and longitudinal diffusion in high pressure xenon-helium gas mixtures",
+    "authors": ["A. D. McDonald et al. (NEXT Collaboration)"],
+    "year": 2019,
+    "kind": "article",
+    "doi": "10.1088/1748-0221/14/08/P08009",
+    "url": "https://arxiv.org/html/1902.05544v4",
+    "dataUrl": "https://arxiv.org/src/1902.05544v4",
+    "publication": "JINST 14, P08009"
   }
 ]

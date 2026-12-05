@@ -3,5 +3,10 @@
     "id": "argon-xenon",
     "name": "Argon–xenon",
     "species": ["argon", "xenon"]
+  },
+  {
+    "id": "xenon-helium",
+    "name": "Xenon–helium",
+    "species": ["xenon", "helium"]
   }
 ]
