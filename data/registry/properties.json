@@ -196,5 +196,13 @@
     "category": "scintillation",
     "description": "Ratio of time-integrated singlet light to triplet light under the stated fit model.",
     "conventionFields": ["excitation", "fit", "recombination-treatment"]
+  },
+  {
+    "id": "optical-absorption-length",
+    "name": "Optical absorption length",
+    "unit": "m",
+    "category": "optical",
+    "description": "Characteristic distance for photon loss by absorption.",
+    "conventionFields": ["spectrum", "method"]
   }
 ]

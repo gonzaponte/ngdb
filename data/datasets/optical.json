@@ -129,5 +129,110 @@
       "format": "csv",
       "path": "datasets/files/xenon-attenuation-solovov.csv"
     }
+  },
+  {
+    "id": "argon-attenuation-limit-neumeier",
+    "title": "Liquid argon VUV attenuation lower limit (Neumeier et al.)",
+    "medium": "argon",
+    "phase": "liquid",
+    "property": "optical-attenuation-length",
+    "origin": "derived",
+    "references": ["neumeier-argon-attenuation-2015"],
+    "conventions": {
+      "spectrum": "122–135 nm argon scintillation region",
+      "method": "Broadband deuterium-lamp transmission through an 11.6 cm liquid cell"
+    },
+    "variables": [],
+    "dependent": {
+      "unit": "m",
+      "column": "value"
+    },
+    "uncertainties": [
+      {
+        "kind": "unspecified",
+        "representation": "lower-limit",
+        "column": "lower_limit"
+      }
+    ],
+    "provenance": {
+      "summary": "Conservative bound reported in Section 6 and the summary. It is inferred from the lower error bars of the corrected transmission in Figure 21.",
+      "dataUrl": "https://arxiv.org/pdf/1511.07726#page=13"
+    },
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/argon-attenuation-limit-neumeier.csv"
+    },
+    "notes": [
+      "The authors allow a rescaling to unity above 160 nm in deriving this bound."
+    ]
+  },
+  {
+    "id": "xenon-absorption-initial-baldini",
+    "title": "Liquid xenon scintillation absorption length before purification (Baldini et al.)",
+    "medium": "xenon",
+    "phase": "liquid",
+    "property": "optical-absorption-length",
+    "origin": "experimental",
+    "references": ["baldini-xenon-absorption-2005"],
+    "conventions": {
+      "spectrum": "Liquid xenon scintillation band",
+      "method": "Alpha source response compared with optical Monte Carlo",
+      "purification": "Before purification, initial detector configuration"
+    },
+    "variables": [],
+    "dependent": {
+      "unit": "cm",
+      "column": "value"
+    },
+    "uncertainties": [
+      {
+        "kind": "unspecified",
+        "representation": "symmetric",
+        "column": "uncertainty"
+      }
+    ],
+    "provenance": {
+      "summary": "Section 5.2 of the journal article reports the absorption length before the first purification campaign.",
+      "dataUrl": "https://elog.psi.ch/elogs/Publication%2BList/241211_043000/1-s2.0-S0168900205008259-main.pdf#page=9"
+    },
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/xenon-absorption-initial-baldini.csv"
+    }
+  },
+  {
+    "id": "xenon-absorption-limit-baldini",
+    "title": "Purified liquid xenon scintillation absorption lower limit (Baldini et al.)",
+    "medium": "xenon",
+    "phase": "liquid",
+    "property": "optical-absorption-length",
+    "origin": "experimental",
+    "references": ["baldini-xenon-absorption-2005"],
+    "conventions": {
+      "spectrum": "Liquid xenon scintillation band",
+      "method": "Alpha source response compared with optical Monte Carlo",
+      "purification": "About 300 hours of purification after replacing most in-vessel acrylic with PTFE"
+    },
+    "variables": [],
+    "dependent": {
+      "unit": "cm",
+      "column": "value"
+    },
+    "uncertainties": [
+      {
+        "kind": "unspecified",
+        "representation": "lower-limit",
+        "column": "lower_limit"
+      }
+    ],
+    "provenance": {
+      "summary": "Section 5.2 of the journal article reports the lower bound achieved in the modified detector configuration.",
+      "dataUrl": "https://elog.psi.ch/elogs/Publication%2BList/241211_043000/1-s2.0-S0168900205008259-main.pdf#page=9"
+    },
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/xenon-absorption-limit-baldini.csv"
+    },
+    "notes": ["The lower bound is quoted at 90% confidence."]
   }
 ]

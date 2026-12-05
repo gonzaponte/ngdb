@@ -26,5 +26,25 @@
     "kind": "article",
     "doi": "10.1016/j.nima.2003.08.117",
     "url": "https://arxiv.org/abs/physics/0307044"
+  },
+  {
+    "id": "neumeier-argon-attenuation-2015",
+    "title": "Attenuation measurements of vacuum ultraviolet light in liquid argon revisited",
+    "authors": ["A. Neumeier et al."],
+    "year": 2015,
+    "kind": "article",
+    "doi": "10.1016/j.nima.2015.07.051",
+    "url": "https://arxiv.org/abs/1511.07726",
+    "publication": "Nucl. Instrum. Methods A 800, 70–81"
+  },
+  {
+    "id": "baldini-xenon-absorption-2005",
+    "title": "Absorption of scintillation light in a 100 l liquid xenon γ-ray detector and expected detector performance",
+    "authors": ["A. Baldini et al."],
+    "year": 2005,
+    "kind": "article",
+    "doi": "10.1016/j.nima.2005.02.029",
+    "url": "https://arxiv.org/abs/physics/0407033",
+    "publication": "Nucl. Instrum. Methods A 545, 753–764"
   }
 ]
