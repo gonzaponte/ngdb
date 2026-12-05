@@ -28,5 +28,25 @@
     "doi": "10.1209/0295-5075/109/12001",
     "url": "https://arxiv.org/abs/1511.07723",
     "publication": "Europhys. Lett. 109, 12001"
+  },
+  {
+    "id": "heindl-argon-scintillation-2010",
+    "title": "The scintillation of liquid argon",
+    "authors": ["T. Heindl et al."],
+    "year": 2010,
+    "kind": "article",
+    "doi": "10.1209/0295-5075/91/62002",
+    "url": "https://arxiv.org/abs/1511.07718",
+    "publication": "EPL 91, 62002"
+  },
+  {
+    "id": "fujii-xenon-spectrum-2015",
+    "title": "High-accuracy measurement of the emission spectrum of liquid xenon in the vacuum ultraviolet region",
+    "authors": ["K. Fujii et al."],
+    "year": 2015,
+    "kind": "article",
+    "doi": "10.1016/j.nima.2015.05.065",
+    "url": "https://www.sciencedirect.com/science/article/pii/S016890021500724X",
+    "publication": "Nucl. Instrum. Methods A 795, 293–297"
   }
 ]

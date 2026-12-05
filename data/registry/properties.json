@@ -145,5 +145,21 @@
       "particle": ["electron", "positive ion", "negative ion"],
       "direction": ["longitudinal", "transverse"]
     }
+  },
+  {
+    "id": "scintillation-band-center",
+    "name": "Scintillation band center",
+    "unit": "nm",
+    "category": "scintillation",
+    "description": "Central wavelength of the stated scintillation band, defined by the reported peak or fitted center.",
+    "conventionFields": ["excitation", "spectrum", "spectral-estimator"]
+  },
+  {
+    "id": "scintillation-band-fwhm",
+    "name": "Scintillation band FWHM",
+    "unit": "nm",
+    "category": "scintillation",
+    "description": "Full width at half maximum of the stated scintillation band, expressed as a wavelength interval.",
+    "conventionFields": ["excitation", "spectrum", "spectral-estimator"]
   }
 ]

@@ -1,0 +1,188 @@
+[
+  {
+    "id": "argon-vuv-scintillation-center-heindl",
+    "title": "Liquid argon VUV scintillation band center (Heindl et al.)",
+    "medium": "argon",
+    "phase": "liquid",
+    "property": "scintillation-band-center",
+    "origin": "experimental",
+    "references": ["heindl-argon-scintillation-2010"],
+    "variables": [],
+    "dependent": {
+      "unit": "nm",
+      "column": "center"
+    },
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/argon-vuv-scintillation-band-heindl.csv"
+    },
+    "conventions": {
+      "excitation": "Continuous 12 keV incident electron beam through the cell entrance membrane",
+      "spectrum": "Argon second excimer continuum analogue",
+      "spectral-estimator": "Intensity maximum and half-maximum width in wavelength"
+    },
+    "conditions": [
+      {
+        "quantity": "temperature",
+        "unit": "K",
+        "value": 85
+      }
+    ],
+    "provenance": {
+      "summary": "Numerical result quoted in the text accompanying Figure 1.",
+      "dataUrl": "https://arxiv.org/pdf/1511.07718v1#page=2"
+    },
+    "notes": ["The paper gives no uncertainty for this band statistic."]
+  },
+  {
+    "id": "argon-vuv-scintillation-fwhm-heindl",
+    "title": "Liquid argon VUV scintillation band FWHM (Heindl et al.)",
+    "medium": "argon",
+    "phase": "liquid",
+    "property": "scintillation-band-fwhm",
+    "origin": "experimental",
+    "references": ["heindl-argon-scintillation-2010"],
+    "variables": [],
+    "dependent": {
+      "unit": "nm",
+      "column": "fwhm"
+    },
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/argon-vuv-scintillation-band-heindl.csv"
+    },
+    "conventions": {
+      "excitation": "Continuous 12 keV incident electron beam through the cell entrance membrane",
+      "spectrum": "Argon second excimer continuum analogue",
+      "spectral-estimator": "Intensity maximum and half-maximum width in wavelength"
+    },
+    "conditions": [
+      {
+        "quantity": "temperature",
+        "unit": "K",
+        "value": 85
+      }
+    ],
+    "provenance": {
+      "summary": "Numerical result quoted in the text accompanying Figure 1.",
+      "dataUrl": "https://arxiv.org/pdf/1511.07718v1#page=2"
+    },
+    "notes": ["The paper gives no uncertainty for this band statistic."]
+  },
+  {
+    "id": "xenon-vuv-scintillation-center-fujii",
+    "title": "Liquid xenon VUV scintillation band center (Fujii et al.)",
+    "medium": "xenon",
+    "phase": "liquid",
+    "property": "scintillation-band-center",
+    "origin": "experimental",
+    "references": ["fujii-xenon-spectrum-2015"],
+    "variables": [],
+    "dependent": {
+      "unit": "nm",
+      "column": "center"
+    },
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/xenon-vuv-scintillation-band-fujii.csv"
+    },
+    "conventions": {
+      "excitation": "Cobalt-60 gamma rays (1.17 and 1.33 MeV)",
+      "spectrum": "Liquid xenon VUV emission band",
+      "spectral-estimator": "Gaussian fit in wavenumber, with published wavelength equivalents"
+    },
+    "uncertainties": [
+      {
+        "kind": "statistical",
+        "representation": "symmetric",
+        "column": "center_stat"
+      },
+      {
+        "kind": "systematic",
+        "representation": "symmetric",
+        "column": "center_syst"
+      }
+    ],
+    "ancillary": [
+      {
+        "label": "Reported wavenumber fit value",
+        "column": "center_wavenumber",
+        "unit": "cm^-1"
+      },
+      {
+        "label": "Wavenumber statistical uncertainty",
+        "column": "center_wavenumber_stat",
+        "unit": "cm^-1",
+        "uncertainty": true
+      },
+      {
+        "label": "Wavenumber systematic uncertainty",
+        "column": "center_wavenumber_syst",
+        "unit": "cm^-1",
+        "uncertainty": true
+      }
+    ],
+    "provenance": {
+      "summary": "Final journal article’s numerical Gaussian fit result. Both the original wavenumber value and the authors’ wavelength equivalent are transcribed."
+    },
+    "notes": ["The errors in wavelength and wavenumber describe the same fit."]
+  },
+  {
+    "id": "xenon-vuv-scintillation-fwhm-fujii",
+    "title": "Liquid xenon VUV scintillation band FWHM (Fujii et al.)",
+    "medium": "xenon",
+    "phase": "liquid",
+    "property": "scintillation-band-fwhm",
+    "origin": "experimental",
+    "references": ["fujii-xenon-spectrum-2015"],
+    "variables": [],
+    "dependent": {
+      "unit": "nm",
+      "column": "fwhm"
+    },
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/xenon-vuv-scintillation-band-fujii.csv"
+    },
+    "conventions": {
+      "excitation": "Cobalt-60 gamma rays (1.17 and 1.33 MeV)",
+      "spectrum": "Liquid xenon VUV emission band",
+      "spectral-estimator": "Gaussian fit in wavenumber, with published wavelength equivalents"
+    },
+    "uncertainties": [
+      {
+        "kind": "statistical",
+        "representation": "symmetric",
+        "column": "fwhm_stat"
+      },
+      {
+        "kind": "systematic",
+        "representation": "symmetric",
+        "column": "fwhm_syst"
+      }
+    ],
+    "ancillary": [
+      {
+        "label": "Reported wavenumber fit value",
+        "column": "fwhm_wavenumber",
+        "unit": "cm^-1"
+      },
+      {
+        "label": "Wavenumber statistical uncertainty",
+        "column": "fwhm_wavenumber_stat",
+        "unit": "cm^-1",
+        "uncertainty": true
+      },
+      {
+        "label": "Wavenumber systematic uncertainty",
+        "column": "fwhm_wavenumber_syst",
+        "unit": "cm^-1",
+        "uncertainty": true
+      }
+    ],
+    "provenance": {
+      "summary": "Final journal article’s numerical Gaussian fit result. Both the original wavenumber value and the authors’ wavelength equivalent are transcribed."
+    },
+    "notes": ["The errors in wavelength and wavenumber describe the same fit."]
+  }
+]
