@@ -1,0 +1,80 @@
+[
+  {
+    "id": "nist-isotopic-compositions",
+    "title": "Atomic Weights and Isotopic Compositions for All Elements",
+    "kind": "website",
+    "authors": ["National Institute of Standards and Technology"],
+    "url": "https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ascii=html"
+  },
+  {
+    "id": "balibar-helium-phase-diagram-2013",
+    "title": "Wetting by solid helium, a model system",
+    "authors": ["S. Balibar"],
+    "year": 2013,
+    "kind": "article",
+    "doi": "10.1016/j.crhy.2013.06.002",
+    "url": "https://comptes-rendus.academie-sciences.fr/physique/articles/10.1016/j.crhy.2013.06.002/",
+    "publication": "C. R. Physique 14, 531–541"
+  },
+  {
+    "id": "ortiz-vega-helium-eos-2023",
+    "title": "An Equation of State for the Thermodynamic Properties of Helium",
+    "authors": [
+      "D. Ortiz Vega",
+      "K. Hall",
+      "J. Holste",
+      "A. Harvey",
+      "E. Lemmon"
+    ],
+    "year": 2023,
+    "kind": "report",
+    "doi": "10.6028/NIST.IR.8474",
+    "url": "https://nvlpubs.nist.gov/nistpubs/ir/2023/NIST.IR.8474.pdf#page=8",
+    "publication": "NIST IR 8474"
+  },
+  {
+    "id": "nist-neon-web-thermo-tables",
+    "title": "Neon — NIST/TRC Web Thermo Tables",
+    "authors": ["National Institute of Standards and Technology"],
+    "kind": "website",
+    "url": "https://wtt-pro.nist.gov/wtt-pro/index.html?cmp=neon"
+  },
+  {
+    "id": "ashrae-cryogenics",
+    "title": "Cryogenics — ASHRAE Handbook",
+    "authors": ["ASHRAE"],
+    "year": 2018,
+    "kind": "website",
+    "url": "https://handbook.ashrae.org/Handbooks/R18/SI/R18_Ch47/r18_ch47_si.aspx"
+  },
+  {
+    "id": "lemmon-span-2006",
+    "title": "Short Fundamental Equations of State for 20 Industrial Fluids",
+    "authors": ["E. W. Lemmon", "R. Span"],
+    "year": 2006,
+    "kind": "article",
+    "doi": "10.1021/je050186n",
+    "publication": "J. Chem. Eng. Data 51, 785–850"
+  },
+  {
+    "id": "nist-argon-phase-change",
+    "title": "Argon phase change data — NIST Chemistry WebBook",
+    "kind": "website",
+    "authors": ["National Institute of Standards and Technology"],
+    "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7440371&Mask=4"
+  },
+  {
+    "id": "nist-krypton-phase-change",
+    "title": "Krypton phase change data — NIST Chemistry WebBook",
+    "kind": "website",
+    "authors": ["National Institute of Standards and Technology"],
+    "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7439909&Mask=4"
+  },
+  {
+    "id": "nist-xenon-phase-change",
+    "title": "Xenon phase change data — NIST Chemistry WebBook",
+    "kind": "website",
+    "authors": ["National Institute of Standards and Technology"],
+    "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7440633&Mask=4"
+  }
+]

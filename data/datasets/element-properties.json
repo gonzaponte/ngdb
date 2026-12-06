@@ -1,0 +1,888 @@
+[
+  {
+    "id": "helium-natural-isotopic-abundance",
+    "title": "Helium natural isotopic abundance",
+    "medium": "helium",
+    "phase": null,
+    "property": "isotopic-abundance",
+    "origin": "compiled",
+    "references": ["nist-isotopic-compositions"],
+    "variables": [
+      {
+        "id": "A",
+        "quantity": "isotope-mass-number",
+        "unit": "fraction",
+        "column": "mass_number"
+      }
+    ],
+    "dependent": {
+      "unit": "fraction",
+      "column": "abundance"
+    },
+    "uncertainties": [
+      {
+        "kind": "unspecified",
+        "representation": "symmetric",
+        "column": "abundance_uncertainty"
+      }
+    ],
+    "ancillary": [
+      {
+        "label": "Relative atomic mass",
+        "unit": "fraction",
+        "column": "relative_atomic_mass"
+      },
+      {
+        "label": "Relative atomic mass uncertainty",
+        "unit": "fraction",
+        "column": "mass_uncertainty",
+        "uncertainty": true
+      }
+    ],
+    "conventions": {
+      "composition": "NIST representative isotopic composition by amount fraction"
+    },
+    "provenance": {
+      "summary": "NIST Atomic Weights and Isotopic Compositions. Parenthesized uncertainties have been expanded using the place value of the last reported digit.",
+      "dataUrl": "https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ele=He"
+    },
+    "notes": ["Natural isotopic composition can vary with sample origin."],
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/helium-natural-isotopic-abundance.csv"
+    }
+  },
+  {
+    "id": "neon-natural-isotopic-abundance",
+    "title": "Neon natural isotopic abundance",
+    "medium": "neon",
+    "phase": null,
+    "property": "isotopic-abundance",
+    "origin": "compiled",
+    "references": ["nist-isotopic-compositions"],
+    "variables": [
+      {
+        "id": "A",
+        "quantity": "isotope-mass-number",
+        "unit": "fraction",
+        "column": "mass_number"
+      }
+    ],
+    "dependent": {
+      "unit": "fraction",
+      "column": "abundance"
+    },
+    "uncertainties": [
+      {
+        "kind": "unspecified",
+        "representation": "symmetric",
+        "column": "abundance_uncertainty"
+      }
+    ],
+    "ancillary": [
+      {
+        "label": "Relative atomic mass",
+        "unit": "fraction",
+        "column": "relative_atomic_mass"
+      },
+      {
+        "label": "Relative atomic mass uncertainty",
+        "unit": "fraction",
+        "column": "mass_uncertainty",
+        "uncertainty": true
+      }
+    ],
+    "conventions": {
+      "composition": "NIST representative isotopic composition by amount fraction"
+    },
+    "provenance": {
+      "summary": "NIST Atomic Weights and Isotopic Compositions. Parenthesized uncertainties have been expanded using the place value of the last reported digit.",
+      "dataUrl": "https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ele=Ne"
+    },
+    "notes": ["Natural isotopic composition can vary with sample origin."],
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/neon-natural-isotopic-abundance.csv"
+    }
+  },
+  {
+    "id": "argon-natural-isotopic-abundance",
+    "title": "Argon natural isotopic abundance",
+    "medium": "argon",
+    "phase": null,
+    "property": "isotopic-abundance",
+    "origin": "compiled",
+    "references": ["nist-isotopic-compositions"],
+    "variables": [
+      {
+        "id": "A",
+        "quantity": "isotope-mass-number",
+        "unit": "fraction",
+        "column": "mass_number"
+      }
+    ],
+    "dependent": {
+      "unit": "fraction",
+      "column": "abundance"
+    },
+    "uncertainties": [
+      {
+        "kind": "unspecified",
+        "representation": "symmetric",
+        "column": "abundance_uncertainty"
+      }
+    ],
+    "ancillary": [
+      {
+        "label": "Relative atomic mass",
+        "unit": "fraction",
+        "column": "relative_atomic_mass"
+      },
+      {
+        "label": "Relative atomic mass uncertainty",
+        "unit": "fraction",
+        "column": "mass_uncertainty",
+        "uncertainty": true
+      }
+    ],
+    "conventions": {
+      "composition": "NIST representative isotopic composition by amount fraction"
+    },
+    "provenance": {
+      "summary": "NIST Atomic Weights and Isotopic Compositions. Parenthesized uncertainties have been expanded using the place value of the last reported digit.",
+      "dataUrl": "https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ele=Ar"
+    },
+    "notes": ["Natural isotopic composition can vary with sample origin."],
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/argon-natural-isotopic-abundance.csv"
+    }
+  },
+  {
+    "id": "krypton-natural-isotopic-abundance",
+    "title": "Krypton natural isotopic abundance",
+    "medium": "krypton",
+    "phase": null,
+    "property": "isotopic-abundance",
+    "origin": "compiled",
+    "references": ["nist-isotopic-compositions"],
+    "variables": [
+      {
+        "id": "A",
+        "quantity": "isotope-mass-number",
+        "unit": "fraction",
+        "column": "mass_number"
+      }
+    ],
+    "dependent": {
+      "unit": "fraction",
+      "column": "abundance"
+    },
+    "uncertainties": [
+      {
+        "kind": "unspecified",
+        "representation": "symmetric",
+        "column": "abundance_uncertainty"
+      }
+    ],
+    "ancillary": [
+      {
+        "label": "Relative atomic mass",
+        "unit": "fraction",
+        "column": "relative_atomic_mass"
+      },
+      {
+        "label": "Relative atomic mass uncertainty",
+        "unit": "fraction",
+        "column": "mass_uncertainty",
+        "uncertainty": true
+      }
+    ],
+    "conventions": {
+      "composition": "NIST representative isotopic composition by amount fraction"
+    },
+    "provenance": {
+      "summary": "NIST Atomic Weights and Isotopic Compositions. Parenthesized uncertainties have been expanded using the place value of the last reported digit.",
+      "dataUrl": "https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ele=Kr"
+    },
+    "notes": ["Natural isotopic composition can vary with sample origin."],
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/krypton-natural-isotopic-abundance.csv"
+    }
+  },
+  {
+    "id": "xenon-natural-isotopic-abundance",
+    "title": "Xenon natural isotopic abundance",
+    "medium": "xenon",
+    "phase": null,
+    "property": "isotopic-abundance",
+    "origin": "compiled",
+    "references": ["nist-isotopic-compositions"],
+    "variables": [
+      {
+        "id": "A",
+        "quantity": "isotope-mass-number",
+        "unit": "fraction",
+        "column": "mass_number"
+      }
+    ],
+    "dependent": {
+      "unit": "fraction",
+      "column": "abundance"
+    },
+    "uncertainties": [
+      {
+        "kind": "unspecified",
+        "representation": "symmetric",
+        "column": "abundance_uncertainty"
+      }
+    ],
+    "ancillary": [
+      {
+        "label": "Relative atomic mass",
+        "unit": "fraction",
+        "column": "relative_atomic_mass"
+      },
+      {
+        "label": "Relative atomic mass uncertainty",
+        "unit": "fraction",
+        "column": "mass_uncertainty",
+        "uncertainty": true
+      }
+    ],
+    "conventions": {
+      "composition": "NIST representative isotopic composition by amount fraction"
+    },
+    "provenance": {
+      "summary": "NIST Atomic Weights and Isotopic Compositions. Parenthesized uncertainties have been expanded using the place value of the last reported digit.",
+      "dataUrl": "https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ele=Xe"
+    },
+    "notes": ["Natural isotopic composition can vary with sample origin."],
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/xenon-natural-isotopic-abundance.csv"
+    }
+  },
+  {
+    "id": "helium-normal-boiling-temperature",
+    "title": "Helium normal boiling temperature",
+    "medium": "helium",
+    "phase": null,
+    "property": "normal-boiling-temperature",
+    "origin": "compiled",
+    "references": ["ortiz-vega-helium-eos-2023"],
+    "variables": [],
+    "dependent": {
+      "unit": "K",
+      "column": "normal_boiling_temperature"
+    },
+    "provenance": {
+      "summary": "Table 1 of Ortiz Vega et al. for helium-4."
+    },
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/helium-characteristic-thermodynamic-values.csv"
+    },
+    "phaseCoverage": ["gas", "liquid"],
+    "conditions": [
+      {
+        "quantity": "pressure",
+        "unit": "kPa",
+        "value": 101.325
+      }
+    ]
+  },
+  {
+    "id": "helium-critical-temperature",
+    "title": "Helium critical temperature",
+    "medium": "helium",
+    "phase": null,
+    "property": "critical-temperature",
+    "origin": "compiled",
+    "references": ["ortiz-vega-helium-eos-2023"],
+    "variables": [],
+    "dependent": {
+      "unit": "K",
+      "column": "critical_temperature"
+    },
+    "provenance": {
+      "summary": "Table 1 of Ortiz Vega et al. for helium-4."
+    },
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/helium-characteristic-thermodynamic-values.csv"
+    }
+  },
+  {
+    "id": "helium-critical-pressure",
+    "title": "Helium critical pressure",
+    "medium": "helium",
+    "phase": null,
+    "property": "critical-pressure",
+    "origin": "compiled",
+    "references": ["ortiz-vega-helium-eos-2023"],
+    "variables": [],
+    "dependent": {
+      "unit": "MPa",
+      "column": "critical_pressure"
+    },
+    "provenance": {
+      "summary": "Table 1 of Ortiz Vega et al. for helium-4."
+    },
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/helium-characteristic-thermodynamic-values.csv"
+    }
+  },
+  {
+    "id": "neon-triple-point-pressure",
+    "title": "Neon triple-point pressure",
+    "medium": "neon",
+    "phase": null,
+    "property": "triple-point-pressure",
+    "origin": "compiled",
+    "references": ["nist-neon-phase-change", "ancsin-1978"],
+    "variables": [],
+    "dependent": {
+      "unit": "bar",
+      "column": "triple_point_pressure"
+    },
+    "provenance": {
+      "summary": "Ancsin’s value as reported by NIST TRC."
+    },
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/neon-characteristic-thermodynamic-values.csv"
+    },
+    "phaseCoverage": ["gas", "liquid", "solid"],
+    "uncertainties": [
+      {
+        "kind": "unspecified",
+        "representation": "symmetric",
+        "column": "triple_point_pressure_error",
+        "notes": "Uncertainty assigned by NIST TRC."
+      }
+    ]
+  },
+  {
+    "id": "neon-normal-boiling-temperature",
+    "title": "Neon normal boiling temperature",
+    "medium": "neon",
+    "phase": null,
+    "property": "normal-boiling-temperature",
+    "origin": "compiled",
+    "references": ["ashrae-cryogenics"],
+    "variables": [],
+    "dependent": {
+      "unit": "K",
+      "column": "normal_boiling_temperature"
+    },
+    "provenance": {
+      "summary": "Normal boiling temperature from Table 1 of the ASHRAE Handbook cryogenics chapter."
+    },
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/neon-characteristic-thermodynamic-values.csv"
+    },
+    "phaseCoverage": ["gas", "liquid"],
+    "conditions": [
+      {
+        "quantity": "pressure",
+        "unit": "kPa",
+        "value": 101.325
+      }
+    ]
+  },
+  {
+    "id": "neon-critical-temperature",
+    "title": "Neon critical temperature",
+    "medium": "neon",
+    "phase": null,
+    "property": "critical-temperature",
+    "origin": "compiled",
+    "references": ["nist-neon-web-thermo-tables"],
+    "variables": [],
+    "dependent": {
+      "unit": "K",
+      "column": "critical_temperature"
+    },
+    "provenance": {
+      "summary": "Upper temperature endpoint of the liquid–vapor equilibrium table."
+    },
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/neon-characteristic-thermodynamic-values.csv"
+    }
+  },
+  {
+    "id": "neon-critical-pressure",
+    "title": "Neon critical pressure",
+    "medium": "neon",
+    "phase": null,
+    "property": "critical-pressure",
+    "origin": "compiled",
+    "references": ["nist-neon-web-thermo-tables"],
+    "variables": [],
+    "dependent": {
+      "unit": "kPa",
+      "column": "critical_pressure"
+    },
+    "provenance": {
+      "summary": "Upper pressure endpoint of the boiling-temperature table."
+    },
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/neon-characteristic-thermodynamic-values.csv"
+    }
+  },
+  {
+    "id": "argon-triple-point-temperature",
+    "title": "Argon triple-point temperature",
+    "medium": "argon",
+    "phase": null,
+    "property": "triple-point-temperature",
+    "origin": "compiled",
+    "references": ["nist-argon-phase-change"],
+    "variables": [],
+    "dependent": {
+      "unit": "K",
+      "column": "triple_point_temperature"
+    },
+    "provenance": {
+      "summary": "Gosman, McCarty et al. (1969), as reported by NIST TRC."
+    },
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/argon-characteristic-thermodynamic-values.csv"
+    },
+    "phaseCoverage": ["gas", "liquid", "solid"],
+    "uncertainties": [
+      {
+        "kind": "unspecified",
+        "representation": "symmetric",
+        "column": "triple_point_temperature_error",
+        "notes": "Uncertainty assigned by NIST TRC."
+      }
+    ]
+  },
+  {
+    "id": "argon-triple-point-pressure",
+    "title": "Argon triple-point pressure",
+    "medium": "argon",
+    "phase": null,
+    "property": "triple-point-pressure",
+    "origin": "compiled",
+    "references": ["nist-argon-phase-change"],
+    "variables": [],
+    "dependent": {
+      "unit": "bar",
+      "column": "triple_point_pressure"
+    },
+    "provenance": {
+      "summary": "Gosman, McCarty et al. (1969), as reported by NIST TRC."
+    },
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/argon-characteristic-thermodynamic-values.csv"
+    },
+    "phaseCoverage": ["gas", "liquid", "solid"],
+    "uncertainties": [
+      {
+        "kind": "unspecified",
+        "representation": "symmetric",
+        "column": "triple_point_pressure_error",
+        "notes": "Uncertainty assigned by NIST TRC."
+      }
+    ]
+  },
+  {
+    "id": "argon-normal-boiling-temperature",
+    "title": "Argon normal boiling temperature",
+    "medium": "argon",
+    "phase": null,
+    "property": "normal-boiling-temperature",
+    "origin": "compiled",
+    "references": ["nist-argon-phase-change"],
+    "variables": [],
+    "dependent": {
+      "unit": "K",
+      "column": "normal_boiling_temperature"
+    },
+    "provenance": {
+      "summary": "Gosman, McCarty et al. (1969), as reported by NIST TRC."
+    },
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/argon-characteristic-thermodynamic-values.csv"
+    },
+    "phaseCoverage": ["gas", "liquid"],
+    "conditions": [
+      {
+        "quantity": "pressure",
+        "unit": "kPa",
+        "value": 101.325
+      }
+    ],
+    "uncertainties": [
+      {
+        "kind": "unspecified",
+        "representation": "symmetric",
+        "column": "normal_boiling_temperature_error",
+        "notes": "Uncertainty assigned by NIST TRC."
+      }
+    ]
+  },
+  {
+    "id": "argon-critical-temperature",
+    "title": "Argon critical temperature",
+    "medium": "argon",
+    "phase": null,
+    "property": "critical-temperature",
+    "origin": "compiled",
+    "references": ["nist-argon-phase-change", "mccain-ziegler-1967"],
+    "variables": [],
+    "dependent": {
+      "unit": "K",
+      "column": "critical_temperature"
+    },
+    "provenance": {
+      "summary": "McCain and Ziegler (1967), as reported by NIST TRC."
+    },
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/argon-characteristic-thermodynamic-values.csv"
+    },
+    "uncertainties": [
+      {
+        "kind": "unspecified",
+        "representation": "symmetric",
+        "column": "critical_temperature_error",
+        "notes": "Uncertainty assigned by NIST TRC."
+      }
+    ]
+  },
+  {
+    "id": "argon-critical-pressure",
+    "title": "Argon critical pressure",
+    "medium": "argon",
+    "phase": null,
+    "property": "critical-pressure",
+    "origin": "compiled",
+    "references": ["nist-argon-phase-change", "mccain-ziegler-1967"],
+    "variables": [],
+    "dependent": {
+      "unit": "bar",
+      "column": "critical_pressure"
+    },
+    "provenance": {
+      "summary": "McCain and Ziegler (1967), as reported by NIST TRC."
+    },
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/argon-characteristic-thermodynamic-values.csv"
+    },
+    "uncertainties": [
+      {
+        "kind": "unspecified",
+        "representation": "symmetric",
+        "column": "critical_pressure_error",
+        "notes": "Uncertainty assigned by NIST TRC."
+      }
+    ]
+  },
+  {
+    "id": "krypton-triple-point-temperature",
+    "title": "Krypton triple-point temperature",
+    "medium": "krypton",
+    "phase": null,
+    "property": "triple-point-temperature",
+    "origin": "compiled",
+    "references": ["nist-krypton-phase-change"],
+    "variables": [],
+    "dependent": {
+      "unit": "K",
+      "column": "triple_point_temperature"
+    },
+    "provenance": {
+      "summary": "Ziegler, Yarbrough et al. (1964), as reported by NIST TRC."
+    },
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/krypton-characteristic-thermodynamic-values.csv"
+    },
+    "phaseCoverage": ["gas", "liquid", "solid"],
+    "uncertainties": [
+      {
+        "kind": "unspecified",
+        "representation": "symmetric",
+        "column": "triple_point_temperature_error",
+        "notes": "Uncertainty assigned by NIST TRC."
+      }
+    ]
+  },
+  {
+    "id": "krypton-triple-point-pressure",
+    "title": "Krypton triple-point pressure",
+    "medium": "krypton",
+    "phase": null,
+    "property": "triple-point-pressure",
+    "origin": "compiled",
+    "references": ["nist-krypton-phase-change"],
+    "variables": [],
+    "dependent": {
+      "unit": "bar",
+      "column": "triple_point_pressure"
+    },
+    "provenance": {
+      "summary": "Ziegler, Yarbrough et al. (1964), as reported by NIST TRC."
+    },
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/krypton-characteristic-thermodynamic-values.csv"
+    },
+    "phaseCoverage": ["gas", "liquid", "solid"],
+    "uncertainties": [
+      {
+        "kind": "unspecified",
+        "representation": "symmetric",
+        "column": "triple_point_pressure_error",
+        "notes": "Uncertainty assigned by NIST TRC."
+      }
+    ]
+  },
+  {
+    "id": "krypton-normal-boiling-temperature",
+    "title": "Krypton normal boiling temperature",
+    "medium": "krypton",
+    "phase": null,
+    "property": "normal-boiling-temperature",
+    "origin": "compiled",
+    "references": ["nist-krypton-phase-change"],
+    "variables": [],
+    "dependent": {
+      "unit": "K",
+      "column": "normal_boiling_temperature"
+    },
+    "provenance": {
+      "summary": "Ziegler, Yarbrough et al. (1964), as reported by NIST TRC."
+    },
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/krypton-characteristic-thermodynamic-values.csv"
+    },
+    "phaseCoverage": ["gas", "liquid"],
+    "conditions": [
+      {
+        "quantity": "pressure",
+        "unit": "kPa",
+        "value": 101.325
+      }
+    ],
+    "uncertainties": [
+      {
+        "kind": "unspecified",
+        "representation": "symmetric",
+        "column": "normal_boiling_temperature_error",
+        "notes": "Uncertainty assigned by NIST TRC."
+      }
+    ]
+  },
+  {
+    "id": "krypton-critical-temperature",
+    "title": "Krypton critical temperature",
+    "medium": "krypton",
+    "phase": null,
+    "property": "critical-temperature",
+    "origin": "compiled",
+    "references": ["nist-krypton-phase-change"],
+    "variables": [],
+    "dependent": {
+      "unit": "K",
+      "column": "critical_temperature"
+    },
+    "provenance": {
+      "summary": "Theeuwes and Bearman (1970), as reported by NIST TRC."
+    },
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/krypton-characteristic-thermodynamic-values.csv"
+    },
+    "uncertainties": [
+      {
+        "kind": "unspecified",
+        "representation": "symmetric",
+        "column": "critical_temperature_error",
+        "notes": "Uncertainty assigned by NIST TRC."
+      }
+    ]
+  },
+  {
+    "id": "krypton-critical-pressure",
+    "title": "Krypton critical pressure",
+    "medium": "krypton",
+    "phase": null,
+    "property": "critical-pressure",
+    "origin": "compiled",
+    "references": ["nist-krypton-phase-change"],
+    "variables": [],
+    "dependent": {
+      "unit": "bar",
+      "column": "critical_pressure"
+    },
+    "provenance": {
+      "summary": "Theeuwes and Bearman (1970), as reported by NIST TRC."
+    },
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/krypton-characteristic-thermodynamic-values.csv"
+    },
+    "uncertainties": [
+      {
+        "kind": "unspecified",
+        "representation": "symmetric",
+        "column": "critical_pressure_error",
+        "notes": "Uncertainty assigned by NIST TRC."
+      }
+    ]
+  },
+  {
+    "id": "xenon-triple-point-temperature",
+    "title": "Xenon triple-point temperature",
+    "medium": "xenon",
+    "phase": null,
+    "property": "triple-point-temperature",
+    "origin": "compiled",
+    "references": ["nist-xenon-phase-change"],
+    "variables": [],
+    "dependent": {
+      "unit": "K",
+      "column": "triple_point_temperature"
+    },
+    "provenance": {
+      "summary": "Ziegler, Mullins et al. (1966), as reported by NIST TRC."
+    },
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/xenon-characteristic-thermodynamic-values.csv"
+    },
+    "phaseCoverage": ["gas", "liquid", "solid"],
+    "uncertainties": [
+      {
+        "kind": "unspecified",
+        "representation": "symmetric",
+        "column": "triple_point_temperature_error",
+        "notes": "Uncertainty assigned by NIST TRC."
+      }
+    ]
+  },
+  {
+    "id": "xenon-triple-point-pressure",
+    "title": "Xenon triple-point pressure",
+    "medium": "xenon",
+    "phase": null,
+    "property": "triple-point-pressure",
+    "origin": "compiled",
+    "references": ["nist-xenon-phase-change"],
+    "variables": [],
+    "dependent": {
+      "unit": "bar",
+      "column": "triple_point_pressure"
+    },
+    "provenance": {
+      "summary": "Ziegler, Mullins et al. (1966), as reported by NIST TRC."
+    },
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/xenon-characteristic-thermodynamic-values.csv"
+    },
+    "phaseCoverage": ["gas", "liquid", "solid"],
+    "uncertainties": [
+      {
+        "kind": "unspecified",
+        "representation": "symmetric",
+        "column": "triple_point_pressure_error",
+        "notes": "Uncertainty assigned by NIST TRC."
+      }
+    ]
+  },
+  {
+    "id": "xenon-normal-boiling-temperature",
+    "title": "Xenon normal boiling temperature",
+    "medium": "xenon",
+    "phase": null,
+    "property": "normal-boiling-temperature",
+    "origin": "compiled",
+    "references": ["nist-xenon-phase-change"],
+    "variables": [],
+    "dependent": {
+      "unit": "K",
+      "column": "normal_boiling_temperature"
+    },
+    "provenance": {
+      "summary": "Ziegler, Mullins et al. (1966), as reported by NIST TRC."
+    },
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/xenon-characteristic-thermodynamic-values.csv"
+    },
+    "phaseCoverage": ["gas", "liquid"],
+    "conditions": [
+      {
+        "quantity": "pressure",
+        "unit": "kPa",
+        "value": 101.325
+      }
+    ],
+    "uncertainties": [
+      {
+        "kind": "unspecified",
+        "representation": "symmetric",
+        "column": "normal_boiling_temperature_error",
+        "notes": "Uncertainty assigned by NIST TRC."
+      }
+    ]
+  },
+  {
+    "id": "xenon-critical-temperature",
+    "title": "Xenon critical temperature",
+    "medium": "xenon",
+    "phase": null,
+    "property": "critical-temperature",
+    "origin": "compiled",
+    "references": ["lemmon-span-2006"],
+    "variables": [],
+    "dependent": {
+      "unit": "K",
+      "column": "critical_temperature"
+    },
+    "provenance": {
+      "summary": "Table 1 of the reference equation of state."
+    },
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/xenon-characteristic-thermodynamic-values.csv"
+    }
+  },
+  {
+    "id": "xenon-critical-pressure",
+    "title": "Xenon critical pressure",
+    "medium": "xenon",
+    "phase": null,
+    "property": "critical-pressure",
+    "origin": "compiled",
+    "references": ["lemmon-span-2006"],
+    "variables": [],
+    "dependent": {
+      "unit": "MPa",
+      "column": "critical_pressure"
+    },
+    "provenance": {
+      "summary": "Calculated with the equation of state at the critical temperature and density in Table 1."
+    },
+    "storage": {
+      "format": "csv",
+      "path": "datasets/files/xenon-characteristic-thermodynamic-values.csv"
+    }
+  }
+]

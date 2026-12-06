@@ -352,6 +352,7 @@
     "storage": {
       "format": "csv",
       "path": "datasets/files/neon-triple-point-ancsin.csv"
-    }
+    },
+    "phaseCoverage": ["gas", "liquid", "solid"]
   }
 ]

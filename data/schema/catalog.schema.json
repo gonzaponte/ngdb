@@ -121,6 +121,22 @@
         "symbol": {
           "type": "string",
           "minLength": 1
+        },
+        "atomicNumber": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "thermodynamicNote": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["text", "reference"],
+          "properties": {
+            "text": { "type": "string", "minLength": 1 },
+            "reference": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+            }
+          }
         }
       }
     },

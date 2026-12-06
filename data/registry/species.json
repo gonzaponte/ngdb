@@ -2,26 +2,35 @@
   {
     "id": "helium",
     "name": "Helium",
-    "symbol": "He"
+    "symbol": "He",
+    "atomicNumber": 2,
+    "thermodynamicNote": {
+      "text": "Helium-4 has no solid–liquid–vapor triple point. Solid helium forms only under pressure.",
+      "reference": "balibar-helium-phase-diagram-2013"
+    }
   },
   {
     "id": "neon",
     "name": "Neon",
-    "symbol": "Ne"
+    "symbol": "Ne",
+    "atomicNumber": 10
   },
   {
     "id": "argon",
     "name": "Argon",
-    "symbol": "Ar"
+    "symbol": "Ar",
+    "atomicNumber": 18
   },
   {
     "id": "krypton",
     "name": "Krypton",
-    "symbol": "Kr"
+    "symbol": "Kr",
+    "atomicNumber": 36
   },
   {
     "id": "xenon",
     "name": "Xenon",
-    "symbol": "Xe"
+    "symbol": "Xe",
+    "atomicNumber": 54
   }
 ]

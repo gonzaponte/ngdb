@@ -303,5 +303,40 @@
     "category": "scintillation",
     "description": "Number-density-reduced field at the zero-yield intercept of the stated electroluminescence fit.",
     "conventionFields": ["threshold-method"]
+  },
+  {
+    "id": "isotopic-abundance",
+    "name": "Natural isotopic abundance",
+    "unit": "fraction",
+    "category": "material",
+    "description": "Representative amount fraction of an isotope in naturally occurring samples of the element."
+  },
+  {
+    "id": "normal-boiling-temperature",
+    "name": "Normal boiling temperature",
+    "unit": "K",
+    "category": "thermodynamics",
+    "description": "Liquid–vapor equilibrium temperature at 101.325 kPa."
+  },
+  {
+    "id": "triple-point-pressure",
+    "name": "Triple-point pressure",
+    "unit": "Pa",
+    "category": "thermodynamics",
+    "description": "Pressure at solid, liquid, and vapor coexistence."
+  },
+  {
+    "id": "critical-temperature",
+    "name": "Critical temperature",
+    "unit": "K",
+    "category": "thermodynamics",
+    "description": "Temperature at the end of the liquid–vapor coexistence curve."
+  },
+  {
+    "id": "critical-pressure",
+    "name": "Critical pressure",
+    "unit": "Pa",
+    "category": "thermodynamics",
+    "description": "Pressure at the end of the liquid–vapor coexistence curve."
   }
 ]

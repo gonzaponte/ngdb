@@ -1,0 +1,2 @@
+triple_point_temperature,triple_point_temperature_error,triple_point_pressure,triple_point_pressure_error,normal_boiling_temperature,normal_boiling_temperature_error,critical_temperature,critical_temperature_error,critical_pressure,critical_pressure_error
+83.8,0.05,0.689,0.0001,87.28,0.02,150.65,0.03,48.5549,0.0709

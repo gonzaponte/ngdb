@@ -90,5 +90,12 @@
     "name": "Electronic recoil energy",
     "unit": "keV",
     "description": "Deposited energy on the electronic recoil energy scale."
+  },
+  {
+    "id": "isotope-mass-number",
+    "name": "Isotope mass number",
+    "symbol": "A",
+    "unit": "fraction",
+    "description": "Number of protons and neutrons in the isotope's nucleus."
   }
 ]

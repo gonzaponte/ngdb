@@ -133,6 +133,8 @@ export async function validateCatalog(catalog, sources, readNumbers) {
   }
   async function checkRecord(collection, record, warn) {
     if (record.unit) checkUnits(record.unit);
+    if (collection === "species" && record.thermodynamicNote)
+      requireRecord("references", record.thermodynamicNote.reference);
     if (record.parent) checkHierarchy(collection, record);
     if (collection === "properties")
       requireRecord("categories", record.category);
