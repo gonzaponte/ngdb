@@ -13,9 +13,18 @@ import {
 } from "../scientific/composition.js";
 import { mountWorkbench } from "../comparison/workbench.js";
 import { plotAxes } from "../comparison/config.js";
+import { recordPhaseGroup } from "../scientific/catalog.js";
+import { elementOverview } from "./element-overview.js";
 
 const records = [...catalog.datasets, ...catalog.models];
 const phases = ["gas", "liquid", "solid"];
+const phaseGroups = [
+  ["gas", "Gas"],
+  ["liquid", "Liquid"],
+  ["solid", "Solid"],
+  ["mixed", "Mixed phases"],
+  [null, "Phase unspecified"],
+];
 
 function searchable(label, content, choices) {
   const search = el("input", { type: "search", placeholder: label });
@@ -358,12 +367,12 @@ function composition(content) {
   ];
 }
 
-function filterRecords(items, label, options, getKey) {
-  const filter = select([["", "All"], ...options], "");
-  const listing = el("div", {}, recordList(items));
+function filterRecords(items, label, options, getKey, render = recordList) {
+  const filter = select([["", "All"], ...options], "", { "aria-label": label });
+  const listing = el("div", {}, render(items));
   filter.addEventListener("change", () => {
     listing.replaceChildren(
-      recordList(
+      render(
         filter.value
           ? items.filter((item) => getKey(item) === filter.value)
           : items,
@@ -371,6 +380,27 @@ function filterRecords(items, label, options, getKey) {
     );
   });
   return [field(label, filter), listing];
+}
+
+function recordsByPhase(items) {
+  if (!items.length) return recordList(items);
+  return el(
+    "div",
+    { class: "phase-groups" },
+    phaseGroups.map(([phase, label]) => {
+      const matches = items.filter(
+        (record) => recordPhaseGroup(record) === phase,
+      );
+      return matches.length
+        ? el(
+            "section",
+            {},
+            el("h3", {}, label),
+            recordList(matches, { groupedByPhase: true }),
+          )
+        : null;
+    }),
+  );
 }
 
 function embedded(items, params) {
@@ -387,8 +417,13 @@ function embedded(items, params) {
 }
 
 export function mediumPage(item, params) {
-  const items = records.filter((record) => record.medium === item.id);
+  const mediumRecords = records.filter((record) => record.medium === item.id);
   const family = item.family && index.families.get(item.family);
+  const species = !family && index.species.get(item.id);
+  const overview = species && elementOverview(species, mediumRecords);
+  const items = overview
+    ? mediumRecords.filter((record) => !overview.records.has(record))
+    : mediumRecords;
   const properties = [...new Set(items.map((item) => item.property))].map(
     (id) => index.properties.get(id),
   );
@@ -399,30 +434,33 @@ export function mediumPage(item, params) {
       item.name,
       item.description,
     ),
-    el(
-      "section",
-      { class: "panel" },
-      el("h2", {}, "Composition"),
-      el("div", { class: "badges" }, item.phases.map(badge)),
-      ...composition(item.composition),
-      Object.entries(item.phaseCompositions ?? {}).map(([phase, content]) =>
-        el(
+    overview
+      ? overview.section
+      : el(
           "section",
-          {},
-          el("h3", {}, `${phase} composition`),
-          ...composition(content),
+          { class: "panel" },
+          el("h2", {}, "Composition"),
+          el("div", { class: "badges" }, item.phases.map(badge)),
+          ...composition(item.composition),
+          Object.entries(item.phaseCompositions ?? {}).map(([phase, content]) =>
+            el(
+              "section",
+              {},
+              el("h3", {}, `${phase} composition`),
+              ...composition(content),
+            ),
+          ),
         ),
-      ),
-    ),
     el(
       "section",
       { class: "section" },
-      el("h2", {}, "Datasets and models"),
+      el("h2", {}, "Datasets and models by phase"),
       ...filterRecords(
         items,
         "Property",
         properties.map(({ id, name }) => [id, name]),
         (item) => item.property,
+        recordsByPhase,
       ),
     ),
     embedded(items, params),

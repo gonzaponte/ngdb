@@ -98,7 +98,8 @@ main:focus {
 }
 h1,
 h2,
-h3 {
+h3,
+h4 {
   line-height: 1.12;
   color: var(--ink);
   margin: 0 0 0.65rem;
@@ -111,7 +112,8 @@ h2 {
   font-size: clamp(1.4rem, 3vw, 1.85rem);
   letter-spacing: -0.027em;
 }
-h3 {
+h3,
+h4 {
   font-size: 1.1rem;
 }
 p {
@@ -230,6 +232,33 @@ p {
 .panel,
 .empty {
   padding: clamp(0.85rem, 3vw, 1.3rem);
+}
+.element-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: 1.5rem 2rem;
+  margin-top: 1.25rem;
+}
+.element-overview-grid > section {
+  min-width: 0;
+}
+.element-overview-grid h4 {
+  margin-top: 1.2rem;
+}
+.element-overview-grid .details {
+  font-variant-numeric: tabular-nums;
+}
+.element-overview-grid th,
+.element-overview-grid td {
+  padding: 0.4rem 0.55rem;
+}
+.thermodynamic-facts .details {
+  grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
+}
+.phase-groups {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 1rem;
 }
 .back {
   display: inline-block;
@@ -366,7 +395,7 @@ select {
 .record-row + .record-row {
   border-top: 1px solid var(--line);
 }
-.record-row h3,
+.record-row .record-title,
 .record-row p {
   margin: 0 0 0.2rem;
 }
@@ -554,5 +583,11 @@ summary {
   }
   .details {
     grid-template-columns: minmax(0, 7rem) minmax(0, 1fr);
+  }
+  .element-overview-grid table {
+    font-size: 0.88rem;
+  }
+  .thermodynamic-facts .details {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   }
 }

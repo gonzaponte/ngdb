@@ -82,35 +82,36 @@ export function recordDetails(record) {
   ]);
 }
 
-export function recordList(records) {
+export function recordList(records, { groupedByPhase = false } = {}) {
   if (!records.length)
     return el("p", { class: "empty" }, "No records for this selection.");
   return el(
     "div",
     { class: "records" },
-    records.map((record) =>
-      el(
+    records.map((record) => {
+      const context = [
+        !groupedByPhase && index.media.get(record.medium).name,
+        (!groupedByPhase || record.phaseCoverage) && recordPhaseLabel(record),
+        record.conditions?.length && fixedConditions(record),
+      ]
+        .filter(Boolean)
+        .join(" · ");
+      return el(
         "article",
         { class: "record-row" },
         el(
           "div",
           {},
-          el("h3", {}, link(record.title, recordRoute(record))),
           el(
-            "p",
-            { class: "muted" },
-            [
-              index.media.get(record.medium).name,
-              recordPhaseLabel(record),
-              record.conditions?.length ? fixedConditions(record) : null,
-            ]
-              .filter(Boolean)
-              .join(" · "),
+            groupedByPhase ? "h4" : "h3",
+            { class: "record-title" },
+            link(record.title, recordRoute(record)),
           ),
+          context && el("p", { class: "muted" }, context),
         ),
         badge(record.origin ?? record.kind),
-      ),
-    ),
+      );
+    }),
   );
 }
 
