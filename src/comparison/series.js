@@ -1,4 +1,5 @@
 import { modelEvaluator } from "../scientific/expression.js";
+import { sameRecordPhases } from "../scientific/catalog.js";
 import {
   assertUnit,
   compatibleUnits,
@@ -16,7 +17,7 @@ export function checkedUnit(name, canonical) {
 }
 
 function sameConditions(a, b, index, x, leftSlices, rightSlices) {
-  if (a.phase !== b.phase) return false;
+  if (!sameRecordPhases(a, b)) return false;
   const left = [...(a.conditions ?? []), ...leftSlices].filter(
     ({ quantity }) => quantity !== x,
   );

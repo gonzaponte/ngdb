@@ -10,6 +10,7 @@ import {
 } from "../components/dom.js";
 import { badge, fixedConditions, recordRoute } from "../components/records.js";
 import { unitLabel } from "../scientific/units.js";
+import { recordPhaseLabel } from "../scientific/catalog.js";
 import { disposePlots, renderPlots } from "../visualization/plotly.js";
 import {
   axisChoices,
@@ -101,7 +102,7 @@ export function mountWorkbench(root, { candidates, params, embedded = false }) {
                 {},
                 item.conditions?.length
                   ? fixedConditions(item)
-                  : (item.phase ?? ""),
+                  : (recordPhaseLabel(item) ?? ""),
               ),
             ),
           ),

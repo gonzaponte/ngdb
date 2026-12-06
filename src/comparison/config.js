@@ -1,3 +1,5 @@
+import { sameRecordPhases } from "../scientific/catalog.js";
+
 const defaultOptions = {
   version: 1,
   selected: [],
@@ -132,7 +134,7 @@ export function defaultConfig(records) {
         .filter(
           (item) =>
             propertyKey(item) === propertyKey(preferred) &&
-            item.phase === preferred.phase &&
+            sameRecordPhases(item, preferred) &&
             plotAxes(item).some(({ quantity }) => quantity === x),
         )
         .slice(0, 3)

@@ -18,6 +18,9 @@ for required fields and allowed values.
 - A dataset or model refers to a medium and property and supplies a phase
   when applicable. Use `null` for a phase-independent result or a result
   where the phase cannot be assigned, and explain ambiguous cases in notes.
+  For a record spanning multiple phases or describing coexistence, set
+  `phase` to `null` and list the phases in `phaseCoverage`. These records
+  appear under Mixed phases.
   Axes describe scanned coordinates. Fixed conditions describe conditions for
   the whole record and can be marked approximate. Qualifiers and conventions
   preserve distinctions such as electron versus ion or phase versus group

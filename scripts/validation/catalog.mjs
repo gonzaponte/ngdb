@@ -1,6 +1,9 @@
 import Ajv from "ajv";
 import { readFile } from "node:fs/promises";
-import { indexCatalog } from "../../src/scientific/catalog.js";
+import {
+  indexCatalog,
+  sameRecordPhases,
+} from "../../src/scientific/catalog.js";
 import {
   assertUnit,
   compatibleUnits,
@@ -158,6 +161,14 @@ export async function validateCatalog(catalog, sources, readNumbers) {
     const medium = requireRecord("media", record.medium);
     if (record.phase && !medium.phases.includes(record.phase))
       throw new Error(`Invalid phase ${record.phase} for ${medium.id}`);
+    if (record.phaseCoverage) {
+      if (record.phase !== null)
+        throw new Error("Mixed phase coverage requires a null single phase");
+      for (const phase of record.phaseCoverage) {
+        if (!medium.phases.includes(phase))
+          throw new Error(`Invalid phase ${phase} for ${medium.id}`);
+      }
+    }
     const property = requireRecord("properties", record.property);
     const canonical = property.unit;
     for (const [key, choices] of Object.entries(property.qualifiers ?? {})) {
@@ -293,7 +304,7 @@ export async function validateCatalog(catalog, sources, readNumbers) {
       if (
         source.medium !== record.medium ||
         source.property !== record.property ||
-        source.phase !== record.phase
+        !sameRecordPhases(source, record)
       ) {
         throw new Error(
           `Source dataset ${id} describes another medium, property, or phase`,

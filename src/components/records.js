@@ -1,6 +1,7 @@
 import { index } from "../catalog-data.js";
 import { el, link, numeric } from "./dom.js";
 import { unitLabel } from "../scientific/units.js";
+import { recordPhaseLabel } from "../scientific/catalog.js";
 
 export function recordRoute(record) {
   return `#/${record.storage ? "datasets" : "models"}/${record.id}`;
@@ -74,7 +75,7 @@ export function recordDetails(record) {
         `#/properties/${record.property}`,
       ),
     ],
-    ["Phase", record.phase ?? "No phase assigned"],
+    ["Phase", recordPhaseLabel(record) ?? "No phase assigned"],
     ["Fixed conditions", fixedConditions(record)],
     ...Object.entries(record.qualifiers ?? {}),
     ...Object.entries(record.conventions ?? {}),
@@ -100,7 +101,7 @@ export function recordList(records) {
             { class: "muted" },
             [
               index.media.get(record.medium).name,
-              record.phase,
+              recordPhaseLabel(record),
               record.conditions?.length ? fixedConditions(record) : null,
             ]
               .filter(Boolean)

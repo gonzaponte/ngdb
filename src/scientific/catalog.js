@@ -41,3 +41,23 @@ export function indexCatalog(catalog) {
     ]),
   );
 }
+
+export function recordPhaseGroup(record) {
+  return record.phaseCoverage ? "mixed" : record.phase;
+}
+
+export function recordPhaseLabel(record) {
+  return record.phaseCoverage
+    ? `Mixed (${record.phaseCoverage.join(", ")})`
+    : record.phase;
+}
+
+export function sameRecordPhases(left, right) {
+  const leftCoverage = left.phaseCoverage ?? [];
+  const rightCoverage = right.phaseCoverage ?? [];
+  return (
+    left.phase === right.phase &&
+    leftCoverage.length === rightCoverage.length &&
+    leftCoverage.every((phase) => rightCoverage.includes(phase))
+  );
+}

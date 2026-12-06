@@ -1,6 +1,11 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { assembleCatalog } from "../src/scientific/catalog.js";
+import {
+  assembleCatalog,
+  recordPhaseGroup,
+  recordPhaseLabel,
+  sameRecordPhases,
+} from "../src/scientific/catalog.js";
 import { validateCatalog } from "../scripts/validation/catalog.mjs";
 
 const example = {
@@ -93,4 +98,25 @@ test("a balance constituent cannot also specify a fraction", async () => {
     files["media/example.json"][0].composition.constituents[0].balance = true;
   });
   assert.match(errors[0], /exactly one of value, variable, or balance/);
+});
+
+test("phase coverage distinguishes mixed records from phase-independent records", async () => {
+  const mixed = { phase: null, phaseCoverage: ["gas", "liquid"] };
+  assert.equal(recordPhaseGroup(mixed), "mixed");
+  assert.equal(recordPhaseLabel(mixed), "Mixed (gas, liquid)");
+  assert.equal(recordPhaseGroup({ phase: null }), null);
+  assert.equal(sameRecordPhases(mixed, { phase: null }), false);
+  assert.equal(
+    sameRecordPhases(mixed, { phase: null, phaseCoverage: ["liquid", "gas"] }),
+    true,
+  );
+  const { errors } = await validate((files) => {
+    Object.assign(files["datasets/example.json"][0], mixed);
+  });
+  assert.match(errors[0], /Invalid phase liquid/);
+  const valid = await validate((files) => {
+    files["media/example.json"][0].phases.push("liquid");
+    Object.assign(files["datasets/example.json"][0], mixed);
+  });
+  assert.deepEqual(valid.errors, []);
 });
